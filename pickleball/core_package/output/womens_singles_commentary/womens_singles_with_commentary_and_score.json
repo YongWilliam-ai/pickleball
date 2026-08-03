@@ -1,0 +1,3501 @@
+{
+  "video": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/scoreboard_detector/video/Waters vs Fahey at the Veolia Texas Open.mp4",
+  "start_sec": 0.03,
+  "duration_sec": 1216.84,
+  "total_events": 63,
+  "pickleball_rules_summary": "Per segment: compare this segment's start snapshot to the next known segment's start. Unit point delta → score + point_winner; no point delta → side_out; set_wins or new game column with 0–0 → score_and_set_won (won the game/set, not necessarily the match) or score_and_game_won when set_wins reach match length; last segment with no next snapshot → score_and_game_won if the board shows match decided, else terminal_rally. VL does not read server from graphics; state_after.server_side (1|2|null) is inferred from those events (winner serves after a point; side_out flips; set/game winner uses game_winner heuristic).",
+  "events": [
+    {
+      "event_id": 0,
+      "event": "side_out",
+      "event_start_timestamp": 0.03,
+      "event_end_timestamp": 13.9,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 0,
+        "next_known_segment_index": 1,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_000_0.03-13.90.mp4",
+        "duration": 13.88,
+        "text_en": "Fahey steps to the line. Waters drives the return deep. Fahey fires a third shot drive. Waters steps into transition. The reply floats. Fahey volleys for the side out.",
+        "audio_en": "audio/style1/en/clip_000_0.03-13.90.mp3",
+        "video_en": "clip_000_0.03-13.90_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 32.87,
+        "event_score": 20.0,
+        "audio_score": 12.87,
+        "time_score": 20.0,
+        "importance_score": 0.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 1,
+      "event": "score",
+      "event_start_timestamp": 24.0,
+      "event_end_timestamp": 34.73,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 1,
+        "next_known_segment_index": 2,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_001_24.00-34.73.mp4",
+        "duration": 10.73,
+        "text_en": "Waters serves from the back. Fahey returns deep. Waters drives the third shot. Weak reply floats. Waters volleys forced error for one nil.",
+        "audio_en": "audio/style1/en/clip_001_24.00-34.73.mp3",
+        "video_en": "clip_001_24.00-34.73_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 21.54,
+        "event_score": 21.2,
+        "audio_score": 0.34,
+        "time_score": 20.0,
+        "importance_score": 0.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 1.2,
+        "special_tags": [
+          "special_bonus"
+        ]
+      }
+    },
+    {
+      "event_id": 2,
+      "event": "side_out",
+      "event_start_timestamp": 39.0,
+      "event_end_timestamp": 50.47,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 2,
+        "next_known_segment_index": 3,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "lob"
+      ],
+      "commentary": {
+        "clip_file": "clip_002_39.00-50.47.mp4",
+        "duration": 11.48,
+        "text_en": "Waters steps up to serve. Fahey nails return depth. Waters floats the third shot. Fahey retreats and lobs. That clean arc flips the side-out.",
+        "audio_en": "audio/style1/en/clip_002_39.00-50.47.mp3",
+        "video_en": "clip_002_39.00-50.47_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 25.34,
+        "event_score": 20.0,
+        "audio_score": 5.34,
+        "time_score": 20.0,
+        "importance_score": 0.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 3,
+      "event": "side_out",
+      "event_start_timestamp": 60.03,
+      "event_end_timestamp": 67.1,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 3,
+        "next_known_segment_index": 4,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_003_60.03-67.10.mp4",
+        "duration": 7.08,
+        "text_en": "Fahey on serve. Waters drives deep. Fahey floats the third. The error forces a side out.",
+        "audio_en": "audio/style1/en/clip_003_60.03-67.10.mp3",
+        "video_en": "clip_003_60.03-67.10_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 11.25,
+        "event_score": 10.0,
+        "audio_score": 1.25,
+        "time_score": 10.0,
+        "importance_score": 0.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 4,
+      "event": "score",
+      "event_start_timestamp": 74.1,
+      "event_end_timestamp": 85.57,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 4,
+        "next_known_segment_index": 5,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_004_74.10-85.57.mp4",
+        "duration": 11.48,
+        "text_en": "Waters steps up to serve. Fahey floats a short return. Waters drives the third shot. The reply clips the net. Waters leads two to nothing.",
+        "audio_en": "audio/style1/en/clip_004_74.10-85.57.mp3",
+        "video_en": "clip_004_74.10-85.57_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 25.96,
+        "event_score": 20.0,
+        "audio_score": 5.96,
+        "time_score": 20.0,
+        "importance_score": 0.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 5,
+      "event": "score",
+      "event_start_timestamp": 94.6,
+      "event_end_timestamp": 99.4,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 5,
+        "next_known_segment_index": 6,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_005_94.60-99.40.mp4",
+        "duration": 4.8,
+        "text_en": "Waters stands to serve. Fahey returns long and out of bounds. Waters leads by three.",
+        "audio_en": "audio/style1/en/clip_005_94.60-99.40.mp3",
+        "video_en": "clip_005_94.60-99.40_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 6.44,
+        "event_score": 6.0,
+        "audio_score": 0.44,
+        "time_score": 6.0,
+        "importance_score": 0.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 6,
+      "event": "score",
+      "event_start_timestamp": 104.0,
+      "event_end_timestamp": 109.77,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 4,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 6,
+        "next_known_segment_index": 7,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_006_104.00-109.77.mp4",
+        "duration": 5.78,
+        "text_en": "Waters steps to serve. Fahey floats it. Waters drives it past. Four-love stands.",
+        "audio_en": "audio/style1/en/clip_006_104.00-109.77.mp3",
+        "video_en": "clip_006_104.00-109.77_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 8.77,
+        "event_score": 6.0,
+        "audio_score": 2.77,
+        "time_score": 6.0,
+        "importance_score": 0.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 7,
+      "event": "score",
+      "event_start_timestamp": 118.3,
+      "event_end_timestamp": 129.17,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 7,
+        "next_known_segment_index": 8,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_007_118.30-129.17.mp4",
+        "duration": 10.88,
+        "text_en": "Waters serves from the back. Fahey returns deep. Waters drives a heavy third shot and wins the point. Waters leads five to zero.",
+        "audio_en": "audio/style1/en/clip_007_118.30-129.17.mp3",
+        "video_en": "clip_007_118.30-129.17_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 28.46,
+        "event_score": 25.0,
+        "audio_score": 3.46,
+        "time_score": 20.0,
+        "importance_score": 5.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 8,
+      "event": "score",
+      "event_start_timestamp": 136.17,
+      "event_end_timestamp": 149.47,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 8,
+        "next_known_segment_index": 9,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_008_136.17-149.47.mp4",
+        "duration": 13.3,
+        "text_en": "Waters stands at the baseline to serve. Fahey returns deep. Waters drives the third ball hard. The reply failed to clear the net. Waters volleys it home for six zero.",
+        "audio_en": "audio/style1/en/clip_008_136.17-149.47.mp3",
+        "video_en": "clip_008_136.17-149.47_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 33.1,
+        "event_score": 25.0,
+        "audio_score": 8.1,
+        "time_score": 20.0,
+        "importance_score": 5.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 9,
+      "event": "side_out",
+      "event_start_timestamp": 158.13,
+      "event_end_timestamp": 168.0,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 9,
+        "next_known_segment_index": 10,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_009_158.13-168.00.mp4",
+        "duration": 9.88,
+        "text_en": "Waters serves deep. Fahey answers with a drive. Waters cuts off the float and but failed to clear the net. Side out.",
+        "audio_en": "audio/style1/en/clip_009_158.13-168.00.mp3",
+        "video_en": "clip_009_158.13-168.00_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 29.96,
+        "event_score": 13.0,
+        "audio_score": 16.96,
+        "time_score": 10.0,
+        "importance_score": 3.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 10,
+      "event": "side_out",
+      "event_start_timestamp": 175.63,
+      "event_end_timestamp": 186.1,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 10,
+        "next_known_segment_index": 11,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_010_175.63-186.10.mp4",
+        "duration": 10.48,
+        "text_en": "Fahey steps up to serve. Waters steps deep on the return. Fahey drives but the Waters volley back and score. Waters takes the side-out.",
+        "audio_en": "audio/style1/en/clip_010_175.63-186.10.mp3",
+        "video_en": "clip_010_175.63-186.10_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 26.98,
+        "event_score": 24.2,
+        "audio_score": 2.78,
+        "time_score": 20.0,
+        "importance_score": 3.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 1.2,
+        "special_tags": [
+          "special_bonus"
+        ]
+      }
+    },
+    {
+      "event_id": 11,
+      "event": "score",
+      "event_start_timestamp": 200.1,
+      "event_end_timestamp": 209.73,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 11,
+        "next_known_segment_index": 12,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "overhead_smash"
+      ],
+      "commentary": {
+        "clip_file": "clip_011_200.10-209.73.mp4",
+        "duration": 9.63,
+        "text_en": "Waters serves from the back. Fahey drives a deep return. Waters steps in to volley. Overhead smash seals it. Seven nothing.",
+        "audio_en": "audio/style1/en/clip_011_200.10-209.73.mp3",
+        "video_en": "clip_011_200.10-209.73_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 24.42,
+        "event_score": 19.2,
+        "audio_score": 5.22,
+        "time_score": 10.0,
+        "importance_score": 5.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 4.2,
+        "special_tags": [
+          "special_bonus"
+        ]
+      }
+    },
+    {
+      "event_id": 12,
+      "event": "score",
+      "event_start_timestamp": 220.3,
+      "event_end_timestamp": 225.4,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 12,
+        "next_known_segment_index": 13,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_012_220.30-225.40.mp4",
+        "duration": 5.1,
+        "text_en": "Waters serves deep. Fahey floats it. Waters drives a winner. Eight zero.",
+        "audio_en": "audio/style1/en/clip_012_220.30-225.40.mp3",
+        "video_en": "clip_012_220.30-225.40_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 19.59,
+        "event_score": 16.0,
+        "audio_score": 3.59,
+        "time_score": 6.0,
+        "importance_score": 10.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 13,
+      "event": "side_out",
+      "event_start_timestamp": 227.37,
+      "event_end_timestamp": 239.4,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 13,
+        "next_known_segment_index": 14,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_013_227.37-239.40.mp4",
+        "duration": 12.03,
+        "text_en": "Waters serves from the baseline. Fahey finds sharp return depth with quick volley. Waters defends late as the quick pace forces a side out.",
+        "audio_en": "audio/style1/en/clip_013_227.37-239.40.mp3",
+        "video_en": "clip_013_227.37-239.40_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 29.63,
+        "event_score": 28.0,
+        "audio_score": 1.63,
+        "time_score": 20.0,
+        "importance_score": 8.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 14,
+      "event": "side_out",
+      "event_start_timestamp": 243.33,
+      "event_end_timestamp": 258.1,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 14,
+        "next_known_segment_index": 15,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_014_243.33-258.10.mp4",
+        "duration": 14.78,
+        "text_en": "Fahey on serve here. Waters drives a deep return. Fahey drops a soft third shot. Both transition to the kitchen line. Fahey clips the net for an unforced error and side-out.",
+        "audio_en": "audio/style1/en/clip_014_243.33-258.10.mp3",
+        "video_en": "clip_014_243.33-258.10_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 31.76,
+        "event_score": 28.0,
+        "audio_score": 3.76,
+        "time_score": 20.0,
+        "importance_score": 8.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 15,
+      "event": "side-out",
+      "event_start_timestamp": 266.47,
+      "event_end_timestamp": 270.77,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 15,
+        "next_known_segment_index": 17,
+        "inferred_with_gap": true,
+        "gap_segments": 1,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_015_266.47-270.77.mp4",
+        "duration": 4.3,
+        "text_en": "Waters serves deep but the ball is out of bounds. Side out.",
+        "audio_en": "audio/style1/en/clip_015_266.47-270.77.mp3",
+        "video_en": "clip_015_266.47-270.77_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 16.22,
+        "event_score": 14.0,
+        "audio_score": 2.22,
+        "time_score": 6.0,
+        "importance_score": 8.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 16,
+      "event": "score",
+      "event_start_timestamp": 284.83,
+      "event_end_timestamp": 293.83,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 16,
+        "next_known_segment_index": 17,
+        "inferred_with_gap": true,
+        "gap_segments": 1,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_016_284.83-293.83.mp4",
+        "duration": 9.0,
+        "text_en": "Fahey on serve here. Waters drives a deep return. Fahey floats it back and forced Waters to make a error. The ball out of bounds. Fahey scores.",
+        "audio_en": "audio/style1/en/clip_016_284.83-293.83.mp3",
+        "video_en": "clip_016_284.83-293.83_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 26.92,
+        "event_score": 24.0,
+        "audio_score": 2.92,
+        "time_score": 10.0,
+        "importance_score": 10.0,
+        "suspense_score": 4.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game",
+          "comeback"
+        ]
+      }
+    },
+    {
+      "event_id": 17,
+      "event": "side_out",
+      "event_start_timestamp": 327.23,
+      "event_end_timestamp": 335.4,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 18,
+        "next_known_segment_index": 19,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_017_327.23-335.40.mp4",
+        "duration": 8.18,
+        "text_en": "Fahey steps to serve. Waters attacks with a drive. Fahey floats a reply. That forces a side out.",
+        "audio_en": "audio/style1/en/clip_017_327.23-335.40.mp3",
+        "video_en": "clip_017_327.23-335.40_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 19.4,
+        "event_score": 18.0,
+        "audio_score": 1.4,
+        "time_score": 10.0,
+        "importance_score": 8.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 18,
+      "event": "side_out",
+      "event_start_timestamp": 344.1,
+      "event_end_timestamp": 350.07,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 19,
+        "next_known_segment_index": 20,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_018_344.10-350.07.mp4",
+        "duration": 5.98,
+        "text_en": "Waters steps to serve. Fahey drives deep. Waters volleys. Forced error brings the side-out.",
+        "audio_en": "audio/style1/en/clip_018_344.10-350.07.mp3",
+        "video_en": "clip_018_344.10-350.07_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 15.07,
+        "event_score": 14.0,
+        "audio_score": 1.07,
+        "time_score": 6.0,
+        "importance_score": 8.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 19,
+      "event": "side_out",
+      "event_start_timestamp": 357.4,
+      "event_end_timestamp": 365.53,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 20,
+        "next_known_segment_index": 21,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_019_357.40-365.53.mp4",
+        "duration": 8.13,
+        "text_en": "Fahey serves deep. Waters drives it flat. Fahey attacks the transition. A heavy drive seals the side-out.",
+        "audio_en": "audio/style1/en/clip_019_357.40-365.53.mp3",
+        "video_en": "clip_019_357.40-365.53_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 18.39,
+        "event_score": 18.0,
+        "audio_score": 0.39,
+        "time_score": 10.0,
+        "importance_score": 8.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 20,
+      "event": "score",
+      "event_start_timestamp": 372.87,
+      "event_end_timestamp": 377.17,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 21,
+        "next_known_segment_index": 22,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_020_372.87-377.17.mp4",
+        "duration": 4.3,
+        "text_en": "Waters serves deep. Fahey floats but the ball is out of bounds. 9-1 stands.",
+        "audio_en": "audio/style1/en/clip_020_372.87-377.17.mp3",
+        "video_en": "clip_020_372.87-377.17_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 17.2,
+        "event_score": 16.0,
+        "audio_score": 1.2,
+        "time_score": 6.0,
+        "importance_score": 10.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 21,
+      "event": "score",
+      "event_start_timestamp": 382.2,
+      "event_end_timestamp": 388.7,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 22,
+        "next_known_segment_index": 23,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_021_382.20-388.70.mp4",
+        "duration": 6.5,
+        "text_en": "Waters serving from the back. Fahey drives. Waters steps in. Putaway. Ten to one.",
+        "audio_en": "audio/style1/en/clip_021_382.20-388.70.mp3",
+        "video_en": "clip_021_382.20-388.70_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 21.32,
+        "event_score": 20.0,
+        "audio_score": 1.32,
+        "time_score": 10.0,
+        "importance_score": 10.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 22,
+      "event": "score_and_set_won",
+      "event_start_timestamp": 398.1,
+      "event_end_timestamp": 406.3,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 11,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 23,
+        "next_known_segment_index": 24,
+        "game_winner": 1,
+        "inference": "set_wins_increased_p1"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_022_398.10-406.30.mp4",
+        "duration": 8.2,
+        "text_en": "Waters serves deep. Fahey drives heavy. The third floats out for an unforced error. Eleven one seals it.",
+        "audio_en": "audio/style1/en/clip_022_398.10-406.30.mp3",
+        "video_en": "clip_022_398.10-406.30_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 53.88,
+        "event_score": 38.0,
+        "audio_score": 15.88,
+        "time_score": 10.0,
+        "importance_score": 28.0,
+        "suspense_score": 0.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "game_win",
+          "game_point",
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 23,
+      "event": "side_out",
+      "event_start_timestamp": 436.9,
+      "event_end_timestamp": 447.97,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 24,
+        "next_known_segment_index": 25,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_023_436.90-447.97.mp4",
+        "duration": 11.08,
+        "text_en": "Waters steps up to serve. Fahey pins a deep return. Waters drives the third. Fahey volleys wide. That unforced error forces a side-out.",
+        "audio_en": "audio/style1/en/clip_023_436.90-447.97.mp3",
+        "video_en": "clip_023_436.90-447.97_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 59.52,
+        "event_score": 52.2,
+        "audio_score": 7.32,
+        "time_score": 20.0,
+        "importance_score": 22.0,
+        "suspense_score": 9.0,
+        "special_event_bonus": 1.2,
+        "special_tags": [
+          "match_point",
+          "game_point",
+          "saved_match_point",
+          "saved_game_point",
+          "special_bonus"
+        ]
+      }
+    },
+    {
+      "event_id": 24,
+      "event": "side_out",
+      "event_start_timestamp": 460.0,
+      "event_end_timestamp": 468.63,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 25,
+        "next_known_segment_index": 26,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_024_460.00-468.63.mp4",
+        "duration": 8.63,
+        "text_en": "Fahey steps up to serve. Waters returns deep. Fahey drives the third. Waters leaves it long. Side out.",
+        "audio_en": "audio/style1/en/clip_024_460.00-468.63.mp3",
+        "video_en": "clip_024_460.00-468.63_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 24.6,
+        "event_score": 11.0,
+        "audio_score": 13.6,
+        "time_score": 10.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 25,
+      "event": "side_out",
+      "event_start_timestamp": 489.47,
+      "event_end_timestamp": 497.53,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 27,
+        "next_known_segment_index": 28,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_025_492.17-497.53.mp4",
+        "duration": 5.37,
+        "text_en": "Waters steps up to serve. Fahey drives deep. Waters floats. Fahey wins.",
+        "audio_en": "audio/style1/en/clip_025_492.17-497.53.mp3",
+        "video_en": "clip_025_492.17-497.53_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 19.05,
+        "event_score": 11.0,
+        "audio_score": 8.05,
+        "time_score": 10.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 26,
+      "event": "side_out",
+      "event_start_timestamp": 502.07,
+      "event_end_timestamp": 508.43,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 28,
+        "next_known_segment_index": 29,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_026_502.07-508.43.mp4",
+        "duration": 6.37,
+        "text_en": "Fahey steps in to serve. Waters drives it deep. Fahey pops it wide. Out of bounds. Side out.",
+        "audio_en": "audio/style1/en/clip_026_502.07-508.43.mp3",
+        "video_en": "clip_026_502.07-508.43_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 17.28,
+        "event_score": 11.0,
+        "audio_score": 6.28,
+        "time_score": 10.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 27,
+      "event": "score",
+      "event_start_timestamp": 514.63,
+      "event_end_timestamp": 521.23,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 29,
+        "next_known_segment_index": 30,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_027_514.63-521.23.mp4",
+        "duration": 6.6,
+        "text_en": "Waters steps to serve. Fahey drives. Waters steps in. Fahey nets it. Waters leads 1-0.",
+        "audio_en": "audio/style1/en/clip_027_514.63-521.23.mp3",
+        "video_en": "clip_027_514.63-521.23_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 15.22,
+        "event_score": 11.0,
+        "audio_score": 4.22,
+        "time_score": 10.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 28,
+      "event": "side_out",
+      "event_start_timestamp": 530.7,
+      "event_end_timestamp": 547.97,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 30,
+        "next_known_segment_index": 32,
+        "inferred_with_gap": true,
+        "gap_segments": 1,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_028_530.70-547.97.mp4",
+        "duration": 17.28,
+        "text_en": "Waters steps up to serve. Fahey sends a deep return. Waters attacks with a heavy drive to force the transition. Fahey steps forward but floats the reply. Waters try to volleys to seal this point but Fahey takes this chance to attack and score the point. Side out.",
+        "audio_en": "audio/style1/en/clip_028_530.70-547.97.mp3",
+        "video_en": "clip_028_530.70-547.97_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 34.93,
+        "event_score": 22.2,
+        "audio_score": 12.73,
+        "time_score": 20.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 1.2,
+        "special_tags": [
+          "special_bonus"
+        ]
+      }
+    },
+    {
+      "event_id": 29,
+      "event": "side_out",
+      "event_start_timestamp": 556.8,
+      "event_end_timestamp": 566.77,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 32,
+        "next_known_segment_index": 33,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_029_556.80-566.77.mp4",
+        "duration": 9.98,
+        "text_en": "Fahey on serve here. Waters pins him with a deep return. Fahey steps forward and rips a drive. Clean side out.",
+        "audio_en": "audio/style1/en/clip_029_556.80-566.77.mp3",
+        "video_en": "clip_029_556.80-566.77_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 20.04,
+        "event_score": 11.0,
+        "audio_score": 9.04,
+        "time_score": 10.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 30,
+      "event": "side_out",
+      "event_start_timestamp": 576.07,
+      "event_end_timestamp": 583.0,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 33,
+        "next_known_segment_index": 34,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_030_576.07-583.00.mp4",
+        "duration": 6.93,
+        "text_en": "Waters steps up to serve. Fahey drives deep. Waters volleys the forced error for side-out.",
+        "audio_en": "audio/style1/en/clip_030_576.07-583.00.mp3",
+        "video_en": "clip_030_576.07-583.00_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 32.2,
+        "event_score": 12.2,
+        "audio_score": 20.0,
+        "time_score": 10.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 1.2,
+        "special_tags": [
+          "special_bonus"
+        ]
+      }
+    },
+    {
+      "event_id": 31,
+      "event": "side_out",
+      "event_start_timestamp": 603.7,
+      "event_end_timestamp": 616.2,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 34,
+        "next_known_segment_index": 35,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "dink",
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_031_603.70-616.20.mp4",
+        "duration": 12.5,
+        "text_en": "Fahey serves from the back. Waters returns deep. Fahey drops a soft third. They trade rapid kitchen dinks. Waters blocks a drive for the side-out.",
+        "audio_en": "audio/style1/en/clip_031_603.70-616.20.mp3",
+        "video_en": "clip_031_603.70-616.20_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 26.76,
+        "event_score": 22.0,
+        "audio_score": 4.76,
+        "time_score": 20.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 1.0,
+        "special_tags": [
+          "special_bonus"
+        ]
+      }
+    },
+    {
+      "event_id": 32,
+      "event": "score",
+      "event_start_timestamp": 630.1,
+      "event_end_timestamp": 647.27,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 35,
+        "next_known_segment_index": 36,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_032_630.10-647.27.mp4",
+        "duration": 17.18,
+        "text_en": "Waters steps to the baseline to serve. Fahey sends a deep return. Waters answers with a third shot drive. They clash fast at the kitchen line. This is a long rally. Waters scores this rally with a nice drive.Waters finishes the point to lead two to zero.",
+        "audio_en": "audio/style1/en/clip_032_630.10-647.27.mp3",
+        "video_en": "clip_032_630.10-647.27_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 38.86,
+        "event_score": 21.0,
+        "audio_score": 17.86,
+        "time_score": 20.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 33,
+      "event": "side_out",
+      "event_start_timestamp": 659.7,
+      "event_end_timestamp": 665.47,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 36,
+        "next_known_segment_index": 37,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_033_659.70-665.47.mp4",
+        "duration": 5.78,
+        "text_en": "Waters serves deep. Fahey drives a deep return. Waters floats it wide.",
+        "audio_en": "audio/style1/en/clip_033_659.70-665.47.mp3",
+        "video_en": "clip_033_659.70-665.47_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 10.21,
+        "event_score": 7.0,
+        "audio_score": 3.21,
+        "time_score": 6.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 34,
+      "event": "side_out",
+      "event_start_timestamp": 675.13,
+      "event_end_timestamp": 683.0,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 37,
+        "next_known_segment_index": 38,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_034_675.13-683.00.mp4",
+        "duration": 7.88,
+        "text_en": "Fahey steps up to serve. Waters drives deep. Fahey attacks the transition with a drive. Side out.",
+        "audio_en": "audio/style1/en/clip_034_675.13-683.00.mp3",
+        "video_en": "clip_034_675.13-683.00_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 16.97,
+        "event_score": 11.0,
+        "audio_score": 5.97,
+        "time_score": 10.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 35,
+      "event": "side_out",
+      "event_start_timestamp": 690.57,
+      "event_end_timestamp": 696.43,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 38,
+        "next_known_segment_index": 39,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_035_690.57-696.43.mp4",
+        "duration": 5.87,
+        "text_en": "Waters serves deep. Fahey drives. Waters floats. Fahey forces the error. Side-out secured.",
+        "audio_en": "audio/style1/en/clip_035_690.57-696.43.mp3",
+        "video_en": "clip_035_690.57-696.43_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 7.13,
+        "event_score": 7.0,
+        "audio_score": 0.13,
+        "time_score": 6.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 36,
+      "event": "score",
+      "event_start_timestamp": 707.57,
+      "event_end_timestamp": 720.2,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 39,
+        "next_known_segment_index": 40,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_036_707.57-720.20.mp4",
+        "duration": 12.63,
+        "text_en": "Fahey steps to serve. Waters returns deep. Fahey drives hard and forces a floating reply. It sails long. Fahey wins the point. The score is two to one.",
+        "audio_en": "audio/style1/en/clip_036_707.57-720.20.mp3",
+        "video_en": "clip_036_707.57-720.20_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 28.6,
+        "event_score": 25.0,
+        "audio_score": 3.6,
+        "time_score": 20.0,
+        "importance_score": 0.0,
+        "suspense_score": 5.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "comeback"
+        ]
+      }
+    },
+    {
+      "event_id": 37,
+      "event": "side_out",
+      "event_start_timestamp": 727.17,
+      "event_end_timestamp": 732.4,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 40,
+        "next_known_segment_index": 41,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "service_fault"
+      ],
+      "commentary": {
+        "clip_file": "clip_037_727.17-732.40.mp4",
+        "duration": 5.23,
+        "text_en": "Fahey steps to the line. Serve clips the net. Side out.",
+        "audio_en": "audio/style1/en/clip_037_727.17-732.40.mp3",
+        "video_en": "clip_037_727.17-732.40_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 20.49,
+        "event_score": 7.0,
+        "audio_score": 13.49,
+        "time_score": 6.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 38,
+      "event": "score",
+      "event_start_timestamp": 738.63,
+      "event_end_timestamp": 749.9,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 41,
+        "next_known_segment_index": 42,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_038_738.63-749.90.mp4",
+        "duration": 11.28,
+        "text_en": "Waters steps up to serve. Fahey drives a heavy return. Waters attacks the transition with a drive. He volleys a floating reply. Three to one.",
+        "audio_en": "audio/style1/en/clip_038_738.63-749.90.mp3",
+        "video_en": "clip_038_738.63-749.90_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 23.23,
+        "event_score": 22.2,
+        "audio_score": 1.03,
+        "time_score": 20.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 1.2,
+        "special_tags": [
+          "special_bonus"
+        ]
+      }
+    },
+    {
+      "event_id": 39,
+      "event": "side_out",
+      "event_start_timestamp": 761.53,
+      "event_end_timestamp": 770.5,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 42,
+        "next_known_segment_index": 43,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [],
+      "commentary": {
+        "clip_file": "clip_039_761.53-770.50.mp4",
+        "duration": 8.98,
+        "text_en": "Waters steps to serve. Fahey drives deep. Waters drops the third. Fahey attacks the kitchen. The serve changes hands.",
+        "audio_en": "audio/style1/en/clip_039_761.53-770.50.mp3",
+        "video_en": "clip_039_761.53-770.50_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 11.0,
+        "event_score": 11.0,
+        "audio_score": 0.0,
+        "time_score": 10.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 40,
+      "event": "side_out",
+      "event_start_timestamp": 786.43,
+      "event_end_timestamp": 794.7,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 43,
+        "next_known_segment_index": 44,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "lob",
+        "drive",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_040_786.43-794.70.mp4",
+        "duration": 8.28,
+        "text_en": "Fahey on serve here. Waters drives the lob deep. Fahey floats the third. Waters forces the error. Side out.",
+        "audio_en": "audio/style1/en/clip_040_786.43-794.70.mp3",
+        "video_en": "clip_040_786.43-794.70_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 21.78,
+        "event_score": 11.0,
+        "audio_score": 10.78,
+        "time_score": 10.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 41,
+      "event": "score",
+      "event_start_timestamp": 821.2,
+      "event_end_timestamp": 830.27,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 2
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 44,
+        "next_known_segment_index": 45,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_041_821.20-830.27.mp4",
+        "duration": 9.08,
+        "text_en": "Fahey steps up to serve. Waters floats a shallow reply. Fahey steps in and drives. Waters nets it. Three two.",
+        "audio_en": "audio/style1/en/clip_041_821.20-830.27.mp3",
+        "video_en": "clip_041_821.20-830.27_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 23.17,
+        "event_score": 15.0,
+        "audio_score": 8.17,
+        "time_score": 10.0,
+        "importance_score": 0.0,
+        "suspense_score": 5.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "comeback"
+        ]
+      }
+    },
+    {
+      "event_id": 42,
+      "event": "side_out",
+      "event_start_timestamp": 835.3,
+      "event_end_timestamp": 851.73,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 2
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 45,
+        "next_known_segment_index": 46,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "lob",
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_042_835.30-851.73.mp4",
+        "duration": 16.43,
+        "text_en": "Waters steps up to serve. Fahey drives a sharp return deep to the corner. Fahey floats a heavy lob over the kitchen. This sudden lob shot changes the pace of the rally. Waters does not expect that and unable to answer back. What a nice long rally! Side-out.",
+        "audio_en": "audio/style1/en/clip_042_835.30-851.73.mp3",
+        "video_en": "clip_042_835.30-851.73_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 31.41,
+        "event_score": 21.0,
+        "audio_score": 10.41,
+        "time_score": 20.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 43,
+      "event": "score",
+      "event_start_timestamp": 861.33,
+      "event_end_timestamp": 870.33,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 46,
+        "next_known_segment_index": 47,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "overhead_smash",
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_043_861.33-870.33.mp4",
+        "duration": 9.0,
+        "text_en": "Fahey steps to serve. Waters returns deep. Fahey drives the third. Waters floats it. Fahey smashes for three all.",
+        "audio_en": "audio/style1/en/clip_043_861.33-870.33.mp3",
+        "video_en": "clip_043_861.33-870.33_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 19.67,
+        "event_score": 18.0,
+        "audio_score": 1.67,
+        "time_score": 10.0,
+        "importance_score": 0.0,
+        "suspense_score": 5.0,
+        "special_event_bonus": 3.0,
+        "special_tags": [
+          "comeback",
+          "special_bonus"
+        ]
+      }
+    },
+    {
+      "event_id": 44,
+      "event": "score",
+      "event_start_timestamp": 888.17,
+      "event_end_timestamp": 900.47,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 4,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 47,
+        "next_known_segment_index": 48,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "lob",
+        "drive",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_044_888.17-900.47.mp4",
+        "duration": 12.3,
+        "text_en": "Waters steps up to serve. Return depth forces a lob. Waters floats it high. Fahey drives long. Forced error seals the point. Four to three.",
+        "audio_en": "audio/style1/en/clip_044_888.17-900.47.mp3",
+        "video_en": "clip_044_888.17-900.47_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 27.49,
+        "event_score": 21.0,
+        "audio_score": 6.49,
+        "time_score": 20.0,
+        "importance_score": 0.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 45,
+      "event": "score",
+      "event_start_timestamp": 903.3,
+      "event_end_timestamp": 913.47,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 48,
+        "next_known_segment_index": 49,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_045_903.30-913.47.mp4",
+        "duration": 10.18,
+        "text_en": "Waters steps back to serve. Fahey digs a deep return. Waters drives forward and crushes the kitchen volley. Waters leads five three.",
+        "audio_en": "audio/style1/en/clip_045_903.30-913.47.mp3",
+        "video_en": "clip_045_903.30-913.47_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 41.73,
+        "event_score": 27.2,
+        "audio_score": 14.53,
+        "time_score": 20.0,
+        "importance_score": 5.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 1.2,
+        "special_tags": [
+          "special_bonus"
+        ]
+      }
+    },
+    {
+      "event_id": 46,
+      "event": "score",
+      "event_start_timestamp": 924.77,
+      "event_end_timestamp": 931.53,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 49,
+        "next_known_segment_index": 50,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_046_924.77-931.53.mp4",
+        "duration": 6.77,
+        "text_en": "Waters serves deep. Fahey drives short, Waters volleys a forced error. Six three Waters.",
+        "audio_en": "audio/style1/en/clip_046_924.77-931.53.mp3",
+        "video_en": "clip_046_924.77-931.53_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 24.19,
+        "event_score": 17.2,
+        "audio_score": 6.99,
+        "time_score": 10.0,
+        "importance_score": 5.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 1.2,
+        "special_tags": [
+          "special_bonus"
+        ]
+      }
+    },
+    {
+      "event_id": 47,
+      "event": "score",
+      "event_start_timestamp": 939.17,
+      "event_end_timestamp": 944.4,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 50,
+        "next_known_segment_index": 51,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_047_939.17-944.40.mp4",
+        "duration": 5.23,
+        "text_en": "Waters serves deep. The return floats. Waters drives a winner. Seven three.",
+        "audio_en": "audio/style1/en/clip_047_939.17-944.40.mp3",
+        "video_en": "clip_047_939.17-944.40_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 24.98,
+        "event_score": 12.0,
+        "audio_score": 12.98,
+        "time_score": 6.0,
+        "importance_score": 5.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 48,
+      "event": "side_out",
+      "event_start_timestamp": 946.5,
+      "event_end_timestamp": 953.93,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 51,
+        "next_known_segment_index": 52,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_048_946.50-953.93.mp4",
+        "duration": 7.43,
+        "text_en": "Waters steps to serve. Fahey attacks a deep return. Waters drives a winner. Side out.",
+        "audio_en": "audio/style1/en/clip_048_946.50-953.93.mp3",
+        "video_en": "clip_048_946.50-953.93_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 19.34,
+        "event_score": 14.0,
+        "audio_score": 5.34,
+        "time_score": 10.0,
+        "importance_score": 3.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 49,
+      "event": "side_out",
+      "event_start_timestamp": 968.87,
+      "event_end_timestamp": 980.43,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 53,
+        "next_known_segment_index": 54,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_049_971.87-980.43.mp4",
+        "duration": 8.57,
+        "text_en": "Waters serves deep. Fahey attacks the return. Waters fires a sharp third to force a side out.",
+        "audio_en": "audio/style1/en/clip_049_971.87-980.43.mp3",
+        "video_en": "clip_049_971.87-980.43_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 31.55,
+        "event_score": 24.0,
+        "audio_score": 7.55,
+        "time_score": 20.0,
+        "importance_score": 3.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 50,
+      "event": "side_out",
+      "event_start_timestamp": 989.87,
+      "event_end_timestamp": 994.67,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 54,
+        "next_known_segment_index": 56,
+        "inferred_with_gap": true,
+        "gap_segments": 1,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_050_989.87-994.67.mp4",
+        "duration": 4.8,
+        "text_en": "Fahey on serve here. Waters drives a sharp return. What a nice shot! Side out.",
+        "audio_en": "audio/style1/en/clip_050_989.87-994.67.mp3",
+        "video_en": "clip_050_989.87-994.67_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 30.0,
+        "event_score": 10.0,
+        "audio_score": 20.0,
+        "time_score": 6.0,
+        "importance_score": 3.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 51,
+      "event": "score",
+      "event_start_timestamp": 1006.4,
+      "event_end_timestamp": 1013.93,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 4
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 56,
+        "next_known_segment_index": 57,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "block"
+      ],
+      "commentary": {
+        "clip_file": "clip_051_1006.40-1013.93.mp4",
+        "duration": 7.53,
+        "text_en": "Fahey on serve here. Waters drives deep. Fahey blocks a sharp winner. Fahey wins seven four.",
+        "audio_en": "audio/style1/en/clip_051_1006.40-1013.93.mp3",
+        "video_en": "clip_051_1006.40-1013.93_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 42.0,
+        "event_score": 22.0,
+        "audio_score": 20.0,
+        "time_score": 10.0,
+        "importance_score": 5.0,
+        "suspense_score": 7.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "comeback"
+        ]
+      }
+    },
+    {
+      "event_id": 52,
+      "event": "side_out",
+      "event_start_timestamp": 1021.83,
+      "event_end_timestamp": 1035.43,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 4
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 57,
+        "next_known_segment_index": 58,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "block",
+        "drop_shot"
+      ],
+      "commentary": {
+        "clip_file": "clip_052_1021.83-1035.43.mp4",
+        "duration": 13.6,
+        "text_en": "Fahey steps up to serve. Waters answers with a driving return. Fahey blocks the pace and sends a floating reply. Waters steps in to answer back a nice chip short. Water scores and the take back the serve.",
+        "audio_en": "audio/style1/en/clip_052_1021.83-1035.43.mp3",
+        "video_en": "clip_052_1021.83-1035.43_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 33.23,
+        "event_score": 24.0,
+        "audio_score": 9.23,
+        "time_score": 20.0,
+        "importance_score": 3.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": []
+      }
+    },
+    {
+      "event_id": 53,
+      "event": "score",
+      "event_start_timestamp": 1043.6,
+      "event_end_timestamp": 1050.57,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 4
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 58,
+        "next_known_segment_index": 59,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_053_1043.60-1050.57.mp4",
+        "duration": 6.98,
+        "text_en": "Waters takes the serve. Fahey returns shallow. Waters drives a heavy and fast shot. Fahey fails to clear the net and make the errors. Waters wins 8-4.",
+        "audio_en": "audio/style1/en/clip_053_1043.60-1050.57.mp3",
+        "video_en": "clip_053_1043.60-1050.57_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 31.58,
+        "event_score": 21.0,
+        "audio_score": 10.58,
+        "time_score": 10.0,
+        "importance_score": 10.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 54,
+      "event": "score",
+      "event_start_timestamp": 1058.87,
+      "event_end_timestamp": 1066.07,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 4
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 59,
+        "next_known_segment_index": 60,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_054_1058.87-1066.07.mp4",
+        "duration": 7.2,
+        "text_en": "Waters steps to serve. Fahey drives the return. Waters attacks the floating reply and forces Fahey to make a error. Waters wins, nine-four.",
+        "audio_en": "audio/style1/en/clip_054_1058.87-1066.07.mp3",
+        "video_en": "clip_054_1058.87-1066.07_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 32.57,
+        "event_score": 21.0,
+        "audio_score": 11.57,
+        "time_score": 10.0,
+        "importance_score": 10.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 55,
+      "event": "side_out",
+      "event_start_timestamp": 1090.07,
+      "event_end_timestamp": 1102.13,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 4
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 60,
+        "next_known_segment_index": 61,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "lob",
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_055_1090.07-1102.13.mp4",
+        "duration": 12.07,
+        "text_en": "Waters serves deep. Fahey drives the return deep. Waters floats a lob. Fahey steps in for the drive, but finds the net. That forces a side-out.",
+        "audio_en": "audio/style1/en/clip_055_1090.07-1102.13.mp3",
+        "video_en": "clip_055_1090.07-1102.13_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 44.72,
+        "event_score": 29.0,
+        "audio_score": 15.72,
+        "time_score": 20.0,
+        "importance_score": 8.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 56,
+      "event": "score",
+      "event_start_timestamp": 1108.73,
+      "event_end_timestamp": 1115.7,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 61,
+        "next_known_segment_index": 62,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_056_1108.73-1115.70.mp4",
+        "duration": 6.98,
+        "text_en": "Fahey serves deep. Waters drives hard. Fahey reaches the kitchen. Volley wins the point. Nine five.",
+        "audio_en": "audio/style1/en/clip_056_1108.73-1115.70.mp3",
+        "video_en": "clip_056_1108.73-1115.70_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 46.2,
+        "event_score": 26.2,
+        "audio_score": 20.0,
+        "time_score": 10.0,
+        "importance_score": 10.0,
+        "suspense_score": 5.0,
+        "special_event_bonus": 1.2,
+        "special_tags": [
+          "late_game",
+          "comeback",
+          "special_bonus"
+        ]
+      }
+    },
+    {
+      "event_id": 57,
+      "event": "score",
+      "event_start_timestamp": 1123.17,
+      "event_end_timestamp": 1131.87,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 6
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 62,
+        "next_known_segment_index": 63,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "block"
+      ],
+      "commentary": {
+        "clip_file": "clip_057_1123.17-1131.87.mp4",
+        "duration": 8.7,
+        "text_en": "Fahey steps to serve. Waters drives deep. Fahey steps in and blocks a volley. Point Fahey, nine to six.",
+        "audio_en": "audio/style1/en/clip_057_1123.17-1131.87.mp3",
+        "video_en": "clip_057_1123.17-1131.87_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 45.0,
+        "event_score": 25.0,
+        "audio_score": 20.0,
+        "time_score": 10.0,
+        "importance_score": 10.0,
+        "suspense_score": 5.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game",
+          "comeback"
+        ]
+      }
+    },
+    {
+      "event_id": 58,
+      "event": "side_out",
+      "event_start_timestamp": 1143.23,
+      "event_end_timestamp": 1150.77,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 6
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 63,
+        "next_known_segment_index": 64,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_058_1143.23-1150.77.mp4",
+        "duration": 7.55,
+        "text_en": "Fahey on serve. Waters drives deep. Fahey floats a weak third. Waters volleys the error. Side out.",
+        "audio_en": "audio/style1/en/clip_058_1143.23-1150.77.mp3",
+        "video_en": "clip_058_1143.23-1150.77_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 21.17,
+        "event_score": 19.0,
+        "audio_score": 2.17,
+        "time_score": 10.0,
+        "importance_score": 8.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 59,
+      "event": "side_out",
+      "event_start_timestamp": 1154.8,
+      "event_end_timestamp": 1166.1,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 6
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 64,
+        "next_known_segment_index": 65,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "block",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_059_1154.80-1166.10.mp4",
+        "duration": 11.3,
+        "text_en": "Waters winds up to serve. Fahey returns deep, forcing a third shot drive. Waters drives, but Fahey blocks it long for the side-out.",
+        "audio_en": "audio/style1/en/clip_059_1154.80-1166.10.mp3",
+        "video_en": "clip_059_1154.80-1166.10_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 47.08,
+        "event_score": 29.0,
+        "audio_score": 18.08,
+        "time_score": 20.0,
+        "importance_score": 8.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 60,
+      "event": "side_out",
+      "event_start_timestamp": 1176.83,
+      "event_end_timestamp": 1182.67,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 6
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 65,
+        "next_known_segment_index": 66,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_060_1176.83-1182.67.mp4",
+        "duration": 5.85,
+        "text_en": "Fahey on serve. Waters drives deep. Fahey floats one short. Side out.",
+        "audio_en": "audio/style1/en/clip_060_1176.83-1182.67.mp3",
+        "video_en": "clip_060_1176.83-1182.67_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 16.21,
+        "event_score": 15.0,
+        "audio_score": 1.21,
+        "time_score": 6.0,
+        "importance_score": 8.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 0.0,
+        "special_tags": [
+          "late_game"
+        ]
+      }
+    },
+    {
+      "event_id": 61,
+      "event": "score",
+      "event_start_timestamp": 1190.9,
+      "event_end_timestamp": 1200.07,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 6
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 66,
+        "next_known_segment_index": 67,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_061_1190.90-1200.07.mp4",
+        "duration": 9.18,
+        "text_en": "Waters steps back to serve. Fahey drives it deep. Waters fires a third shot drive. Forced error seals ten six.",
+        "audio_en": "audio/style1/en/clip_061_1190.90-1200.07.mp3",
+        "video_en": "clip_061_1190.90-1200.07_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 35.04,
+        "event_score": 22.2,
+        "audio_score": 12.84,
+        "time_score": 10.0,
+        "importance_score": 10.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 1.2,
+        "special_tags": [
+          "late_game",
+          "special_bonus"
+        ]
+      }
+    },
+    {
+      "event_id": 62,
+      "event": "score_and_game_won",
+      "event_start_timestamp": 1205.93,
+      "event_end_timestamp": 1216.87,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 11,
+          "p2": 6
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 67,
+        "terminal": true,
+        "inference": "last_segment_no_next_start_snapshot"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_062_1205.93-1216.87.mp4",
+        "duration": 10.95,
+        "text_en": "Waters steps up to serve. Fahey drives the return deep. Waters volleys it crosscourt. A forced error secures the 11-6 match win.",
+        "audio_en": "audio/style1/en/clip_062_1205.93-1216.87.mp3",
+        "video_en": "clip_062_1205.93-1216.87_style1_en.mp4"
+      },
+      "score": {
+        "highlight_score": 76.49,
+        "event_score": 57.2,
+        "audio_score": 19.29,
+        "time_score": 20.0,
+        "importance_score": 35.0,
+        "suspense_score": 1.0,
+        "special_event_bonus": 1.2,
+        "special_tags": [
+          "match_finish",
+          "game_win",
+          "match_point",
+          "game_point",
+          "late_game",
+          "special_bonus"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2889 @@
+{
+  "video": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/scoreboard_detector/video/Staksrud vs Haworth at the Veolia Texas Open.mp4",
+  "start_sec": 0.0,
+  "duration_sec": 1442.2,
+  "total_events": 75,
+  "pickleball_rules_summary": "Per segment: compare this segment's start snapshot to the next known segment's start. Unit point delta → score + point_winner; no point delta → side_out; set_wins or new game column with 0–0 → score_and_set_won (won the game/set, not necessarily the match) or score_and_game_won when set_wins reach match length; last segment with no next snapshot → score_and_game_won if the board shows match decided, else terminal_rally. VL does not read server from graphics; state_after.server_side (1|2|null) is inferred from those events (winner serves after a point; side_out flips; set/game winner uses game_winner heuristic).",
+  "events": [
+    {
+      "event_id": 0,
+      "event": "score",
+      "event_start_timestamp": 0.0,
+      "event_end_timestamp": 9.4,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 0,
+        "next_known_segment_index": 1,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 1,
+      "event": "score",
+      "event_start_timestamp": 17.7,
+      "event_end_timestamp": 25.0,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 2
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 1,
+        "next_known_segment_index": 2,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 2,
+      "event": "score",
+      "event_start_timestamp": 46.67,
+      "event_end_timestamp": 52.43,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 2,
+        "next_known_segment_index": 3,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 3,
+      "event": "score",
+      "event_start_timestamp": 63.1,
+      "event_end_timestamp": 67.53,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 4
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 3,
+        "next_known_segment_index": 4,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 4,
+      "event": "score",
+      "event_start_timestamp": 75.9,
+      "event_end_timestamp": 88.33,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 4,
+        "next_known_segment_index": 5,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 5,
+      "event": "score",
+      "event_start_timestamp": 104.63,
+      "event_end_timestamp": 117.23,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 6
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 5,
+        "next_known_segment_index": 6,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 6,
+      "event": "score",
+      "event_start_timestamp": 128.2,
+      "event_end_timestamp": 133.07,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 7
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 6,
+        "next_known_segment_index": 7,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 7,
+      "event": "score",
+      "event_start_timestamp": 144.53,
+      "event_end_timestamp": 153.5,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 8
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 7,
+        "next_known_segment_index": 8,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "volley"
+      ]
+    },
+    {
+      "event_id": 8,
+      "event": "side_out",
+      "event_start_timestamp": 159.43,
+      "event_end_timestamp": 165.63,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 8
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 8,
+        "next_known_segment_index": 9,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 9,
+      "event": "score",
+      "event_start_timestamp": 172.87,
+      "event_end_timestamp": 182.3,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 8
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 9,
+        "next_known_segment_index": 10,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "reset",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 10,
+      "event": "score",
+      "event_start_timestamp": 191.2,
+      "event_end_timestamp": 201.83,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 8
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 10,
+        "next_known_segment_index": 11,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 11,
+      "event": "side_out",
+      "event_start_timestamp": 215.7,
+      "event_end_timestamp": 221.0,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 8
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 11,
+        "next_known_segment_index": 12,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 12,
+      "event": "side_out",
+      "event_start_timestamp": 227.63,
+      "event_end_timestamp": 234.1,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 8
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 12,
+        "next_known_segment_index": 13,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "volley",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 13,
+      "event": "side_out",
+      "event_start_timestamp": 248.17,
+      "event_end_timestamp": 259.6,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 8
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 13,
+        "next_known_segment_index": 14,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 14,
+      "event": "score",
+      "event_start_timestamp": 272.57,
+      "event_end_timestamp": 281.4,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 9
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 14,
+        "next_known_segment_index": 15,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "volley"
+      ]
+    },
+    {
+      "event_id": 15,
+      "event": "score",
+      "event_start_timestamp": 294.17,
+      "event_end_timestamp": 303.07,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 10
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 15,
+        "next_known_segment_index": 16,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 16,
+      "event": "score_and_set_won",
+      "event_start_timestamp": 312.37,
+      "event_end_timestamp": 319.17,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 16,
+        "next_known_segment_index": 17,
+        "game_winner": 2,
+        "inference": "set_wins_increased_p2"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 17,
+      "event": "side_out",
+      "event_start_timestamp": 333.13,
+      "event_end_timestamp": 339.1,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 17,
+        "next_known_segment_index": 18,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "service_fault"
+      ]
+    },
+    {
+      "event_id": 18,
+      "event": "score",
+      "event_start_timestamp": 342.0,
+      "event_end_timestamp": 346.23,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 18,
+        "next_known_segment_index": 19,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "lob",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 19,
+      "event": "side_out",
+      "event_start_timestamp": 351.8,
+      "event_end_timestamp": 364.83,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 19,
+        "next_known_segment_index": 20,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "volley",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 20,
+      "event": "score",
+      "event_start_timestamp": 379.93,
+      "event_end_timestamp": 387.1,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 20,
+        "next_known_segment_index": 21,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "volley",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 21,
+      "event": "side_out",
+      "event_start_timestamp": 394.7,
+      "event_end_timestamp": 400.47,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 21,
+        "next_known_segment_index": 22,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 22,
+      "event": "side_out",
+      "event_start_timestamp": 409.6,
+      "event_end_timestamp": 416.83,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 22,
+        "next_known_segment_index": 23,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "volley",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 23,
+      "event": "score",
+      "event_start_timestamp": 429.87,
+      "event_end_timestamp": 438.37,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 23,
+        "next_known_segment_index": 24,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 24,
+      "event": "score",
+      "event_start_timestamp": 457.33,
+      "event_end_timestamp": 464.8,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 24,
+        "next_known_segment_index": 25,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drop_shot",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 25,
+      "event": "score",
+      "event_start_timestamp": 473.03,
+      "event_end_timestamp": 477.63,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 4,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 25,
+        "next_known_segment_index": 26,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 26,
+      "event": "score",
+      "event_start_timestamp": 479.4,
+      "event_end_timestamp": 495.77,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 26,
+        "next_known_segment_index": 27,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "lob",
+        "volley",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 27,
+      "event": "score",
+      "event_start_timestamp": 504.7,
+      "event_end_timestamp": 510.5,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 27,
+        "next_known_segment_index": 28,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 28,
+      "event": "side_out",
+      "event_start_timestamp": 524.77,
+      "event_end_timestamp": 531.3,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 28,
+        "next_known_segment_index": 29,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "volley"
+      ]
+    },
+    {
+      "event_id": 29,
+      "event": "score",
+      "event_start_timestamp": 544.0,
+      "event_end_timestamp": 551.03,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 2
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 29,
+        "next_known_segment_index": 30,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "volley"
+      ]
+    },
+    {
+      "event_id": 30,
+      "event": "score",
+      "event_start_timestamp": 566.03,
+      "event_end_timestamp": 571.1,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 30,
+        "next_known_segment_index": 31,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 31,
+      "event": "side_out",
+      "event_start_timestamp": 594.07,
+      "event_end_timestamp": 599.93,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 31,
+        "next_known_segment_index": 32,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive"
+      ]
+    },
+    {
+      "event_id": 32,
+      "event": "side_out",
+      "event_start_timestamp": 610.83,
+      "event_end_timestamp": 616.53,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 32,
+        "next_known_segment_index": 33,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 33,
+      "event": "score",
+      "event_start_timestamp": 623.87,
+      "event_end_timestamp": 637.93,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 4
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 33,
+        "next_known_segment_index": 34,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive",
+        "volley"
+      ]
+    },
+    {
+      "event_id": 34,
+      "event": "score",
+      "event_start_timestamp": 651.2,
+      "event_end_timestamp": 655.37,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 34,
+        "next_known_segment_index": 35,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive"
+      ]
+    },
+    {
+      "event_id": 35,
+      "event": "side_out",
+      "event_start_timestamp": 666.23,
+      "event_end_timestamp": 671.37,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 35,
+        "next_known_segment_index": 36,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "service_fault"
+      ]
+    },
+    {
+      "event_id": 36,
+      "event": "score",
+      "event_start_timestamp": 681.57,
+      "event_end_timestamp": 686.93,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 36,
+        "next_known_segment_index": 37,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive"
+      ]
+    },
+    {
+      "event_id": 37,
+      "event": "side_out",
+      "event_start_timestamp": 698.7,
+      "event_end_timestamp": 708.2,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 37,
+        "next_known_segment_index": 38,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive"
+      ]
+    },
+    {
+      "event_id": 38,
+      "event": "side_out",
+      "event_start_timestamp": 713.8,
+      "event_end_timestamp": 719.87,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 38,
+        "next_known_segment_index": 39,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley"
+      ]
+    },
+    {
+      "event_id": 39,
+      "event": "score",
+      "event_start_timestamp": 737.93,
+      "event_end_timestamp": 746.6,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 39,
+        "next_known_segment_index": 40,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley"
+      ]
+    },
+    {
+      "event_id": 40,
+      "event": "score",
+      "event_start_timestamp": 758.43,
+      "event_end_timestamp": 767.23,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 40,
+        "next_known_segment_index": 41,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley"
+      ]
+    },
+    {
+      "event_id": 41,
+      "event": "side_out",
+      "event_start_timestamp": 782.03,
+      "event_end_timestamp": 794.03,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 41,
+        "next_known_segment_index": 42,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "drop_shot",
+        "volley"
+      ]
+    },
+    {
+      "event_id": 42,
+      "event": "side_out",
+      "event_start_timestamp": 806.87,
+      "event_end_timestamp": 814.83,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 42,
+        "next_known_segment_index": 43,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive"
+      ]
+    },
+    {
+      "event_id": 43,
+      "event": "score",
+      "event_start_timestamp": 829.47,
+      "event_end_timestamp": 839.5,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 43,
+        "next_known_segment_index": 44,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley"
+      ]
+    },
+    {
+      "event_id": 44,
+      "event": "score_and_set_won",
+      "event_start_timestamp": 851.0,
+      "event_end_timestamp": 857.43,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 44,
+        "next_known_segment_index": 45,
+        "game_winner": 1,
+        "inference": "set_wins_increased_p1"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "lob"
+      ]
+    },
+    {
+      "event_id": 45,
+      "event": "side_out",
+      "event_start_timestamp": 872.07,
+      "event_end_timestamp": 878.33,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 45,
+        "next_known_segment_index": 46,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive"
+      ]
+    },
+    {
+      "event_id": 46,
+      "event": "side_out",
+      "event_start_timestamp": 885.87,
+      "event_end_timestamp": 892.47,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 46,
+        "next_known_segment_index": 47,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "service_fault"
+      ]
+    },
+    {
+      "event_id": 47,
+      "event": "score",
+      "event_start_timestamp": 896.17,
+      "event_end_timestamp": 903.27,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 47,
+        "next_known_segment_index": 48,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley",
+        "lob"
+      ]
+    },
+    {
+      "event_id": 48,
+      "event": "side_out",
+      "event_start_timestamp": 912.07,
+      "event_end_timestamp": 923.77,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 48,
+        "next_known_segment_index": 49,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "lob",
+        "drive",
+        "volley",
+        "dink"
+      ]
+    },
+    {
+      "event_id": 49,
+      "event": "score",
+      "event_start_timestamp": 942.77,
+      "event_end_timestamp": 949.23,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 49,
+        "next_known_segment_index": 50,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive",
+        "lob"
+      ]
+    },
+    {
+      "event_id": 50,
+      "event": "side_out",
+      "event_start_timestamp": 961.1,
+      "event_end_timestamp": 967.87,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 50,
+        "next_known_segment_index": 51,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "forced_error",
+        "drive"
+      ]
+    },
+    {
+      "event_id": 51,
+      "event": "score",
+      "event_start_timestamp": 988.2,
+      "event_end_timestamp": 997.03,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 2
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 51,
+        "next_known_segment_index": 52,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "lob"
+      ]
+    },
+    {
+      "event_id": 52,
+      "event": "side_out",
+      "event_start_timestamp": 1009.43,
+      "event_end_timestamp": 1012.83,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 2
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 52,
+        "next_known_segment_index": 53,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "service_fault"
+      ]
+    },
+    {
+      "event_id": 53,
+      "event": "score",
+      "event_start_timestamp": 1022.1,
+      "event_end_timestamp": 1027.67,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 2
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 53,
+        "next_known_segment_index": 54,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley"
+      ]
+    },
+    {
+      "event_id": 54,
+      "event": "side_out",
+      "event_start_timestamp": 1050.47,
+      "event_end_timestamp": 1058.07,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 2
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 54,
+        "next_known_segment_index": 55,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "forced_error",
+        "drive"
+      ]
+    },
+    {
+      "event_id": 55,
+      "event": "score",
+      "event_start_timestamp": 1069.47,
+      "event_end_timestamp": 1077.8,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 55,
+        "next_known_segment_index": 56,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley"
+      ]
+    },
+    {
+      "event_id": 56,
+      "event": "side_out",
+      "event_start_timestamp": 1093.43,
+      "event_end_timestamp": 1100.07,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 56,
+        "next_known_segment_index": 57,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 57,
+      "event": "score",
+      "event_start_timestamp": 1114.43,
+      "event_end_timestamp": 1118.6,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 57,
+        "next_known_segment_index": 58,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error",
+        "ace",
+        "forced_error",
+        "volley"
+      ]
+    },
+    {
+      "event_id": 58,
+      "event": "score",
+      "event_start_timestamp": 1127.8,
+      "event_end_timestamp": 1139.77,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 4,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 58,
+        "next_known_segment_index": 59,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 59,
+      "event": "score",
+      "event_start_timestamp": 1157.5,
+      "event_end_timestamp": 1162.6,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 59,
+        "next_known_segment_index": 60,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 60,
+      "event": "side_out",
+      "event_start_timestamp": 1173.5,
+      "event_end_timestamp": 1183.67,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 60,
+        "next_known_segment_index": 61,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 61,
+      "event": "score",
+      "event_start_timestamp": 1198.33,
+      "event_end_timestamp": 1203.43,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 4
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 61,
+        "next_known_segment_index": 62,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "lob",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 62,
+      "event": "score",
+      "event_start_timestamp": 1217.63,
+      "event_end_timestamp": 1223.2,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 62,
+        "next_known_segment_index": 63,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 63,
+      "event": "side_out",
+      "event_start_timestamp": 1235.63,
+      "event_end_timestamp": 1238.73,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 63,
+        "next_known_segment_index": 64,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": []
+    },
+    {
+      "event_id": 64,
+      "event": "side_out",
+      "event_start_timestamp": 1241.6,
+      "event_end_timestamp": 1253.33,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 64,
+        "next_known_segment_index": 65,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "overhead_smash"
+      ]
+    },
+    {
+      "event_id": 65,
+      "event": "score",
+      "event_start_timestamp": 1270.1,
+      "event_end_timestamp": 1278.83,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 65,
+        "next_known_segment_index": 66,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "volley"
+      ]
+    },
+    {
+      "event_id": 66,
+      "event": "score",
+      "event_start_timestamp": 1283.23,
+      "event_end_timestamp": 1289.1,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 66,
+        "next_known_segment_index": 67,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 67,
+      "event": "score",
+      "event_start_timestamp": 1298.13,
+      "event_end_timestamp": 1304.37,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 67,
+        "next_known_segment_index": 68,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 68,
+      "event": "score",
+      "event_start_timestamp": 1314.77,
+      "event_end_timestamp": 1323.27,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 68,
+        "next_known_segment_index": 69,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 69,
+      "event": "side_out",
+      "event_start_timestamp": 1338.57,
+      "event_end_timestamp": 1345.77,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 69,
+        "next_known_segment_index": 70,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 70,
+      "event": "side_out",
+      "event_start_timestamp": 1357.5,
+      "event_end_timestamp": 1365.43,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 70,
+        "next_known_segment_index": 71,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "forced_error",
+        "block"
+      ]
+    },
+    {
+      "event_id": 71,
+      "event": "score",
+      "event_start_timestamp": 1378.2,
+      "event_end_timestamp": 1384.6,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 71,
+        "next_known_segment_index": 72,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 72,
+      "event": "side_out",
+      "event_start_timestamp": 1393.33,
+      "event_end_timestamp": 1403.2,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 72,
+        "next_known_segment_index": 73,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "forced_error",
+        "drive"
+      ]
+    },
+    {
+      "event_id": 73,
+      "event": "side_out",
+      "event_start_timestamp": 1415.63,
+      "event_end_timestamp": 1421.87,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 73,
+        "next_known_segment_index": 74,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 74,
+      "event": "score_and_game_won",
+      "event_start_timestamp": 1432.37,
+      "event_end_timestamp": 1442.2,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 74,
+        "terminal": true,
+        "inference": "last_segment_no_next_start_snapshot"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2358 @@
+﻿"""
+浣撹偛瑙嗛閰嶉煶鐢熸垚鍣?- 鏍稿績妯″潡
+
+鍔熻兘锛?1. 瑙嗛鍏冩暟鎹娴嬶紙鏃堕暱銆佷簨浠剁被鍨嬶級
+2. 瑙嗛鏃堕棿杞村垎鏋愶紙璇嗗埆鍏抽敭鍦烘櫙锛?3. 鑷€傚簲鍙岃瑙ｈ璇嶇敓鎴愶紙瀛楁暟闅忔椂闀跨缉鏀撅紝杩愬姩绫诲瀷鍙垏鎹級
+4. TTS 璇煶鍚堟垚
+5. 闊抽鍚堝苟 + 瑙嗛 mux
+"""
+
+import os
+import json
+import time
+import re
+import asyncio
+import ssl
+import subprocess
+import tempfile
+import shutil
+import sys
+from pathlib import Path
+from datetime import timedelta
+from typing import Optional
+
+try:
+    import dashscope
+    from dashscope import MultiModalConversation
+    _DASHSCOPE_AVAILABLE = True
+except ImportError:
+    dashscope = None
+    MultiModalConversation = None
+    _DASHSCOPE_AVAILABLE = False
+try:
+    import websockets
+    _WEBSOCKETS_AVAILABLE = True
+except ImportError:
+    websockets = None
+    _WEBSOCKETS_AVAILABLE = False
+try:
+    from openai import OpenAI as _OpenAI, AsyncOpenAI as _AsyncOpenAI
+    _OPENAI_AVAILABLE = True
+except ImportError:
+    _OPENAI_AVAILABLE = False
+
+from config import (
+    DASHSCOPE_API_KEY, DASHSCOPE_MODEL,
+    COMMENTARY_API_KEY, COMMENTARY_BASE_URL, COMMENTARY_MODEL,
+    MINIMAX_API_KEY, MINIMAX_TTS_URL, MINIMAX_TTS_MODEL,
+    VOICE_CONFIG, AUDIO_CONFIG, COMMENTARY_STYLES,
+    get_duration_limits,
+)
+from pipeline.prompt_templates import (
+    build_prompt,
+    detect_event_type_from_filename,
+)
+
+
+FACTS_FIRST_SCORE_ACTION_EXAMPLES = {
+    "style1": [
+        {
+            "zh": "接发压得很深，下一拍立刻跟上，节奏一下就提起来了。",
+            "en": "Haworth drives the return deep, then steps right through the next ball and takes the rally forward.",
+        },
+        {
+            "zh": "先在过渡区扛住，再把线路打出来，网前压力马上就到了。",
+            "en": "Johnson gets stuck in transition for a beat, then punches the volley lane open and the kitchen pressure is on.",
+        },
+        {
+            "zh": "中间这球坐起来了，机会一下出来，马上就往前抓。",
+            "en": "McGuffin reads the ball sitting up, jumps on the higher reply, and turns that contact into instant pressure.",
+        },
+        {
+            "zh": "厨房线先磨两下，随后第一口提速直接把手速拉起来。",
+            "en": "Waters keeps the dink exchange quiet at first, then the first speed-up drags both sides into a fast hand battle.",
+        },
+    ],
+    "style2": [
+        {
+            "zh": "这一分从发球展开，接发和第三拍都很扎实，回合随后稳步往前推进。",
+            "en": "Haworth keeps the return deep, the third ball stays low, and the rally works forward without rushing.",
+        },
+        {
+            "zh": "先在过渡区多扛一拍，随后才把厨房线位置拿稳。",
+            "en": "Johns has to absorb one extra ball in transition before he can claim the kitchen line cleanly.",
+        },
+        {
+            "zh": "中间这球稍微浮起来，也就是从这里开始被对手压住。",
+            "en": "Ignatowich sees the reply float a little, and that higher contact is what lets the pressure move onto him.",
+        },
+        {
+            "zh": "对搓先这么磨着，直到第一口提速才真正把这一分的节奏拉开。",
+            "en": "Parenteau keeps the kitchen exchange patient until the first speed-up forces the hands to take over.",
+        },
+    ],
+    "style3": [
+        {
+            "zh": "接发压深之后，第三拍顺势往前推进，回合很快转入过渡区处理。",
+            "en": "Staksrud lands the return deep, earns a cleaner third-ball contact, and turns the rally into transition work right away.",
+        },
+        {
+            "zh": "还在过渡区时下一板就到了，也就是这里决定了这一分的形状。",
+            "en": "Ben Johns is still in transition when the next volley arrives, and that delayed kitchen position shapes the whole exchange.",
+        },
+        {
+            "zh": "有一板球明显坐高了，也就是从这一拍开始，主动权被对手拿住。",
+            "en": "Haworth recognizes the floating reply, takes the higher ball at shoulder height, and uses that contact to seize control.",
+        },
+        {
+            "zh": "厨房线先是重置和对搓，直到第一口提速把攻守关系定下来。",
+            "en": "Johns keeps the reset solid at the kitchen until the first speed-up turns the point into pure hand speed and counter control.",
+        },
+    ],
+}
+
+
+# ===========================================
+# 宸ュ叿鍑芥暟
+# ===========================================
+
+
+def _dashscope_content_to_text(content) -> str:
+    """浠?DashScope 杩斿洖鐨?message.content 瀹夊叏鎻愬彇鏂囨湰锛堝彲鑳戒负绌哄垪琛ㄦ垨瀛楃涓诧級銆?"""
+    if content is None:
+        return ""
+    if isinstance(content, str):
+        return content.strip() or ""
+    if isinstance(content, list) and len(content) > 0:
+        first = content[0]
+        if isinstance(first, dict):
+            return (first.get("text") or "").strip() or ""
+        if isinstance(first, str):
+            return first.strip() or ""
+    return ""
+
+
+def detect_clip_metadata(video_path: str) -> dict:
+    """
+    妫€娴嬭棰戠墖娈电殑鍏冩暟鎹€?
+    - 浣跨敤 ffprobe 鑾峰彇鐪熷疄鏃堕暱
+    - 浠庢枃浠跺悕瑙ｆ瀽浜嬩欢绫诲瀷鍜屽師濮嬫椂闂存埑
+
+    鏂囦欢鍚嶆牸寮忕ず渚? 001559_001624_possible_goal_exact.mp4
+    杩斿洖:
+        {
+            "duration": 25.0,           # 绉?            "event_type": "杩涚悆",        # 涓枃鍦烘櫙绫诲瀷
+            "event_type_raw": "possible_goal",  # 鍘熷鑻辨枃鍏抽敭璇?            "start_ts": "001559",
+            "end_ts": "001624",
+            "filename": "001559_001624_possible_goal_exact.mp4"
+        }
+    """
+    filepath = Path(video_path)
+    filename = filepath.stem  # 不含扩展名
+    result = {
+        "duration": 0.0,
+        "event_type": "閫氱敤",
+        "event_type_raw": "",
+        "start_ts": "",
+        "end_ts": "",
+        "filename": filepath.name,
+    }
+
+    # 1. ffprobe 鑾峰彇鏃堕暱
+    try:
+        cmd = [
+            'ffprobe', '-v', 'error',
+            '-show_entries', 'format=duration',
+            '-of', 'default=noprint_wrappers=1:nokey=1',
+            str(video_path)
+        ]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+        if proc.returncode == 0 and proc.stdout.strip():
+            result["duration"] = float(proc.stdout.strip())
+    except Exception as e:
+        print(f"  [warn] ffprobe 鑾峰彇鏃堕暱澶辫触: {e}")
+
+    # 2. 瑙ｆ瀽鏂囦欢鍚?    # 灏濊瘯鍖归厤 HHMMSS_HHMMSS_event_type 鏍煎紡
+    ts_match = re.match(r'^(\d{6})_(\d{6})_(.+)$', filename)
+    if ts_match:
+        result["start_ts"] = ts_match.group(1)
+        result["end_ts"] = ts_match.group(2)
+        event_part = ts_match.group(3)
+        # 绉婚櫎灏鹃儴淇グ璇嶅 _exact, _highlight
+        event_clean = re.sub(r'_(exact|highlight|clip|cut)$', '', event_part)
+        result["event_type_raw"] = event_clean
+    else:
+        event_clean = filename
+
+    # 3. 浜嬩欢绫诲瀷鏄犲皠
+    result["event_type"] = detect_event_type_from_filename(event_clean)
+
+    return result
+
+
+def read_lineup_file(lineup_path: str) -> str:
+    """
+    璇诲彇闃靛鏂囦欢锛堟敮鎸?xlsx / txt / json锛夈€?
+    杩斿洖: 鏍煎紡鍖栫殑闃靛鏂囨湰锛岃鍙栧け璐ユ垨鏃犳枃浠跺垯杩斿洖绌哄瓧绗︿覆銆?    """
+    if not lineup_path or not os.path.exists(lineup_path):
+        return ""
+
+    ext = Path(lineup_path).suffix.lower()
+
+    try:
+        if ext in ('.xlsx', '.xls'):
+            import pandas as pd
+            xls = pd.ExcelFile(lineup_path)
+            parts = []
+            for sheet in xls.sheet_names:
+                df = pd.read_excel(lineup_path, sheet_name=sheet)
+                parts.append(f"{sheet}:\n{df.to_string(index=False)}")
+            return "\n\n".join(parts)
+        elif ext == '.json':
+            with open(lineup_path, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+            return json.dumps(data, ensure_ascii=False, indent=2)
+        else:
+            # txt / md / csv 绛夌函鏂囨湰
+            with open(lineup_path, 'r', encoding='utf-8') as f:
+                return f.read().strip()
+    except Exception as e:
+        print(f"  [warn] 璇诲彇闃靛鏂囦欢澶辫触 ({lineup_path}): {e}")
+        return ""
+
+
+# ===========================================
+# 鏍稿績鐢熸垚鍣?# ===========================================
+
+class VideoCommentaryGenerator:
+    """瑙嗛瑙ｈ璇嶇敓鎴愬櫒"""
+
+    def __init__(
+        self,
+        dashscope_key: str = None,
+        minimax_key: str = None,
+        # new_voice.py 涓撶敤锛氶伩鍏嶄笌涓?pipeline 鐨?COMMENTARY_* 娣风敤
+        text_commentary_api_key: str = None,
+        text_commentary_base_url: str = None,
+        text_commentary_model: str = None,
+        # True锛氳В璇?key/url/model 浠呯敤涓婇潰涓夐」锛堜笉鍥炶惤鍒?COMMENTARY_*锛夛紝涓?config 閲屻€宯ew_api 鎴?DashScope銆嶄簩閫変竴涓€鑷?        use_isolated_commentary_config: bool = False,
+    ):
+        self.dashscope_key = dashscope_key or DASHSCOPE_API_KEY
+        self.minimax_key = minimax_key or MINIMAX_API_KEY
+
+        if self.dashscope_key and dashscope is not None:
+            dashscope.api_key = self.dashscope_key
+
+        # 瑙ｈ鏂囨湰鐢熸垚锛氫紭鍏堜娇鐢ㄦā鍨嬭矾鐢憋紙OpenAI 鍏煎锛夛紝鏈厤缃垯鐢?DashScope 澶氭ā鎬?        self._commentary_client = None
+        if use_isolated_commentary_config:
+            commentary_api_key = text_commentary_api_key
+            commentary_base_url = text_commentary_base_url
+        else:
+            commentary_api_key = text_commentary_api_key or COMMENTARY_API_KEY
+            commentary_base_url = text_commentary_base_url or COMMENTARY_BASE_URL
+        self._text_commentary_model = text_commentary_model or COMMENTARY_MODEL
+        if (
+            commentary_base_url
+            and "dashscope.aliyuncs.com" in commentary_base_url.lower()
+            and self._text_commentary_model
+            and self._text_commentary_model.lower().startswith("gpt")
+        ):
+            self._text_commentary_model = DASHSCOPE_MODEL
+        if _OPENAI_AVAILABLE and commentary_api_key:
+            self._commentary_client = _OpenAI(
+                api_key=commentary_api_key,
+                base_url=commentary_base_url,
+            )
+            print(f"  [info] 瑙ｈ妯″瀷: {self._text_commentary_model} @ {commentary_base_url}")
+        self._recent_action_en_stems_by_style: dict[str, list[str]] = {}
+
+    @staticmethod
+    def _action_diversity_stem_en(text: str) -> str:
+        """Summarize an English action line into a short anti-repetition stem."""
+        lowered = re.sub(r"\s+", " ", str(text or "").strip().lower())
+        if not lowered:
+            return ""
+        family_markers = [
+            ("baseline pattern", "baseline pattern"),
+            ("higher ball", "higher ball"),
+            ("extra height", "higher ball"),
+            ("changes the rhythm", "changes the rhythm"),
+            ("settles again", "settles again"),
+            ("builds real pressure", "builds real pressure"),
+            ("measured way", "measured buildup"),
+            ("deep return", "deep return"),
+            ("transition", "transition work"),
+            ("kitchen exchange", "kitchen exchange"),
+            ("hand battle", "hand battle"),
+            ("speed-up", "speed-up"),
+        ]
+        families: list[str] = []
+        for needle, label in family_markers:
+            if needle in lowered and label not in families:
+                families.append(label)
+        if families:
+            return " + ".join(families[:3])
+
+        lowered = re.sub(r"^[a-z]+(?:\s+[a-z]+)?\s+", "", lowered)
+        lowered = re.sub(r"[^a-z0-9\s-]", " ", lowered)
+        stopwords = {
+            "the", "a", "an", "and", "or", "but", "to", "of", "for", "with", "into", "onto", "on",
+            "in", "at", "from", "through", "then", "that", "this", "it", "is", "are", "was", "were",
+            "be", "been", "being", "as", "up", "down", "out", "back", "again", "both", "side", "sides",
+        }
+        tokens = [token for token in re.findall(r"[a-z0-9-]+", lowered) if token not in stopwords]
+        return " ".join(tokens[:6])
+
+    def _recent_action_diversity_block_en(self, style_id: str) -> str:
+        stems = [stem for stem in self._recent_action_en_stems_by_style.get(style_id, []) if stem]
+        if not stems:
+            return ""
+        lines = "\n".join(f"- {stem}" for stem in stems[-3:])
+        return "[Avoid sounding too close to these recent accepted English action lines]\n" + lines
+
+    def _remember_action_en(self, style_id: str, action_text: str) -> None:
+        stem = self._action_diversity_stem_en(action_text)
+        if not stem:
+            return
+        history = list(self._recent_action_en_stems_by_style.get(style_id, []))
+        if stem in history:
+            history = [item for item in history if item != stem]
+        history.append(stem)
+        self._recent_action_en_stems_by_style[style_id] = history[-3:]
+
+    def _resolve_voice_config(self, language: str = "zh", voice_config: dict = None) -> dict:
+        """瑙ｆ瀽褰撳墠璇█搴斾娇鐢ㄧ殑璇煶閰嶇疆銆?"""
+        return voice_config or VOICE_CONFIG.get(language, VOICE_CONFIG['zh'])
+
+    @staticmethod
+    def _normalize_tts_text(text: str, language: str) -> str:
+        """娓呯悊涓嶉€傚悎 TTS 鏈楄鐨勬爣鐐癸紝灏ゅ叾閬垮厤鑻辨枃鍗曡瘝琚牬鎶樺彿绮樿繛銆?"""
+        text = (text or "").strip()
+        if language == "en":
+            text = re.sub(r"\s*[鈥斺€揮\s*", ", ", text)
+            text = re.sub(r"\s*/\s*", " or ", text)
+            text = re.sub(r"\s+", " ", text)
+            text = re.sub(r"\s+([,.;:!?])", r"\1", text)
+            text = re.sub(r"([,.;:!?])(?=[A-Za-z0-9])", r"\1 ", text)
+        return text
+
+    @staticmethod
+    def _clean_commentary_output_text(text: str, language: str) -> str:
+        """娓呯悊妯″瀷鍋跺彂鐨勪笉鍙獙璇佺煭璇紝淇濊瘉 JSON銆乀TS 鍜屽瓧骞曚竴鑷淬€?"""
+        text = (text or "").strip()
+        if not text:
+            return text
+        if language == "zh":
+            text = re.sub(r"瑁佸垽鏈猍^锛?銆傦紱;]*(?:[锛?銆乗s]*(?:浣唡涓嶈繃))?", "", text)
+            text = re.sub(r"瑁佸垽(?:鏈獆娌℃湁)(?:鍑哄０|鍑洪暅|鍑虹幇|鍏ラ暅)[锛?銆乗s]*(?:浣唡涓嶈繃)?", "", text)
+            text = re.sub(r"(?:杩滅)?鐧借。閫夋墜鏈啀绉诲姩[锛?銆乗s]*", "", text)
+            text = re.sub(r"[^锛?銆傦紱;]*鏈啀绉诲姩[锛?銆乗s]*", "", text)
+            text = re.sub(r"(?:杩滅)?鐧借。閫夋墜绔欏畾鏈姩[锛?銆乗s]*", "", text)
+            text = re.sub(r"[^锛?銆傦紱;]*绔欏畾鏈姩[锛?銆乗s]*", "", text)
+            text = re.sub(r"娌℃湁鍚埌瑁佸垽(?:鍑哄０|澹伴煶)[锛?銆乗s]*(?:浣唡涓嶈繃)?", "", text)
+            text = re.sub(r"瑙備紬(?:娌℃湁|鏈?鍙嶅簲[锛?銆乗s]*(?:浣唡涓嶈繃)?", "", text)
+            text = re.sub(r"(?:鎵嬫寔|鎷跨潃|鎷?骞虫澘[锛?銆乗s]*", "", text)
+            text = re.sub(r"浠栬浆韬蛋鍚戣竟绾縖锛?銆乗s]*", "", text)
+            text = re.sub(r"鐧借。閫夋墜涔?鏀炬澗绔欎綅[锛?銆乗s]*", "", text)
+            text = re.sub(r"鐧借。閫夋墜鍥炰綅鏀炬澗[锛?銆乗s]*", "", text)
+            text = re.sub(r"鐞冨憳杞韩鍥炰綅鍑嗗涓嬩竴鍒?, "鍙屾柟鍑嗗涓嬩竴鍒?, text)
+            text = re.sub(r"鐞冨憳杞韩鍑嗗涓嬩竴鍒?, "鍙屾柟鍑嗗涓嬩竴鍒?, text)
+            text = re.sub(r"鐞冨憳璧板悜杈圭嚎鍑嗗涓嬩竴鍒?, "鍙屾柟鍑嗗涓嬩竴鍒?, text)
+            text = re.sub(r"((?:鐧芥柟|绱柟|绮夋柟|鐧借。鏂箌绱。鏂箌绮夎。鏂?)涓や汉鍚屾鍘嬪墠", r"\1鍚屾鍘嬪墠", text)
+            text = re.sub(r"((?:鐧芥柟|绱柟|绮夋柟|鐧借。鏂箌绱。鏂箌绮夎。鏂?)涓や汉鍘嬪墠", r"\1鍘嬪墠", text)
+            text = re.sub(r"((?:鐧芥柟|绱柟|绮夋柟|鐧借。鏂箌绱。鏂箌绮夎。鏂?)涓や汉杞韩鍑嗗涓嬩竴鍒?, r"\1閫€鍥炲幓鍑嗗涓嬩竴鍒?, text)
+            text = re.sub(r"((?:鐧芥柟|绱柟|绮夋柟|鐧借。鏂箌绱。鏂箌绮夎。鏂?)杞韩鍑嗗涓嬩竴鍒?, r"\1閫€鍥炲幓鍑嗗涓嬩竴鍒?, text)
+            text = re.sub(r"((?:鐧芥柟|绱柟|绮夋柟|鐧借。鏂箌绱。鏂箌绮夎。鏂?)涓や汉閫€浣嶅噯澶囦笅涓€鍒?, r"\1閫€鍥炲幓鍑嗗涓嬩竴鍒?, text)
+            text = re.sub(r"((?:鐧芥柟|绱柟|绮夋柟|鐧借。鏂箌绱。鏂箌绮夎。鏂?)閫€浣嶅噯澶囦笅涓€鍒?, r"\1閫€鍥炲幓鍑嗗涓嬩竴鍒?, text)
+            text = re.sub(r"((?:鐧芥柟|绱柟|绮夋柟|鐧借。鏂箌绱。鏂箌绮夎。鏂?)涓や汉鍑嗗涓嬩竴鍒?, r"\1鍑嗗涓嬩竴鍒?, text)
+            text = re.sub(
+                r"(鎵撴垚|鏀朵笅杩欎竴鍒唡杩欏垎鏀朵笅|杩欏垎鎷夸笅|鎴嚮寰楁墜|鍘嬬嚎寰楀垎|鐩存帴鏀朵笅)[锛? ]*瑁佸垽(?:椹笂|杩欒竟|鐩存帴)?缁欏垎[锛? ]*(?:姣旇禌)?(?:椹笂)?杞叆涓嬩竴鍒哰銆傦紒!]*",
+                r"\1锛?,
+                text,
+            )
+            text = re.sub(
+                r"(鎵撴垚|鏀朵笅杩欎竴鍒唡杩欏垎鏀朵笅|杩欏垎鎷夸笅|鎴嚮寰楁墜|鍘嬬嚎寰楀垎|鐩存帴鏀朵笅)[锛? ]*瑁佸垽(?:椹笂|杩欒竟|鐩存帴)?缁欏垎[銆傦紒!]*",
+                r"\1锛?,
+                text,
+            )
+            text = re.sub(
+                r"([锛?][^锛屻€傦紒锛焆*?(?:鎴嚮|鍘嬬嚎|鎵撴垚|寰楁墜|鏀朵笅)[^锛屻€傦紒锛焆*)[锛?]瑁佸垽(?:椹笂|杩欒竟|鐩存帴)?缁欏垎[锛?](?:姣旇禌)?(?:椹笂)?杞叆涓嬩竴鍒哰銆傦紒!]*",
+                r"\1锛岃繖鍒嗘嬁涓嬶紒",
+                text,
+            )
+            if re.search(r"(鎴嚮|鍘嬬嚎|鎵撴垚|寰楁墜|鏀朵笅)", text) and re.search(r"瑁佸垽(?:椹笂|杩欒竟|鐩存帴)?缁欏垎", text):
+                text = re.sub(
+                    r"[锛?]?瑁佸垽(?:椹笂|杩欒竟|鐩存帴)?缁欏垎[锛?]?(?:姣旇禌)?(?:椹笂)?杞叆涓嬩竴鍒哰銆傦紒!]*",
+                    "锛岃繖鍒嗘嬁涓嬶紒",
+                    text,
+                )
+            if re.search(r"(灏辨槸杩欎竴鎷峾婕備寒|鐩存帴鏀朵笅|鎵撴垚|杩欏垎鎷夸笅|鏀朵笅杩欎竴鍒?", text):
+                text = re.sub(
+                    r"[锛?]?(?:瑁佸垽(?:椹笂|杩欒竟|鐩存帴)?缁欏垎|[^锛屻€傦紒锛焆*杞叆涓嬩竴鍒唡[^锛屻€傦紒锛焆*鍑嗗涓嬩竴鍒?[銆傦紒!]*$",
+                    "锛?,
+                    text,
+                )
+            text = re.sub(r"鍔ㄤ綔鑸掑睍鍒颁綅[锛?銆乗s]*", "", text)
+            text = re.sub(r"钀藉湴鍚庤繀閫熷洖浣峓锛?锛?銆乗s]*", "", text)
+            text = re.sub(r"鍚屾鍥炰綅[锛?銆乗s]*", "", text)
+            text = re.sub(r"鍚戝悗閫€姝锛?銆乗s]*", "", text)
+            text = re.sub(r"鍚戝悗绉诲姩[锛?銆乗s]*", "", text)
+            text = re.sub(r"杞韩鍥炰綅[锛?銆乗s]*", "", text)
+            text = re.sub(r"杞韩搴嗙", "搴嗙", text)
+            text = re.sub(r"瑁佸垽[^锛?銆傦紱;]*骞虫澘[^锛?銆傦紱;]*", "瑁佸垽绀烘剰", text)
+            text = re.sub(r"[锛?锛?銆乚?\s*绱柟绔欏湪搴曠嚎鎵跺ご", "", text)
+            text = re.sub(
+                r"[锛?锛?銆乚?\s*[^锛?銆傦紱;]*(?:鏈強鍥炰綅|鏈強鍥為槻|鏈強鍥炴帴|鏈兘鍥炴帴|鏈兘鍥為槻|鏈兘鎴愬姛鍥為槻|鎶墜鎽稿ご|鎽稿ご|鎵跺ご|鏀舵墜鏀惧洖鑵伴棿|鏀惧洖鑵伴棿|璧板悜杈圭嚎|鐩厜|娉ㄨ|宸插洖浣?[^锛?銆傦紱;]*[锛?锛?銆乚?",
+                "锛?,
+                text,
+            )
+            text = re.sub(r"钃濊。瀵规墜", "瀵规墜", text)
+            text = re.sub(r"瀵规柟鎶墜鎽稿ご[锛?銆乗s]*", "", text)
+            text = text.replace("杩欐鍏堝嚭鐜颁竴鎷嶆瘮璧涘鐞?, "鍓嶉潰杩欐媿宸茬粡瀵逛笂浜?)
+            text = text.replace("鐢婚潰閲屽弻鏂瑰洿缁曞綋鍓嶈繖涓€鎷嶅畬鎴愬鐞?, "鍙屾柟鍏堟妸杩欎竴鎷嶅涓?)
+            text = text.replace("鍙屾柟鍥寸粫搴曠嚎瀹屾垚杩欎竴鎷嶅鐞?, "鍙屾柟鍏堝湪搴曠嚎椤朵簡鍑犳媿")
+            text = text.replace("鍙屾柟鍦ㄧ綉鍓嶅畬鎴愯繖鎷嶅鐞?, "缃戝墠宸茬粡鎷艰捣鏉ヤ簡")
+            text = text.replace("鐢婚潰閲屽畬鎴愪簡涓€鎷嶅ぇ骞呭害鍑荤悆", "杩欎竴鎷嶇洿鎺ユ姟寮€浜?)
+            text = text.replace("杩欎竴鎷嶈繘鍏ユ帴鍙戣〃鐜?, "鎺ュ彂杩欎竴涓嬪厛椤朵綇浜?)
+            text = text.replace("闅忓悗鍔ㄤ綔鍋滀綇锛岃繖涓€鍒嗙粨鏉?, "杩欏垎涔熻窡鐫€瀹氫笅鏉ヤ簡")
+            text = text.replace("鏈€鍚庡姩浣滃仠浣忥紝杩欎竴鍒嗙粨鏉?, "鏈€鍚庤繖鍒嗗畾涓嬫潵浜?)
+            text = text.replace("鍔ㄤ綔鍋滀綇鍚庯紝杩欎竴鍒嗙粨鏉?, "杩欎竴鎷嶆墦瀹岋紝杩欏垎涔熷畾浜?)
+            text = text.replace("鍦轰笂宸叉病鏈夐琛岀悆", "鍦轰笂宸茬粡娌℃椿鐞冧簡")
+            text = text.replace("杩欎竴鍒嗗凡缁忕粨鏉?, "杩欏垎宸茬粡瀹氫笅鏉ヤ簡")
+            text = re.sub(r"^鐢婚潰閲?, "", text)
+            text = re.sub(r"^杩欐", "", text)
+            text = re.sub(r"^闅忓悗", "", text)
+            text = re.sub(r"[锛?]{2,}", "锛?, text)
+            text = text.strip("锛?銆侊紱; ")
+            if not re.search(r"[銆傦紒锛??]$", text):
+                if re.search(r"(婕備寒|杩欎竴涓媩鏈轰細鏉ヤ簡|灏辨槸杩欎竴鎷峾鐩存帴鏀朵笅|鎵撴垚浜唡鎷夸笅浜唡鎷夸綇浜唡瀹氫笅鏉ヤ簡|缁欏垎浜?$", text):
+                    text += "锛?
+                else:
+                    text += "銆?
+        else:
+            text = re.sub(r"\s*[鈥斺€揮\s*", ", ", text)
+            text = re.sub(
+                r"(finishes cleanly|puts it away|seals it|takes the point|lands for the point),?\s*official (?:immediately )?(?:awards|gives) the point,?\s*(?:and )?(?:play )?(?:resets|moves to the next serve|next serve ready)\.?",
+                r"\1.",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"((?:volleys?|finishes?|puts it away|takes the point|lands it)[^.,!?]*)[, ]*the official (?:immediately )?(?:awards|gives) the point[, ]*(?:and )?(?:play )?(?:resets|moves to the next serve|next serve ready)\.?",
+                r"\1, and that point is gone.",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"\bthe official (?:does not|doesn't|did not|didn't) (?:speak|call)[, ]*(?:but )?",
+                "",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"\bthere is no (?:audible )?(?:call|whistle)[, ]*(?:but )?",
+                "",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"\bno call from the official yet[, ]*",
+                "",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"\b(?:with )?(?:a )?tablet in hand[, ]*",
+                "",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"[, ]*holding a tablet(?: and)?\s*",
+                "",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"[, ]*gesturing sideways",
+                "",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(r"([a-z])(?=(?:gesturing|turning)\b)", r"\1, ", text, flags=re.IGNORECASE)
+            text = re.sub(
+                r"\bhe walks toward the sideline while the white player relaxes[, ]*",
+                "",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"\bwhile the white player relaxes[, ]*",
+                "",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"\bwhite player holds position,?\s*",
+                "",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"\blands cleanly, resets position, and\b",
+                "and",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"\blands cleanly, resets position,?\s*",
+                "",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"\blands cleanly, and resets as\b",
+                "and",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"\blands and resets\.?\s*",
+                "",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(
+                r"[, ]*purple stands back and touches (?:his|her|their) head\.?",
+                ".",
+                text,
+                flags=re.IGNORECASE,
+            )
+            text = re.sub(r"\bBoth preparing\b", "Both prepare", text)
+            text = re.sub(
+                r"\blands and resets (?:fast|quickly),?\s*",
+                "",
+                text,
+                flags=re.IGNORECASE,
+            )
+        if language == "zh":
+            text = re.sub(r"[锛?銆乚\s*[锛?銆乚+", "锛?, text)
+            text = re.sub(r"([锛?銆乚)\s*([銆傦紱;])", r"\2", text)
+            text = re.sub(r"\s+", "", text)
+        else:
+            text = re.sub(r"[, ]+,", ",", text)
+            text = re.sub(r"\s{2,}", " ", text)
+            text = text.replace(", The ball", ". The ball")
+            text = text.replace(". both", ". Both")
+            text = text.replace(". point", ". Point")
+        text = text.strip(" 锛?;锛?)
+        return text
+
+    @classmethod
+    def _clean_commentary_payload(cls, payload: dict) -> dict:
+        cleaned = dict(payload or {})
+        for lang in ("zh", "en"):
+            if lang in cleaned:
+                cleaned[lang] = cls._clean_commentary_output_text(str(cleaned.get(lang) or ""), lang)
+        return cleaned
+
+    def can_generate_audio(
+        self,
+        language: str = "zh",
+        voice_config: dict = None,
+    ) -> tuple[bool, str]:
+        """妫€鏌ュ綋鍓嶈闊抽厤缃槸鍚﹀彲鐢紝杩斿洖 (鏄惁鍙敓鎴? 鍘熷洜)銆?"""
+        cfg = self._resolve_voice_config(language, voice_config)
+        provider = (cfg or {}).get("tts_provider", "minimax")
+
+        if provider == "openai":
+            if not _OPENAI_AVAILABLE:
+                return False, "鏈畨瑁?openai 搴擄紝璇?pip install openai"
+            if not (cfg or {}).get("api_key"):
+                return False, "鏈厤缃?OpenAI TTS API Key锛圤PENAI_TTS_API_KEY 鎴?COMMENTARY_API_KEY锛?
+            return True, ""
+
+        if provider != "minimax":
+            return False, f"涓嶆敮鎸佺殑 TTS provider: {provider}"
+
+        if not _WEBSOCKETS_AVAILABLE:
+            return False, "鏈畨瑁?websockets 搴擄紝璇?pip install websockets"
+        if not self.minimax_key:
+            return False, "鏈厤缃?MiniMax API Key"
+        return True, ""
+
+    def _video_backend_error(self) -> RuntimeError:
+        """杩斿洖鏃犳硶鐩存帴璇诲彇瑙嗛鏃剁殑鏄庣‘閿欒銆?"""
+        if self.dashscope_key and not _DASHSCOPE_AVAILABLE:
+            return RuntimeError(
+                "宸查厤缃?DASHSCOPE_API_KEY锛屼絾鏈畨瑁?dashscope 搴擄紝鏃犳硶鐩存帴璇诲彇瑙嗛銆?
+                "璇峰厛瀹夎 dashscope銆?
+            )
+        if self._commentary_client is not None:
+            return RuntimeError(
+                "褰撳墠 COMMENTARY_* 閰嶇疆浠呯敤浜庣函鏂囨湰瑙ｈ锛涙湰椤圭洰鐨勮棰戣В璇撮渶瑕佸彲鐩存帴璇诲彇瑙嗛鐨勫悗绔€?
+                "璇峰畨瑁?dashscope锛屽苟閰嶇疆鍙敤鐨?DASHSCOPE_API_KEY / DASHSCOPE_MODEL銆?
+            )
+        return RuntimeError(
+            "鏈厤缃彲鐩存帴璇诲彇瑙嗛鐨勮В璇存ā鍨嬨€傝瀹夎 dashscope锛屽苟璁剧疆"
+            " DASHSCOPE_API_KEY 涓?DASHSCOPE_MODEL銆?
+        )
+
+    # ===========================================
+    # 瑙ｈ璇嶇敓鎴?    # ===========================================
+    @staticmethod
+    def _candidate_text_models(model_name: str) -> list[str]:
+        """涓哄吋瀹硅矾鐢卞噯澶囧彲閲嶈瘯鐨勬ā鍨嬪悕鍊欓€夈€?"""
+        normalized = str(model_name or "").strip()
+        if not normalized:
+            return []
+        candidates = [normalized]
+        if "/" in normalized:
+            alias = normalized.rsplit("/", 1)[-1].strip()
+            if alias and alias not in candidates:
+                candidates.append(alias)
+        return candidates
+
+    def _call_text_llm(self, prompt: str, temperature: float = 0.7) -> str:
+        """绾枃鏈?LLM 璋冪敤锛堟棤鐢婚潰锛岀畝鍗曟ā寮忔垨闄嶇骇鐢級銆?"""
+        if self._commentary_client is not None:
+            last_error = None
+            candidate_models = self._candidate_text_models(self._text_commentary_model)
+            for candidate_model in candidate_models:
+                try:
+                    resp = self._commentary_client.chat.completions.create(
+                        model=candidate_model,
+                        messages=[{"role": "user", "content": prompt}],
+                        temperature=temperature,
+                    )
+                    if candidate_model != self._text_commentary_model:
+                        print(
+                            f"  [warn] 瑙ｈ妯″瀷 {self._text_commentary_model} 涓嶅彲鐢紝"
+                            f"宸茶嚜鍔ㄥ洖閫€鍒?{candidate_model}"
+                        )
+                        self._text_commentary_model = candidate_model
+                    return resp.choices[0].message.content or ""
+                except Exception as exc:
+                    last_error = exc
+                    err_text = str(exc).lower()
+                    should_retry = (
+                        candidate_model != candidate_models[-1]
+                        and (
+                            "model_not_found" in err_text
+                            or "no available channel for model" in err_text
+                        )
+                    )
+                    if not should_retry:
+                        raise
+            if last_error is not None:
+                raise last_error
+        if self.dashscope_key:
+            if not _DASHSCOPE_AVAILABLE:
+                raise RuntimeError(
+                    "宸查厤缃?DASHSCOPE_API_KEY锛屼絾鏈畨瑁?dashscope 搴撱€?
+                    "璇峰厛瀹夎 dashscope锛屾垨鏀圭敤 COMMENTARY_* 绾枃鏈ā鍨嬨€?
+                )
+            response = MultiModalConversation.call(
+                model=DASHSCOPE_MODEL,
+                messages=[{"role": "user", "content": [{"text": prompt}]}],
+            )
+            if response.status_code == 200:
+                return _dashscope_content_to_text(response.output.choices[0].message.content)
+            raise Exception(f"瑙ｈ LLM 璋冪敤澶辫触: {response.code} - {response.message}")
+        raise RuntimeError(
+            "鏈厤缃В璇存ā鍨嬶細璇疯缃?COMMENTARY_API_KEY 涓?COMMENTARY_BASE_URL銆丆OMMENTARY_MODEL锛屾垨璁剧疆 DASHSCOPE_API_KEY 浣跨敤鍗冮棶銆?
+        )
+
+    @staticmethod
+    def _extract_first_json_block(raw: str) -> dict:
+        raw = str(raw or "").strip()
+        if not raw:
+            return {}
+        try:
+            match = re.search(r"\{[\s\S]*\}", raw)
+            return json.loads(match.group(0) if match else raw)
+        except Exception:
+            return {}
+
+    @staticmethod
+    def _normalize_observable_actions(value) -> list[str]:
+        if not isinstance(value, list):
+            return []
+        actions: list[str] = []
+        seen: set[str] = set()
+        for item in value:
+            text = str(item or "").strip()
+            text = re.sub(r"\s+", "", text)
+            text = text.strip("锛?銆傦紱; ")
+            if not text or text.lower() == "unknown":
+                continue
+            if len(text) > 18:
+                text = text[:18].rstrip("锛?銆傦紱; ")
+            if text in seen:
+                continue
+            seen.add(text)
+            actions.append(text)
+        return actions[:4]
+
+    @staticmethod
+    def _build_timing_hints(scene_info: dict) -> dict:
+        timing = dict((scene_info or {}).get("ball_timing") or {})
+        if not timing:
+            return {}
+        try:
+            from run_pickleball_clips import (
+                _build_semantic_timeline_lines,
+                _last_bounce_zone_label,
+                _timing_pattern_label,
+            )
+        except Exception:
+            _build_semantic_timeline_lines = None
+            _last_bounce_zone_label = None
+            _timing_pattern_label = None
+        key_offsets: list[float] = []
+        for item in (
+            list(timing.get("hit_offsets_sec") or [])
+            + list(timing.get("bounce_offsets_sec") or [])
+            + list(timing.get("crossing_offsets_sec") or [])
+        ):
+            try:
+                value = round(float(item), 3)
+            except Exception:
+                continue
+            if not key_offsets or abs(value - key_offsets[-1]) > 0.08:
+                key_offsets.append(value)
+        semantic_lines = _build_semantic_timeline_lines(timing, "zh") if _build_semantic_timeline_lines else []
+        last_bounce_distance = timing.get("last_bounce_distance_to_net_px")
+        last_bounce_zone = (
+            _last_bounce_zone_label(last_bounce_distance, "zh")
+            if _last_bounce_zone_label and last_bounce_distance is not None
+            else "unknown"
+        )
+        rally_pattern = _timing_pattern_label(timing, "zh") if _timing_pattern_label else "unknown"
+        return {
+            "visible_window": (
+                round(float(timing.get("visible_start_sec") or 0.0), 3),
+                round(float(timing.get("visible_end_sec") or 0.0), 3),
+            ),
+            "hit_count": len(list(timing.get("hit_offsets_sec") or [])),
+            "bounce_count": len(list(timing.get("bounce_offsets_sec") or [])),
+            "crossing_count": len(list(timing.get("crossing_offsets_sec") or [])),
+            "hit_offsets": list(timing.get("hit_offsets_sec") or [])[:6],
+            "bounce_offsets": list(timing.get("bounce_offsets_sec") or [])[:6],
+            "crossing_offsets": list(timing.get("crossing_offsets_sec") or [])[:6],
+            "key_offsets": key_offsets[:4],
+            "last_bounce_distance_to_net_px": last_bounce_distance,
+            "last_bounce_zone": last_bounce_zone,
+            "rally_pattern": rally_pattern,
+            "is_dink_rally": bool(timing.get("is_dink_rally")),
+            "volley_count": int(timing.get("volley_count") or 0),
+            "groundstroke_count": int(timing.get("groundstroke_count") or 0),
+            "fast_shots": int(timing.get("fast_shots") or 0),
+            "lob_shots": int(timing.get("lob_shots") or 0),
+            "dominant_direction": str(timing.get("dominant_direction") or "balanced"),
+            "vis_ratio": round(float(timing.get("vis_ratio") or 0.0), 3),
+            "tracking_reliable": bool(timing.get("tracking_reliable", False)),
+            "semantic_lines": semantic_lines[:4],
+            "timing_quality": str(timing.get("timing_quality") or "low"),
+        }
+
+    def _build_facts_first_action_prompt(self, scene_info: dict, commentator_role: str, style_id: str, duration: float, language: str = "zh") -> str:
+        structured_analysis = dict((scene_info or {}).get("structured_analysis") or {})
+        structured_fact = dict((scene_info or {}).get("structured_fact") or {})
+        timing_hints = self._build_timing_hints(scene_info)
+        examples = FACTS_FIRST_SCORE_ACTION_EXAMPLES.get(style_id) or FACTS_FIRST_SCORE_ACTION_EXAMPLES["style1"]
+        lang = str(language or "zh").lower()
+        is_en = lang.startswith("en")
+
+        observable_actions = self._normalize_observable_actions(structured_analysis.get("observable_actions"))
+        observable_block = "\n".join(f"- {item}" for item in observable_actions) if observable_actions else "- 褰撳墠鍔ㄤ綔淇℃伅鏈夐檺锛屽彧鍥寸粫鏈€娓呮鐨勪竴涓や釜鍙澶勭悊鏉ヨ銆?
+        forbidden_claims = structured_analysis.get("forbidden_claims") or []
+        forbidden_block = "\n".join(f"- {str(item).strip()}" for item in forbidden_claims if str(item or "").strip())
+        if not forbidden_block:
+            forbidden_block = "- 涓嶈鎻愬墠璇磋皝寰楀垎锛屼笉瑕佹姤姣斿垎锛屼笉瑕佽涓嬩竴鍒嗚皝鍙戠悆銆?
+
+        current_server_name = str(structured_fact.get("current_server_name") or "").strip()
+        winner_name = str(structured_fact.get("winner_player_name") or "").strip()
+        score_after_text = str(structured_fact.get("score_after_text") or "").strip()
+        side_out_flag = bool(structured_fact.get("side_out_flag"))
+        critical_flags = []
+        if structured_fact.get("is_match_won"):
+            critical_flags.append("宸茬‘璁よ繖鏄洿鎺ユ嬁涓嬫瘮璧涚殑涓€鍒?)
+        elif structured_fact.get("is_game_won"):
+            critical_flags.append("宸茬‘璁よ繖鏄洿鎺ユ嬁涓嬩竴灞€鐨勪竴鍒?)
+        elif structured_fact.get("is_match_point"):
+            critical_flags.append("宸茬‘璁よ繖鏄禌鐐?)
+        elif structured_fact.get("is_game_point"):
+            critical_flags.append("宸茬‘璁よ繖鏄眬鐐?)
+        critical_block = "\n".join(f"- {item}" for item in critical_flags) or "- 褰撳墠娌℃湁棰濆鍏抽敭鍒嗘爣绛俱€?
+
+        example_block = []
+        for idx, example in enumerate(examples[:4], start=1):
+            example_block.append(f"绀轰緥{idx}:")
+            example_block.append(f"{{\"action_zh\": \"{example['zh']}\", \"action_en\": \"{example['en']}\"}}")
+        examples_text = "\n".join(example_block)
+        timing_block = "- 鏈彁渚涢澶栨椂闂撮敋鐐广€?
+        if timing_hints:
+            semantic_lines = [f"- {item}" for item in timing_hints.get("semantic_lines") or []]
+            hit_offsets_text = ", ".join(f"{item:.2f}s" for item in timing_hints.get("hit_offsets") or [])
+            bounce_offsets_text = ", ".join(f"{item:.2f}s" for item in timing_hints.get("bounce_offsets") or [])
+            crossing_offsets_text = ", ".join(f"{item:.2f}s" for item in timing_hints.get("crossing_offsets") or [])
+            timing_block = "\n".join(
+                semantic_lines + [
+                    f"- rally_pattern: {timing_hints.get('rally_pattern', 'unknown')}",
+                    f"- volley_count: {timing_hints.get('volley_count', 0)}, groundstroke_count: {timing_hints.get('groundstroke_count', 0)}",
+                    f"- fast_shots: {timing_hints.get('fast_shots', 0)}, lob_shots: {timing_hints.get('lob_shots', 0)}",
+                    f"- dominant_direction: {timing_hints.get('dominant_direction', 'balanced')}",
+                    f"- visible_window: {timing_hints['visible_window'][0]:.2f}s - {timing_hints['visible_window'][1]:.2f}s",
+                    f"- hit_offsets: {hit_offsets_text or 'unknown'}",
+                    f"- bounce_offsets: {bounce_offsets_text or 'unknown'}",
+                    f"- crossing_offsets: {crossing_offsets_text or 'unknown'}",
+                    f"- last_bounce_zone: {timing_hints.get('last_bounce_zone', 'unknown')} ({timing_hints.get('last_bounce_distance_to_net_px', 'unknown')}px)",
+                    f"- tracking_reliable: {timing_hints.get('tracking_reliable', False)} ({timing_hints.get('vis_ratio', 0.0):.0%})",
+                    f"- timing_quality: {timing_hints.get('timing_quality', 'low')}",
+                ]
+            )
+
+        if is_en:
+            example_block_en = []
+            for idx, example in enumerate(examples[:4], start=1):
+                example_block_en.append(f"Example {idx}:")
+                example_block_en.append(f'{{"action_en": "{example["en"]}"}}')
+            examples_text_en = "\n".join(example_block_en)
+            recent_diversity_block_en = self._recent_action_diversity_block_en(style_id)
+            if style_id == "style1":
+                style_action_block_en = "\n".join([
+                    "- Style target: high-energy live commentary.",
+                    "- Build the action, lift the pace, and land one sharp emotional beat inside the sentence when it is earned.",
+                    "- Favor punchy live verbs like jumps on it, steps through it, gets forward, or snaps the exchange open.",
+                    "- The emotion must stay attached to a visible action: a jump on the ball, a clean speed-up, a sharp put-away, or a fast kitchen exchange.",
+                    "- Even in the energetic style, stay concrete: describe the ball that sits up, the lane that opens, or the first speed-up that changes the point.",
+                ])
+            elif style_id == "style2":
+                style_action_block_en = "\n".join([
+                    "- Style target: measured play-by-play.",
+                    "- Every sentence must carry useful information: return depth, third-ball quality, transition position, kitchen pressure, reset quality, or pace change.",
+                    "- Prefer calm, exact verbs like absorbs, works forward, stays low, blocks back, or redirects crosscourt.",
+                    "- Do not use empty filler like 'the action builds' or 'the rally continues' unless you also say how it builds.",
+                ])
+            else:
+                style_action_block_en = "\n".join([
+                    "- Style target: professional live analysis.",
+                    "- Identify the tactical hinge of the rally in plain broadcast language: third-ball quality, transition work, kitchen control, reset quality, speed-up timing, or put-away contact.",
+                    "- Use pickleball terms only when the picture clearly supports them, and keep them inside the live call rather than explaining them.",
+                    "- Make the sentence sound like a top analyst on a live call: compact, specific, and anchored to the contact or position that changes the point.",
+                ])
+            timing_lines_en = []
+            if timing_hints:
+                timing_lines_en.extend([
+                    "[Ball timing hints]",
+                    f"- rally pattern: {timing_hints.get('rally_pattern', 'unknown')}",
+                    f"- volley count: {timing_hints.get('volley_count', 0)}, groundstroke count: {timing_hints.get('groundstroke_count', 0)}",
+                    f"- fast shots: {timing_hints.get('fast_shots', 0)}, lob shots: {timing_hints.get('lob_shots', 0)}",
+                    f"- dominant direction: {timing_hints.get('dominant_direction', 'balanced')}",
+                    f"- visible window: {timing_hints['visible_window'][0]:.2f}s - {timing_hints['visible_window'][1]:.2f}s",
+                    f"- hit offsets: {', '.join(f'{item:.2f}s' for item in timing_hints.get('hit_offsets') or []) or 'unknown'}",
+                    f"- bounce offsets: {', '.join(f'{item:.2f}s' for item in timing_hints.get('bounce_offsets') or []) or 'unknown'}",
+                    f"- crossing offsets: {', '.join(f'{item:.2f}s' for item in timing_hints.get('crossing_offsets') or []) or 'unknown'}",
+                    f"- last bounce zone: {timing_hints.get('last_bounce_zone', 'unknown')} ({timing_hints.get('last_bounce_distance_to_net_px', 'unknown')}px)",
+                    f"- tracking reliable: {timing_hints.get('tracking_reliable', False)} ({timing_hints.get('vis_ratio', 0.0):.0%})",
+                    f"- timing quality: {timing_hints.get('timing_quality', 'low')}",
+                ])
+            timing_block_en = chr(10).join(timing_lines_en) if timing_lines_en else "[Ball timing hints]\n- none"
+            return f"""
+{commentator_role}
+
+[Task]
+Write one English action sentence for the clip. Do not write the result sentence. The result line is assembled by code from confirmed facts.
+
+[Confirmed result facts for constraint only, do not reveal in the action line]
+- Current server: {current_server_name or "unknown"}
+- Point winner: {winner_name or "unknown"}
+- Score after the point: {score_after_text or "unknown"}
+- Side-out: {"yes" if side_out_flag else "no"}
+{critical_block}
+
+[Structured visual analysis]
+- phase: {structured_analysis.get("phase") or "unknown"}
+- key_action: {structured_analysis.get("key_action") or "unknown"}
+- visible_outcome: {structured_analysis.get("visible_outcome") or "unknown"}
+- point_end_reason: {structured_analysis.get("point_end_reason") or "unknown"}
+- point_end_reason_confidence: {structured_analysis.get("point_end_reason_confidence") or "low"}
+{observable_block}
+
+{timing_block_en}
+
+{recent_diversity_block_en}
+
+[Forbidden from the action sentence]
+{forbidden_block}
+
+[Action sentence rules]
+- Only describe visible action, positions, and tempo changes.
+- Sound like live broadcast commentary, not a recap.
+- Do not reveal who wins the point, the score, or who serves next.
+- Do not re-open with a serve line. The serve clause is handled separately.
+- If the picture is thin, stay compact and do not force extra filler.
+- Start with the confirmed real surname when one is available, but vary the verb frame instead of reusing the same opening pattern every time.
+- Include at least one concrete visible hinge: shot type, contact height, ball depth, transition position, kitchen arrival, pop-up, floating reply, or first speed-up.
+- Avoid stock abstractions like 'baseline pattern', 'higher ball', 'changes the rhythm', 'pattern settles again', 'builds real pressure', or 'develops in a measured way' unless the picture truly gives nothing more specific.
+- If two clips have similar timing hints, vary the surface form anyway. Do not echo the same phrase family across clips.
+- Prefer the ball that changes the point over vague summary wording about pattern or rhythm.
+{style_action_block_en}
+
+{examples_text_en}
+
+Output strict JSON only:
+{{"action_en": "<live action only, no result>"}}
+""".strip()
+
+        return f"""
+{commentator_role}
+
+浣犵幇鍦ㄥ彧璐熻矗鐢熸垚鈥滃姩浣滃彞鈥濓紝涓嶈兘鐢熸垚缁撴灉鍙ャ€傜粨鏋滃彞浼氱敱浠ｇ爜灞傛牴鎹凡纭浜嬪疄妯℃澘鐢熸垚銆?
+銆愯繖鏉＄悆宸茬‘璁ょ殑缁撴灉浜嬪疄锛屼粎渚涚害鏉燂紝涓嶅彲鍦ㄥ姩浣滃彞閲屾彁鍓嶈鍑恒€?- 褰撳墠鍙戠悆鏂癸細{current_server_name or "unknown"}
+- 鏈垎寰楀垎鏂癸細{winner_name or "unknown"}
+- 鏈垎杩囧悗姣斿垎锛歿score_after_text or "unknown"}
+- 鏄惁 side-out锛歿"yes" if side_out_flag else "no"}
+{critical_block}
+
+銆愯棰戠粨鏋勫寲鍒嗘瀽锛堝彧鎻忚堪鍙杩囩▼锛夈€?- phase: {structured_analysis.get("phase") or "unknown"}
+- key_action: {structured_analysis.get("key_action") or "unknown"}
+- visible_outcome: {structured_analysis.get("visible_outcome") or "unknown"}
+- point_end_reason: {structured_analysis.get("point_end_reason") or "unknown"}
+- point_end_reason_confidence: {structured_analysis.get("point_end_reason_confidence") or "low"}
+{observable_block}
+
+銆愭椂闂撮敋鐐规彁绀猴紙鍙府鍔╀綘鐩綇鑺傚锛屼笉浠ｈ〃棰濆浜嬪疄锛夈€?{timing_block}
+
+銆愮姝㈠啓杩涘姩浣滃彞鐨勫唴瀹广€?{forbidden_block}
+
+銆愬姩浣滃彞瑕佹眰銆?- 鍙啓褰撳墠鐢婚潰閲屽彲瑙佺殑鍔ㄤ綔銆佷綅缃€佽妭濂忓彉鍖栥€?- 涓枃鍜岃嫳鏂囬兘瑕佸儚瀹炴椂瑙ｈ锛屼笉瑕佸啓鎴愭憳瑕併€佸鐩樻垨璇存槑鏂囥€?- 涓枃鍔ㄤ綔鍙ュ繀椤荤敤鐜板湪鏃跺拰鐜板満鍙ｅ惢锛屽彲浠ユ洿鏈夊姴锛屼絾涓嶈鍫嗗緢澶氭劅鍙硅瘝銆?- 鑻辨枃鍔ㄤ綔鍙ュ繀椤诲儚 live broadcast锛屼笉瑕佺炕璇戣厰銆?- 涓枃閲屼笉瑕佽璋佸緱鍒嗐€佹瘮鍒嗗灏戙€佷笅涓€鍒嗚皝鍙戠悆銆?- 鑻辨枃閲屼笉瑕佽 who wins the point, the score, or who serves next.
+- 鍔ㄤ綔鍙ラ噷涓嶈鍐嶉噸澶嶁€滃厛鐪嬪彂鐞?/ 鍙戠悆璧锋墜寰堝共鑴?/ 鍙戠悆涓€寮€鍑烘潵 / 鍙戠悆涓€寮€ / 杩欎竴鍒嗗厛鐢盭鍙戠悆鈥濊繖浜涘紑鐞冭瘽澶淬€?- 濡傛灉寮€鐞冧俊鎭凡缁忕敱浠ｇ爜灞傜殑 serve_clause 璇磋繃锛屽姩浣滃彞灏卞彧浠庢帴鍙戙€佸帇娣便€佸鎷夈€佺綉鍓嶃€佹彁閫熷紑濮嬨€?- 濡傛灉鐢婚潰淇℃伅涓嶅锛屽氨鍥寸粫鏈€鏄庢樉鐨勫彂鐞冭捣鎵嬨€佹帴鍙戝帇娣便€佺涓夋媿鎺ㄨ繘銆佺綉鍓嶅帇杩垨瑁佸垽纭鏉ュ啓銆?- 濡傛灉褰撳墠杩欐娌℃湁瓒冲鏂扮殑鍔ㄤ綔淇℃伅锛屼笉瑕佷负浜嗗噾瀛楁暟纭ˉ寮€鍦哄彞锛屽畞鍙暀绌烘垨鍙啓涓€鍙ユ渶鐭殑浜嬪疄鍙ャ€?- 绂佹鍐欌€滃垰涓€寮€鐞冿紝鍥炲悎灏卞線鍓嶆帹浜嗏€濃€滅悆涓€寮€鍑烘潵锛岃妭濂忓氨寰€鍓嶆帹浜嗏€濃€滃紑鍦鸿繖鍙ｆ皵鍏堥《浣忎簡鈥濊繖绫绘病鏈夊叿浣撲俊鎭殑杩囧満鍙ャ€?- 涓枃鐩爣鏈楄鏃堕暱绾?{max(duration * 0.45, 2.4):.1f} 绉掞紝瀹佸彲澶氱粰涓€鎷嶅姩浣滐紝涔熶笉瑕佸お鐭€?- 鍙緭鍑轰弗鏍?JSON锛?{{
+  "action_zh": "<鍙鍔ㄤ綔杩囩▼锛屼笉璁茬粨鏋?",
+  "action_en": "<only the live action, no winner or score>"
+}}
+
+銆愬姩浣滃瀷绀轰緥锛屽彧瀛﹁妭濂忥紝涓嶈鍊熺敤缁撴灉楠ㄦ灦銆?{examples_text}
+""".strip()
+
+    def generate_structured_analysis(
+        self,
+        video_path: str,
+        scene_info: dict,
+        duration: float = 0,
+    ) -> dict:
+        """楂橀闄?score 璧涢亾浣跨敤鐨勪竴娆℃€ц棰戠粨鏋勫寲鍒嗘瀽銆?"""
+        clip_duration = float(duration or 0) or max(
+            float((scene_info or {}).get("end_time", 0) or 0) - float((scene_info or {}).get("start_time", 0) or 0),
+            0.0,
+        )
+        if clip_duration <= 0:
+            clip_duration = 8.7
+
+        key_action_hint = str((scene_info or {}).get("key_event_focus") or "").strip()
+        timing_hints = self._build_timing_hints(scene_info)
+        timing_block = "- 鏃犻澶?timing hints銆?
+        if timing_hints:
+            semantic_lines = [f"- {item}" for item in timing_hints.get("semantic_lines") or []]
+            hit_offsets_text = ", ".join(f"{item:.2f}s" for item in timing_hints.get("hit_offsets") or [])
+            bounce_offsets_text = ", ".join(f"{item:.2f}s" for item in timing_hints.get("bounce_offsets") or [])
+            crossing_offsets_text = ", ".join(f"{item:.2f}s" for item in timing_hints.get("crossing_offsets") or [])
+            timing_block = "\n".join(
+                semantic_lines + [
+                    f"- rally_pattern: {timing_hints.get('rally_pattern', 'unknown')}",
+                    f"- volley_count: {timing_hints.get('volley_count', 0)}, groundstroke_count: {timing_hints.get('groundstroke_count', 0)}",
+                    f"- fast_shots: {timing_hints.get('fast_shots', 0)}, lob_shots: {timing_hints.get('lob_shots', 0)}",
+                    f"- dominant_direction: {timing_hints.get('dominant_direction', 'balanced')}",
+                    f"- visible_window: {timing_hints['visible_window'][0]:.2f}s - {timing_hints['visible_window'][1]:.2f}s",
+                    f"- hit_offsets: {hit_offsets_text or 'unknown'}",
+                    f"- bounce_offsets: {bounce_offsets_text or 'unknown'}",
+                    f"- crossing_offsets: {crossing_offsets_text or 'unknown'}",
+                    f"- last_bounce_zone: {timing_hints.get('last_bounce_zone', 'unknown')} ({timing_hints.get('last_bounce_distance_to_net_px', 'unknown')}px)",
+                    f"- tracking_reliable: {timing_hints.get('tracking_reliable', False)} ({timing_hints.get('vis_ratio', 0.0):.0%})",
+                    f"- timing_quality: {timing_hints.get('timing_quality', 'low')}",
+                ]
+            )
+        prompt = f"""
+浣犳槸鍖瑰厠鐞冭棰戠粨鏋勫寲鍒嗘瀽鍛樸€傝鍙牴鎹綋鍓嶈棰戠墖娈佃緭鍑虹粨鏋勫寲 JSON锛屼笉瑕佸啓瑙ｈ銆?
+瑙勫垯锛?- 鍙～鍐欎綘鑳戒粠鐢婚潰楂樼疆淇＄‘璁ょ殑鍐呭銆?- 涓嶈鏍规嵁搴嗙銆佺珯浣嶃€佽鍒ゅ姩浣滃幓鐚滃嚭鐣屻€佷笅缃戙€佸埗鑳滃垎鎴栨湭鍙婂洖闃层€?- 涓嶈鏍规嵁姣斿垎鎴?score 鏍囩鍘绘帹鏂皝寰楀垎銆?- observable_actions 鍙褰曟寜鏃堕棿椤哄簭鍙鐨勫姩浣?闃舵锛屾瘡鏉′笉瓒呰繃 15 涓眽瀛椼€?- 鐪嬩笉娓呭氨鍐?null 鎴?unknown銆?
+褰撳墠鎻愮ず锛?- 鍊欓€夊叧閿簨浠讹細{key_action_hint or "unknown"}
+- 鐗囨鏃堕暱锛歿clip_duration:.1f}s
+
+涓ユ牸杈撳嚭 JSON锛?{{
+  "phase": "live_rally|point_end|dead_ball|official_call|celebration|unknown",
+  "key_action": "serve|return|dink_exchange|kitchen_volley|big_action|baseline_rally|official_call|unknown",
+  "observable_actions": ["鎸夋椂闂撮『搴忓垪鍑?-4涓彲瑙佸姩浣?],
+  "point_ended": true,
+  "point_end_reason": "ball_out|ball_in_net|volley_winner|official_call_only|unknown",
+  "point_end_reason_confidence": "high|medium|low",
+  "visible_outcome": "ball_out|ball_in_net|ball_landed|official_call|celebration_only|unknown",
+  "winner_side": "near|far|white|lavender|unknown",
+  "winner_confidence": "high|medium|low",
+  "score_visible": "X:X|unknown",
+  "score_confidence": "high|medium|low",
+  "forbidden_claims": ["涓嶈兘璇寸殑鐚滄祴"]
+}}
+""".strip()
+        if timing_hints:
+            prompt = prompt.replace(
+                '涓ユ牸杈撳嚭 JSON锛歿{',
+                f'銆愭椂闂撮敋鐐规彁绀猴紙鍙府鍔╀綘閲嶇偣鐩綇杩欎簺鏃跺埢锛屼笉浠ｈ〃棰濆浜嬪疄锛夈€慭n{timing_block}\n\n涓ユ牸杈撳嚭 JSON锛歿{',
+                1,
+            )
+        raw = self._call_commentary_with_video(prompt, video_path, clip_duration)
+        fact = self._extract_first_json_block(raw)
+        if not isinstance(fact, dict):
+            return {}
+        valid_phase = {"live_rally", "point_end", "dead_ball", "official_call", "celebration", "unknown"}
+        valid_action = {"serve", "return", "dink_exchange", "kitchen_volley", "big_action", "baseline_rally", "official_call", "unknown"}
+        valid_reason = {"ball_out", "ball_in_net", "volley_winner", "official_call_only", "unknown"}
+        valid_outcome = {"ball_out", "ball_in_net", "ball_landed", "official_call", "celebration_only", "unknown"}
+        valid_winner_side = {"near", "far", "white", "lavender", "unknown"}
+        valid_conf = {"high", "medium", "low"}
+
+        fact["phase"] = str(fact.get("phase") or "unknown").strip().lower()
+        if fact["phase"] not in valid_phase:
+            fact["phase"] = "unknown"
+        fact["key_action"] = str(fact.get("key_action") or "unknown").strip().lower()
+        if fact["key_action"] not in valid_action:
+            fact["key_action"] = "unknown"
+        fact["observable_actions"] = self._normalize_observable_actions(fact.get("observable_actions"))
+        fact["point_ended"] = bool(fact.get("point_ended"))
+        fact["point_end_reason"] = str(fact.get("point_end_reason") or "unknown").strip().lower()
+        if fact["point_end_reason"] not in valid_reason:
+            fact["point_end_reason"] = "unknown"
+        fact["point_end_reason_confidence"] = str(fact.get("point_end_reason_confidence") or "low").strip().lower()
+        if fact["point_end_reason_confidence"] not in valid_conf:
+            fact["point_end_reason_confidence"] = "low"
+        fact["visible_outcome"] = str(fact.get("visible_outcome") or "unknown").strip().lower()
+        if fact["visible_outcome"] not in valid_outcome:
+            fact["visible_outcome"] = "unknown"
+        fact["winner_side"] = str(fact.get("winner_side") or "unknown").strip().lower()
+        if fact["winner_side"] not in valid_winner_side:
+            fact["winner_side"] = "unknown"
+        fact["winner_confidence"] = str(fact.get("winner_confidence") or "low").strip().lower()
+        if fact["winner_confidence"] not in valid_conf:
+            fact["winner_confidence"] = "low"
+        score_visible = str(fact.get("score_visible") or "unknown").strip().replace("锛?, ":")
+        fact["score_visible"] = score_visible if score_visible else "unknown"
+        fact["score_confidence"] = str(fact.get("score_confidence") or "low").strip().lower()
+        if fact["score_confidence"] not in valid_conf:
+            fact["score_confidence"] = "low"
+        if not isinstance(fact.get("forbidden_claims"), list):
+            fact["forbidden_claims"] = []
+        fact["forbidden_claims"] = [str(item).strip() for item in fact.get("forbidden_claims", []) if str(item or "").strip()][:8]
+        return fact
+
+    def generate_facts_first_action_all_styles(
+        self,
+        scene_info: dict,
+        duration: float = 0,
+        sport: str = None,
+        style_ids: list[str] | None = None,
+        language: str = "zh",
+    ) -> dict[str, dict]:
+        """鍩轰簬缁撴瀯鍖栦簨瀹炲仛绾枃鏈姩浣滃彞鐢熸垚锛屼笉閲嶅鐪嬭棰戙€?"""
+        from pipeline.prompt_templates import get_sport_config
+
+        cfg = get_sport_config(sport)
+        styles_to_run = cfg.commentator_styles
+        if style_ids is not None:
+            requested = set(style_ids)
+            styles_to_run = [s for s in styles_to_run if s["id"] in requested]
+
+        results: dict[str, dict] = {}
+        for style in styles_to_run:
+            style_id = style["id"]
+            label = style.get("label", style_id)
+            role = style.get("role_en") if str(language or "zh").lower().startswith("en") else style["role"]
+            prompt = self._build_facts_first_action_prompt(scene_info, role, style_id, float(duration or 0), language=language)
+            print(f"    [gen] [{label}] 鍔ㄤ綔鍙ョ敓鎴愪腑锛堢函鏂囨湰锛?..")
+            raw = self._call_text_llm(prompt, temperature=0.4)
+            payload = self._extract_first_json_block(raw)
+            if not isinstance(payload, dict):
+                payload = {}
+            if str(language or "zh").lower().startswith("en"):
+                action_zh = ""
+                action_en = self._clean_commentary_output_text(str(payload.get("action_en") or "").strip(), "en")
+                self._remember_action_en(style_id, action_en)
+            else:
+                action_zh = self._clean_commentary_output_text(str(payload.get("action_zh") or "").strip(), "zh")
+                action_en = self._clean_commentary_output_text(str(payload.get("action_en") or "").strip(), "en")
+            results[style_id] = {
+                "label": label,
+                "action_zh": action_zh,
+                "action_en": action_en,
+            }
+        return results
+
+    def _call_commentary_with_video(self, prompt: str, video_path: str, duration: float) -> str:
+        """
+        甯︾敾闈㈢殑瑙ｈ LLM 璋冪敤锛氭ā鍨嬭兘鐪嬪埌瑙嗛鍐呭锛岀粨鍚?scene_info 鐢熸垚瑙ｈ銆?        - DashScope锛氱洿鎺ヤ紶瑙嗛 URL
+        """
+        if self.dashscope_key and _DASHSCOPE_AVAILABLE:
+            video_url = f"file://{os.path.abspath(video_path)}"
+            messages = [
+                {"role": "user", "content": [{"video": video_url}, {"text": prompt}]}
+            ]
+            last_error: Exception | None = None
+            for attempt in range(1, 4):
+                try:
+                    response = MultiModalConversation.call(
+                        model=DASHSCOPE_MODEL,
+                        messages=messages,
+                    )
+                    if response.status_code == 200:
+                        return _dashscope_content_to_text(response.output.choices[0].message.content)
+                    message = f"瑙嗚瑙ｈ妯″瀷璋冪敤澶辫触: {response.code} - {response.message}"
+                    if attempt >= 3:
+                        raise RuntimeError(message)
+                    print(f"    [warn] {message}锛岄噸璇?{attempt}/3...")
+                except Exception as e:
+                    last_error = e
+                    if attempt >= 3:
+                        raise
+                    print(f"    [warn] 瑙嗚瑙ｈ妯″瀷璋冪敤寮傚父: {e}锛岄噸璇?{attempt}/3...")
+                time.sleep(1.5 * attempt)
+            if last_error:
+                raise last_error
+        raise self._video_backend_error()
+
+    def generate_timeline_notes(
+        self,
+        video_path: str,
+        scene_info: dict,
+        duration: float = 0,
+    ) -> str:
+        """
+        鎶藉彇灏戦噺鍏抽敭甯э紝鐢熸垚鎸夋椂闂撮『搴忕殑瑙嗚澶囨敞銆?
+        杩欎竴姝ュ彧鐢ㄤ簬绾︽潫鏈€缁堚€滃崟娈佃繛缁В璇粹€濈殑鏃跺簭锛屼笉鐩存帴浣滀负瑙ｈ鏂囨湰銆?        澶辫触鏃惰繑鍥炵┖瀛楃涓诧紝涓绘祦绋嬩細鍥為€€鍒板師瑙嗛瑙ｈ銆?        """
+        if not (self.dashscope_key and _DASHSCOPE_AVAILABLE):
+            return ""
+
+        try:
+            clip_duration = float(duration or 0)
+        except Exception:
+            clip_duration = 0.0
+        if clip_duration <= 0:
+            try:
+                clip_duration = float((scene_info or {}).get("end_time", 0) or 0) - float((scene_info or {}).get("start_time", 0) or 0)
+            except Exception:
+                clip_duration = 0.0
+        if clip_duration <= 0:
+            clip_duration = 8.7
+
+        rule_id = (scene_info or {}).get("event_prompt_key") or ""
+        if str(rule_id).startswith("score"):
+            # Score clips often include the last live shots before the dead-ball
+            # state.  Sample the first half more densely so we do not collapse
+            # the clip into "already over" just because the final frames are dead.
+            candidates = [
+                0.2,
+                clip_duration * 0.10,
+                clip_duration * 0.18,
+                clip_duration * 0.28,
+                clip_duration * 0.40,
+                clip_duration * 0.55,
+                clip_duration * 0.72,
+                max(clip_duration - 0.4, 0.2),
+            ]
+        else:
+            candidates = [0.2, clip_duration * 0.35, clip_duration * 0.70, max(clip_duration - 0.4, 0.2)]
+        offsets: list[float] = []
+        for item in candidates:
+            off = max(0.0, min(float(item), max(clip_duration - 0.1, 0.0)))
+            if all(abs(off - existing) >= 0.55 for existing in offsets):
+                offsets.append(round(off, 2))
+        if not offsets:
+            return ""
+
+        focus = (scene_info or {}).get("key_event_focus") or ""
+        prompt = f"""
+浣犳槸鍖瑰厠鐞冪煭瑙嗛鐨勫叧閿抚鏃堕棿杞存爣娉ㄥ憳銆傝鍙牴鎹笅闈㈡寜鏃堕棿椤哄簭缁欏嚭鐨勫叧閿抚锛屽啓鍑烘瀬绠€ timeline notes锛岀敤鏉ョ害鏉熷悗缁疄鏃跺彛鎾€?
+浜嬩欢瑙勫垯绫诲瀷锛歿rule_id}
+浜嬩欢瑙勫垯鎻愮ず锛歿focus}
+
+瑕佹眰锛?- 鍙啓鍏抽敭甯ч噷鍙鐨勫姩浣溿€佺悆鏄惁鍙銆佺悆鏄惁宸茬粡钀藉湴銆佹槸鍚︽槸瑁佸垽鍒ゅ垎/搴嗙/鍑嗗涓嬩竴鍒嗐€?- 涓嶈鍐欐瘮鍒嗐€佷汉鍚嶃€佸績鐞嗐€佹垬鏈剰鍥俱€佽浼楀弽搴斻€?- 涓嶈鏍规嵁搴嗙鎴?score 鏍囩鐚滀笅缃戙€佸嚭鐣屻€佸埗鑳溿€佹湭鍙婂洖闃层€?- 濡傛灉鏌愪竴甯х湅涓嶆竻鐞冭矾锛屽氨鍐欌€滅悆璺笉娓呪€濇垨鈥滄棤椋炶鐞冣€濓紝涓嶈琛ュ墽鎯呫€?- 濡傛灉浠讳綍鍏抽敭甯ч噷鍑虹幇鍙戠悆銆佹尌鎷嶅嚮鐞冦€佺悆鍦ㄧ┖涓琛屾垨缃戝墠澶勭悊锛屽繀椤昏褰曡繖涓?live action 鍜屾椂闂达紱涓嶈鍥犱负鍚庡崐娈靛凡缁忔鐞冿紝灏卞彧鍐欌€滄棤椋炶鐞?杩欎竴鍒嗙粨鏉熲€濄€?- 鎸夋椂闂撮『搴忚緭鍑猴紝姣忚鏍煎紡涓?鈥?绉掓暟>s: <鍙浜嬪疄>鈥濄€?- 鏈€澶?7 琛岋紝涓嶈杈撳嚭 JSON锛屼笉瑕佽緭鍑鸿В璇村彞銆?"""
+
+        tmp_dir = Path(tempfile.mkdtemp(prefix="pickleball_timeline_"))
+        try:
+            frames: list[tuple[float, Path]] = []
+            for idx, offset in enumerate(offsets, start=1):
+                frame_path = tmp_dir / f"frame_{idx:02d}_{offset:.2f}.jpg"
+                cmd = [
+                    "ffmpeg", "-y",
+                    "-ss", f"{offset:.3f}",
+                    "-i", str(video_path),
+                    "-frames:v", "1",
+                    "-q:v", "3",
+                    str(frame_path),
+                ]
+                try:
+                    proc = subprocess.run(
+                        cmd,
+                        capture_output=True,
+                        text=True,
+                        encoding="utf-8",
+                        errors="replace",
+                        timeout=30,
+                    )
+                    if proc.returncode == 0 and frame_path.exists() and frame_path.stat().st_size > 0:
+                        frames.append((offset, frame_path))
+                except Exception as e:
+                    print(f"    [warn] 鍏抽敭甯ф娊鍙栧け璐?{offset:.1f}s: {e}")
+
+            if not frames:
+                return ""
+
+            content = [{"text": prompt}]
+            for offset, frame_path in frames:
+                content.append({"image": f"file://{frame_path.resolve()}"})
+                content.append({"text": f"涓婁竴寮犲浘鏄?{offset:.1f}s 鐨勫叧閿抚銆?})
+
+            try:
+                response = MultiModalConversation.call(
+                    model=DASHSCOPE_MODEL,
+                    messages=[{"role": "user", "content": content}],
+                )
+                if response.status_code == 200:
+                    notes = _dashscope_content_to_text(response.output.choices[0].message.content)
+                    notes = re.sub(r"```(?:text)?", "", notes or "", flags=re.IGNORECASE)
+                    notes = notes.replace("```", "")
+                    notes = re.sub(r"\n{3,}", "\n\n", notes).strip()
+                    note_lines = [line.strip() for line in notes.splitlines() if line.strip()]
+                    if note_lines:
+                        def _line_time(line: str) -> float:
+                            m = re.match(r"^\s*(\d+(?:\.\d+)?)\s*s", line, flags=re.IGNORECASE)
+                            return float(m.group(1)) if m else 9999.0
+                        cleaned_lines = []
+                        for line in note_lines:
+                            line = re.sub(r"(锛寍,)?[^锛?銆傦紱;\n]*鏈Е鐞僛^锛?銆傦紱;\n]*", "锛岀悆璺笉娓?, line)
+                            line = re.sub(r"(锛寍,)?[^锛?銆傦紱;\n]*瑁佸垽鏈猍^锛?銆傦紱;\n]*", "", line)
+                            line = re.sub(r"(锛寍,)?[^锛?銆傦紱;\n]*鏈妇鎵媅^锛?銆傦紱;\n]*", "", line)
+                            line = re.sub(r"[锛?]\s*[锛?]+", "锛?, line).strip(" 锛?")
+                            cleaned_lines.append(line)
+                        note_lines = sorted(cleaned_lines, key=_line_time)
+                        notes = "\n".join(note_lines)
+                    return notes[:1800]
+                print(f"    [warn] 鍏抽敭甯ф椂闂磋酱鐢熸垚澶辫触: {response.code} - {response.message}")
+            except Exception as e:
+                print(f"    [warn] 鍏抽敭甯ф椂闂磋酱鐢熸垚澶辫触: {e}")
+        finally:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+        return ""
+
+    def generate_broadcast_facts(
+        self,
+        video_path: str,
+        scene_info: dict,
+        duration: float = 0,
+        reason_judge_policy: str = "auto",
+    ) -> dict:
+        """
+        璇嗗埆鏇粹€滄瘮璧涜浆鎾寲鈥濈殑鍩虹浜嬪疄銆?
+        杩欎竴姝ュ彧鐪嬭棰戯紝涓嶅悆 analyzer log 鍘熸枃锛涚洰鐨勬槸鎶婂彂鐞冩柟銆佸緱鍒嗘柟銆?        澶卞垎鍘熷洜杩欑被楂樹环鍊间俊鎭粠鏅€氬彛鎾噷鍗曠嫭鎶藉嚭鏉ワ紝鍑忓皯妯″瀷鎶婁笉閲嶈
+        缁嗚妭鍐欒繘鏈€缁堣В璇淬€?        """
+        if not (self.dashscope_key and _DASHSCOPE_AVAILABLE):
+            return {}
+
+        try:
+            clip_duration = float(duration or 0)
+        except Exception:
+            clip_duration = 0.0
+        if clip_duration <= 0:
+            try:
+                clip_duration = float(scene_info.get("end_time", 0)) - float(scene_info.get("start_time", 0))
+            except Exception:
+                clip_duration = 0.0
+        if clip_duration <= 0:
+            clip_duration = 8.7
+
+        rule_id = scene_info.get("event_prompt_key") or ""
+        focus = scene_info.get("key_event_focus") or ""
+        timeline_notes = scene_info.get("timeline_notes") or ""
+        prompt = f"""
+浣犳槸鍖瑰厠鐞冩瘮璧涗簨瀹炴爣娉ㄥ憳銆傝鍙湅褰撳墠瑙嗛鐢婚潰锛岃緭鍑虹敤浜庡疄鏃惰В璇寸殑鍩虹浜嬪疄 JSON銆?
+浜嬩欢绫诲瀷鍙敤浜庢彁閱掞紝涓嶆槸浜嬪疄绛旀锛?{rule_id}
+{focus}
+
+鍏抽敭甯ф椂闂磋酱澶囨敞鍙敤浜庡府鍔╀綘鎸夋椂闂撮『搴忓鏍革紝涓嶈鐓ф妱锛?{timeline_notes}
+
+璇蜂紭鍏堣瘑鍒繖浜涢珮浠峰€间俊鎭細
+1. current_server_color / current_server_side锛氬綋鍓嶈繖涓€鍒嗘槸鍚﹁兘鐪嬪埌鍙戠悆鏂癸紝棰滆壊鍜屾満浣嶅垎寮€濉€傝嫢鐗囨涓€寮€濮嬪凡缁忔鐞?鍒ゅ垎/搴嗙/鍑嗗涓嬩竴鍒嗭紝蹇呴』閮藉～ unknown銆?2. next_server_color / next_server_side锛氳繖涓€鍒嗙粨鏉熷悗锛屾槸鍚﹁兘鐪嬪埌涓嬩竴鍒嗗噯澶囧彂鐞冩柟銆傚彧鍦ㄧ悆鍛樻寔鐞冦€佺珯鍒板簳绾垮噯澶囧彂鐞冩椂濉啓銆?3. scoring_color / scoring_side锛氳皝寰楄繖涓€鍒嗐€傚彧鏈夋竻妤氱湅鍒板簡绁濄€佽鍒ゅ垽鍒嗘柟鍚戙€佹垨闈炲父鏄庣‘鐨勫緱鍒嗗悗鍙嶅簲鏃舵墠濉啓锛涗笉鑳戒粠鈥滀笅涓€鍒嗗彂鐞冨噯澶囨柟鈥濆弽鎺ㄣ€?4. losing_color / losing_side锛氳皝涓㈣繖涓€鍒嗐€傚彧鏈?scoring_* 娓呮涓斿鏂硅韩浠芥竻妤氭椂鎵嶅～鍐欙紝鍚﹀垯 unknown銆?5. winner_fact锛氬彧鍒ゆ柇鍝竴渚ф嬁涓嬭繖涓€鍒嗐€傚彧鍏佽 near / far / unknown锛涗笉瑕佹妸鏈嶈棰滆壊鐩存帴鍗囩骇鎴?winner_fact銆?6. reason_fact锛氬彧鍒ゆ柇涓㈠垎鍘熷洜銆傚彧鍏佽鍦ㄦ竻妤氱湅鍒版椂濉啓 ball_out 鎴?ball_in_net锛涚湅涓嶆竻灏?unknown銆備笉瑕佸啓鈥滄湭鍙婂洖闃?娌℃帴鍒?琚揩澶辫/鍒惰儨鍒嗏€濄€?7. key_action锛氭湰鐗囨鏈€鍊煎緱瑙ｈ鐨勪竴涓姩浣滐紝渚嬪 serve銆乺eturn銆乥aseline_rally銆乲itchen_volley銆乥ig_reach_shot銆乷fficial_call銆乸oint_over銆乧elebration銆?
+棰滆壊瀛楁鍙敤鍊硷細white, lavender, unknown銆傚畠浠彧浣滀负杈呭姪瑙嗚璇佹嵁锛孴ODO锛氭湭鏉ュ簲鐢?player-ID mapping 娑堣В鍚庡啀杩涘叆鏇寸ǔ瀹氱殑韬唤灞傘€?鏈轰綅瀛楁鍙敤鍊硷細near, far, unknown銆?winner_fact 鍙敤鍊硷細near, far, unknown銆?reason_fact 鍙敤鍊硷細ball_out, ball_in_net, official_call_only, point_over_unknown, unknown銆?鍙敤 confidence锛歨igh, medium, low銆?
+reason_fact 鍒ゆ柇缁嗗垯锛?- ball_out锛氬繀椤昏兘鐪嬪埌鐞冭惤鍦ㄨ竟绾?搴曠嚎澶栥€佹槑鏄鹃鍑虹晫澶栵紝鎴栨渶鍚庤惤鐐圭浉瀵硅竟绾块潪甯告竻妤氥€?- ball_in_net锛氬繀椤昏兘鐪嬪埌鐞冭Е缃戙€佽惤缃戙€佹湭杩囩綉锛屾垨鐞冩槑鏄惧仠鍦ㄧ綉鍓嶃€?- point_over_unknown锛氳兘纭杩欎竴鍒嗙粨鏉燂紝浣嗕笉鑳界‘璁ゆ槸鍑虹晫杩樻槸涓嬬綉銆?- unknown锛氳繛缁撴灉鐘舵€侀兘涓嶅娓呮銆?- 濡傛灉鍙兘鐪嬪埌涓€鏂瑰簡绁濓紝涓嶈兘鎹濉啓 ball_out 鎴?ball_in_net銆?
+key_action 鍒ゆ柇缁嗗垯锛?- 濡傛灉鍓嶅崐娈典换浣曞叧閿抚鍑虹幇鍙戠悆銆佹尌鎷嶅嚮鐞冦€佺悆鍦ㄧ┖涓琛屻€佺綉鍓嶅鐞嗘垨搴曠嚎鍥炲悎锛宬ey_action 蹇呴』浣跨敤 serve銆乺eturn銆乥aseline_rally銆乲itchen_volley 鎴?big_reach_shot锛屼笉瑕佸～ point_over銆?- point_over 鍙兘鐢ㄤ簬鏁存鍑犱箮閮芥病鏈?live ball 鎴栧嚮鐞冭繃绋嬬殑鐗囨銆?- 涓嶈鍥犱负鍚庡崐娈靛凡缁忔鐞冿紝灏卞拷鐣ュ墠鍗婃鐨勬瘮璧涜繃绋嬨€?- 濡傛灉鐪嬪埌褰撳墠杩欎竴鍒嗕粠鏌愪竴鏂瑰彂鐞冨紑濮嬶紝current_server_color / current_server_side 蹇呴』鍒嗗埆濉啓棰滆壊鍜屾満浣嶏紱濡傛灉鍙槸涓嬩竴鍒嗗噯澶囧彂鐞冿紝濉?next_server_*锛屼笉瑕佸～ current_server_*銆?
+涓ョ锛?- 涓嶈鐢ㄦ瘮鍒嗐€乻core 鏍囩鎴栧簡绁濆幓鐚滃嚭鐣?涓嬬綉銆?- 涓嶈鎶娾€滄寔鐞冨噯澶囦笅涓€鍒嗏€濈殑浜哄啓鎴愨€滆繖涓€鍒嗗緱鍒嗘柟鈥濓紝闄ら潪鐢婚潰涔熸槑纭樉绀轰粬/濂瑰簡绁濇垨瑁佸垽鍒ょ粰璇ユ柟銆?- 涓嶈鍐欏績鐞嗐€佹垬鏈剰鍥俱€佽浼楀弽搴旓紝涔熶笉瑕佸啓鈥滄湭鍙婂洖闃?娌℃帴鍒扳€濄€?
+涓ユ牸杈撳嚭 JSON锛屼笉瑕侀澶栨枃瀛楋細
+{{
+  "current_server_color": "white|lavender|unknown",
+  "current_server_side": "near|far|unknown",
+  "next_server_color": "white|lavender|unknown",
+  "next_server_side": "near|far|unknown",
+  "scoring_color": "white|lavender|unknown",
+  "scoring_side": "near|far|unknown",
+  "losing_color": "white|lavender|unknown",
+  "losing_side": "near|far|unknown",
+  "winner_fact": "near|far|unknown",
+  "winner_confidence": "high|medium|low",
+  "winner_evidence": "<鍙啓鏀寔寰楀垎鏂圭殑鐢婚潰渚濇嵁>",
+  "reason_fact": "ball_out|ball_in_net|official_call_only|point_over_unknown|unknown",
+  "reason_confidence": "high|medium|low",
+  "reason_evidence": "<鍙啓鏀寔涓㈠垎鍘熷洜鐨勭敾闈緷鎹?",
+  "key_action": "serve|return|baseline_rally|kitchen_volley|big_reach_shot|official_call|point_over|celebration|unknown",
+  "key_action_confidence": "high|medium|low",
+  "score_text_visible": "<渚嬪 11:5 鎴?11:5, 10:5锛涚湅涓嶆竻灏?unknown>",
+  "score_confidence": "high|medium|low",
+  "evidence": "<鍙啓鐢婚潰渚濇嵁锛岀畝鐭腑鏂?",
+  "avoid_details": ["<涓嶈杩涜В璇寸殑浣庝环鍊兼垨浣庣疆淇＄粏鑺?"]
+}}
+"""
+        def _parse_fact(result: str) -> dict:
+            match = re.search(r"\{[\s\S]*\}", result or "")
+            return json.loads(match.group(0) if match else result)
+
+        total_start = time.perf_counter()
+        reason_judge_ms = 0.0
+
+        try:
+            result = ""
+            if str(rule_id).startswith("score"):
+                frame_offsets = [
+                    0.2,
+                    clip_duration * 0.08,
+                    clip_duration * 0.16,
+                    clip_duration * 0.25,
+                    clip_duration * 0.35,
+                    clip_duration * 0.48,
+                    clip_duration * 0.62,
+                    clip_duration * 0.76,
+                    max(clip_duration - 0.4, 0.2),
+                ]
+            else:
+                frame_offsets = [
+                    0.2,
+                    clip_duration * 0.20,
+                    clip_duration * 0.35,
+                    clip_duration * 0.45,
+                    clip_duration * 0.55,
+                    clip_duration * 0.70,
+                    max(clip_duration - 0.4, 0.2),
+                ]
+            offsets: list[float] = []
+            for item in frame_offsets:
+                off = max(0.0, min(float(item), max(clip_duration - 0.1, 0.0)))
+                if all(abs(off - existing) >= 0.35 for existing in offsets):
+                    offsets.append(round(off, 2))
+
+            tmp_dir = Path(tempfile.mkdtemp(prefix="pickleball_broadcast_fact_"))
+            try:
+                frames: list[tuple[float, Path]] = []
+                for idx, offset in enumerate(offsets, start=1):
+                    frame_path = tmp_dir / f"fact_{idx:02d}_{offset:.2f}.jpg"
+                    cmd = [
+                        "ffmpeg", "-y",
+                        "-ss", f"{offset:.3f}",
+                        "-i", str(video_path),
+                        "-frames:v", "1",
+                        "-q:v", "2",
+                        str(frame_path),
+                    ]
+                    proc = subprocess.run(
+                        cmd,
+                        capture_output=True,
+                        text=True,
+                        encoding="utf-8",
+                        errors="replace",
+                        timeout=30,
+                    )
+                    if proc.returncode == 0 and frame_path.exists() and frame_path.stat().st_size > 0:
+                        frames.append((offset, frame_path))
+
+                if frames:
+                    content = [{"text": prompt + "\n\n璇烽噸鐐规瘮杈冭繖浜涙寜鏃堕棿椤哄簭鎶藉嚭鐨勫叧閿抚锛屽挨鍏舵槸鏈€鍚庝竴娆″嚮鐞冨悗鐨勭悆鏄惁钀藉湪鐣屽銆佹槸鍚︿笅缃戙€佹垨鏄惁鐪嬩笉娓呫€?}]
+                    for offset, frame_path in frames:
+                        content.append({"image": f"file://{frame_path.resolve()}"})
+                        content.append({"text": f"涓婁竴寮犲浘鏄?{offset:.2f}s 鐨勫叧閿抚銆?})
+                        if clip_duration * 0.25 <= offset <= clip_duration * 0.75:
+                            try:
+                                from PIL import Image
+                                with Image.open(frame_path) as img:
+                                    w, h = img.size
+                                    # Keep the court and immediate out-of-bounds area, dropping scoreboard/crowd.
+                                    crop = img.crop((
+                                        int(w * 0.03),
+                                        int(h * 0.08),
+                                        int(w * 0.97),
+                                        int(h * 0.92),
+                                    ))
+                                    crop_path = frame_path.with_name(frame_path.stem + "_court_crop.jpg")
+                                    crop.save(crop_path, quality=94)
+                                content.append({"image": f"file://{crop_path.resolve()}"})
+                                content.append({"text": f"涓婁竴寮犲浘鏄?{offset:.2f}s 鐨勭悆鍦哄尯鍩熸斁澶ц鍒囷紝鐢ㄦ潵鍒ゆ柇鐞冩槸鍚﹀嚭鐣屾垨涓嬬綉銆?})
+                            except Exception:
+                                pass
+                    response = MultiModalConversation.call(
+                        model=DASHSCOPE_MODEL,
+                        messages=[{"role": "user", "content": content}],
+                    )
+                    if response.status_code == 200:
+                        result = _dashscope_content_to_text(response.output.choices[0].message.content)
+                    else:
+                        print(f"    [warn] 杞挱浜嬪疄鍏抽敭甯ц瘑鍒け璐? {response.code} - {response.message}")
+            finally:
+                shutil.rmtree(tmp_dir, ignore_errors=True)
+
+            if not result:
+                result = self._call_commentary_with_video(prompt, video_path, clip_duration)
+            fact = _parse_fact(result)
+        except Exception as e:
+            print(f"    [warn] 杞挱浜嬪疄璇嗗埆澶辫触: {e}")
+            return {}
+
+        if not isinstance(fact, dict):
+            return {}
+        valid_colors = {"white", "lavender", "unknown"}
+        valid_positions = {"near", "far", "unknown"}
+        valid_winners = {"near", "far", "unknown"}
+        valid_reasons = {"ball_out", "ball_in_net", "official_call_only", "point_over_unknown", "unknown"}
+        valid_actions = {
+            "serve", "return", "baseline_rally", "kitchen_volley", "big_reach_shot",
+            "official_call", "point_over", "celebration", "unknown",
+        }
+        valid_conf = {"high", "medium", "low"}
+
+        for key in ("current_server_color", "next_server_color", "scoring_color", "losing_color"):
+            value = str(fact.get(key) or "unknown").strip().lower()
+            fact[key] = value if value in valid_colors else "unknown"
+        for key in ("current_server_side", "next_server_side", "scoring_side", "losing_side"):
+            value = str(fact.get(key) or "unknown").strip().lower()
+            fact[key] = value if value in valid_positions else "unknown"
+
+        winner = str(fact.get("winner_fact") or "unknown").strip().lower()
+        fact["winner_fact"] = winner if winner in valid_winners else "unknown"
+        winner_conf = str(fact.get("winner_confidence") or "low").strip().lower()
+        fact["winner_confidence"] = winner_conf if winner_conf in valid_conf else "low"
+        fact["winner_evidence"] = str(fact.get("winner_evidence") or "").strip()[:300]
+
+        reason = str(fact.get("reason_fact") or "unknown").strip().lower()
+        fact["reason_fact"] = reason if reason in valid_reasons else "unknown"
+        conf = str(fact.get("reason_confidence") or "low").strip().lower()
+        fact["reason_confidence"] = conf if conf in valid_conf else "low"
+        fact["reason_evidence"] = str(fact.get("reason_evidence") or "").strip()[:300]
+        if fact["reason_confidence"] != "high" and fact["reason_fact"] in {"ball_out", "ball_in_net"}:
+            fact["reason_fact"] = "unknown"
+            fact["reason_confidence"] = "low"
+
+        action = str(fact.get("key_action") or "unknown").strip().lower()
+        fact["key_action"] = action if action in valid_actions else "unknown"
+        action_conf = str(fact.get("key_action_confidence") or "low").strip().lower()
+        fact["key_action_confidence"] = action_conf if action_conf in valid_conf else "low"
+        score_text_visible = str(fact.get("score_text_visible") or "").strip()
+        score_text_visible = score_text_visible.replace("锛?, ":").replace("鈥?, "-").replace("鈥?, "-")
+        score_text_visible = re.sub(r"\s+", " ", score_text_visible)
+        fact["score_text_visible"] = score_text_visible[:40] if score_text_visible and score_text_visible.lower() != "unknown" else "unknown"
+        score_conf = str(fact.get("score_confidence") or "low").strip().lower()
+        fact["score_confidence"] = score_conf if score_conf in valid_conf else "low"
+
+        if (
+            fact["current_server_side"] != "unknown" or fact["current_server_color"] != "unknown"
+        ) and fact["key_action"] in {"point_over", "official_call", "celebration"}:
+            # 宸茬粡鏄鐞冩垨寰楀垎鍚庣姸鎬佹椂锛岄伩鍏嶆妸涓嬩竴鍒嗗噯澶囪鍐欐垚褰撳墠鍙戠悆銆?            fact["current_server_side"] = "unknown"
+            fact["current_server_color"] = "unknown"
+        if str(scene_info.get("event_prompt_key") or "").startswith("score") and fact["key_action"] != "serve":
+            # score clip 缁忓父浠庡緱鍒嗗姩浣滄垨姝荤悆寮€濮嬶紝鍙湁鏄庣‘鍙戠悆鍔ㄤ綔鏃舵墠璇粹€滃綋鍓嶅彂鐞冩柟鈥濄€?            fact["current_server_side"] = "unknown"
+            fact["current_server_color"] = "unknown"
+        if fact["scoring_side"] == "unknown" and fact["scoring_color"] == "unknown":
+            fact["losing_side"] = "unknown"
+            fact["losing_color"] = "unknown"
+        evidence_blob = (
+            fact.get("evidence", "")
+            + " "
+            + " ".join(str(x) for x in fact.get("avoid_details", []) if x)
+            + " "
+            + str(fact.get("winner_evidence", ""))
+        )
+        if fact["winner_fact"] != "unknown" and (
+            "鏃犲簡绁? in evidence_blob
+            or "鏈搴嗙" in evidence_blob
+            or "鏈鐞冨憳搴嗙" in evidence_blob
+            or "鏃犺鍒ゆ槑纭垽鍒? in evidence_blob
+            or "涓嶈兘浠庤蛋浣嶆帹鏂緱鍒嗘柟" in evidence_blob
+            or "鏃犳槑纭緱鍒嗘柟搴嗙" in evidence_blob
+        ):
+            fact["winner_fact"] = "unknown"
+            fact["winner_confidence"] = "low"
+            fact["scoring_side"] = "unknown"
+            fact["scoring_color"] = "unknown"
+            fact["losing_side"] = "unknown"
+            fact["losing_color"] = "unknown"
+        if (fact["next_server_side"] != "unknown" or fact["next_server_color"] != "unknown") and (
+            "鏈鎸佺悆鍑嗗鍙戠悆" in evidence_blob
+            or "鏈鍑嗗鍙戠悆" in evidence_blob
+            or "涓嶈兘浠庤蛋浣嶆帹鏂? in evidence_blob
+        ):
+            fact["next_server_side"] = "unknown"
+            fact["next_server_color"] = "unknown"
+        if not isinstance(fact.get("avoid_details"), list):
+            fact["avoid_details"] = []
+        fact["evidence"] = str(fact.get("evidence") or "").strip()[:500]
+
+        # Derive winner/scoring aliases conservatively from split color/side fields.
+        if fact["winner_fact"] == "unknown" and fact["scoring_side"] != "unknown":
+            fact["winner_fact"] = fact["scoring_side"]
+        if fact["winner_fact"] == "unknown" and fact["scoring_color"] != "unknown":
+            fact["winner_fact_identity_todo"] = "vision_winner_color_requires_player_id_mapping"
+        if fact["winner_fact"] != "unknown" and fact["winner_confidence"] == "low":
+            fact["winner_confidence"] = "medium"
+
+        def _should_run_reason_judge() -> bool:
+            policy = str(reason_judge_policy or "auto").lower()
+            if policy == "never":
+                return False
+            if policy == "always":
+                return True
+
+            rule_id = str((scene_info or {}).get("event_prompt_key") or "").lower()
+            key_action = str(fact.get("key_action") or "").lower()
+            event_type = str((scene_info or {}).get("event_type") or "").lower()
+            winner_conf = str(fact.get("winner_confidence") or "low").lower()
+            reason_fact_value = str(fact.get("reason_fact") or "unknown").lower()
+
+            if rule_id in {"score_official_call", "score_after_point"}:
+                return False
+            if key_action in {"official_call", "point_over", "celebration"}:
+                return False
+            if winner_conf not in {"medium", "high"}:
+                return False
+            if reason_fact_value not in {"unknown", "point_over_unknown", "ball_out", "ball_in_net"}:
+                return False
+            return (
+                event_type in {"score", "live_score_sequence", "big_action", "kitchen_exchange"}
+                or key_action in {"serve", "return", "baseline_rally", "kitchen_volley", "big_reach_shot"}
+                or rule_id in {"score_big_action", "visual_live_score_sequence"}
+            )
+
+        # Run a separate end-frame reason judge only when the clip is actually
+        # a good candidate for a reliable out/net decision.
+        if _should_run_reason_judge():
+            reason_start = time.perf_counter()
+            reason_fact = self._judge_pickleball_reason_from_end_frames(video_path, clip_duration)
+            reason_judge_ms = round((time.perf_counter() - reason_start) * 1000, 1)
+            if reason_fact:
+                fact["reason_judge_debug"] = reason_fact
+                if reason_fact.get("reason_confidence") == "high":
+                    fact["reason_fact"] = str(reason_fact.get("reason_fact") or "unknown")
+                    fact["reason_confidence"] = "high"
+                    fact["reason_evidence"] = str(reason_fact.get("reason_evidence") or fact.get("reason_evidence") or "")[:300]
+
+        # Backward-compatible aliases consumed by the current pipeline.
+        fact["scoring_reason"] = fact.get("reason_fact", "unknown")
+        fact["scoring_reason_confidence"] = fact.get("reason_confidence", "low")
+        if fact["scoring_side"] == "unknown" and fact["scoring_color"] != "unknown":
+            fact["scoring_side"] = "unknown"
+        if fact["losing_side"] == "unknown" and fact["losing_color"] != "unknown":
+            fact["losing_side"] = "unknown"
+        fact["timing_debug"] = {
+            "broadcast_fact_ms": round((time.perf_counter() - total_start) * 1000, 1),
+            "reason_judge_ms": reason_judge_ms,
+            "reason_judge_policy": str(reason_judge_policy or "auto").lower(),
+        }
+        return fact
+
+    def _judge_pickleball_reason_from_end_frames(
+        self,
+        video_path: str,
+        clip_duration: float,
+    ) -> dict:
+        """Judge point-ending reason only from the final phase of the clip."""
+        if not (self.dashscope_key and _DASHSCOPE_AVAILABLE):
+            return {}
+
+        candidates = [
+            clip_duration * 0.70,
+            clip_duration * 0.82,
+            clip_duration * 0.90,
+            max(clip_duration - 0.25, 0.2),
+        ]
+        offsets: list[float] = []
+        for item in candidates:
+            off = max(0.0, min(float(item), max(clip_duration - 0.05, 0.0)))
+            if all(abs(off - existing) >= 0.20 for existing in offsets):
+                offsets.append(round(off, 2))
+        if len(offsets) < 2:
+            return {}
+
+        prompt = """
+浣犳槸鍖瑰厠鐞冩瘮璧涒€滀涪鍒嗗師鍥犫€濆鏍稿憳銆備綘鍙湅鐗囨鏈鍏抽敭甯э紝鍒ゆ柇鏄惁鑳介珮缃俊纭锛?- ball_out锛氱悆鏄庢樉鍑虹晫
+- ball_in_net锛氱悆鏄庢樉涓嬬綉鎴栨湭杩囩綉
+- unknown锛氱湅涓嶆竻锛屼笉鍏佽琛ュ墽鎯?
+瑕佹眰锛?- 閫愬抚鍒ゆ柇锛屼笉瑕佹牴鎹簡绁濄€佺珯浣嶃€佷笅涓€鍒嗗噯澶囧彂鐞冨幓鍙嶆帹銆?- 涓嶈鍐欌€滄湭鍙婂洖闃层€佹病鎺ュ埌銆乫orced error銆亀inner鈥濈瓑鍓ф儏璇嶃€?- 鍙浠讳竴鍏抽敭甯х湅涓嶆竻钀界偣鎴栫悆璺紝灏卞厑璁歌甯у～ unknown銆?
+涓ユ牸杈撳嚭 JSON锛?{
+  "votes": [
+    {"offset": 0.0, "ball_visible": true, "reason": "ball_out|ball_in_net|unknown", "note": "<鐭腑鏂囦緷鎹?"}
+  ]
+}
+"""
+
+        def _parse_reason_json(raw: str) -> dict:
+            match = re.search(r"\{[\s\S]*\}", raw or "")
+            return json.loads(match.group(0) if match else raw)
+
+        tmp_dir = Path(tempfile.mkdtemp(prefix="pickleball_reason_judge_"))
+        try:
+            frames: list[tuple[float, Path]] = []
+            for idx, offset in enumerate(offsets, start=1):
+                frame_path = tmp_dir / f"reason_{idx:02d}_{offset:.2f}.jpg"
+                cmd = [
+                    "ffmpeg", "-y",
+                    "-ss", f"{offset:.3f}",
+                    "-i", str(video_path),
+                    "-frames:v", "1",
+                    "-q:v", "2",
+                    str(frame_path),
+                ]
+                proc = subprocess.run(
+                    cmd,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    timeout=30,
+                )
+                if proc.returncode == 0 and frame_path.exists() and frame_path.stat().st_size > 0:
+                    frames.append((offset, frame_path))
+            if len(frames) < 2:
+                return {}
+
+            content = [{"text": prompt}]
+            for offset, frame_path in frames:
+                content.append({"image": f"file://{frame_path.resolve()}"})
+                content.append({"text": f"涓婁竴寮犲浘鏄?{offset:.2f}s 鐨勬湯娈靛叧閿抚銆傝鍙垽鏂惤鐐?瑙︾綉锛屼笉瑕佹帹娴嬪墽鎯呫€?})
+            response = MultiModalConversation.call(
+                model=DASHSCOPE_MODEL,
+                messages=[{"role": "user", "content": content}],
+            )
+            if response.status_code != 200:
+                print(f"    [warn] 鏈鍘熷洜澶嶆牳澶辫触: {response.code} - {response.message}")
+                return {}
+            raw = _dashscope_content_to_text(response.output.choices[0].message.content)
+            parsed = _parse_reason_json(raw)
+        except Exception as e:
+            print(f"    [warn] 鏈鍘熷洜澶嶆牳澶辫触: {e}")
+            return {}
+        finally:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+
+        votes = parsed.get("votes", []) if isinstance(parsed, dict) else []
+        normalized_votes = []
+        for vote in votes:
+            if not isinstance(vote, dict):
+                continue
+            reason = str(vote.get("reason") or "unknown").strip().lower()
+            if reason not in {"ball_out", "ball_in_net", "unknown"}:
+                reason = "unknown"
+            normalized_votes.append(
+                {
+                    "offset": round(float(vote.get("offset") or 0), 2),
+                    "ball_visible": bool(vote.get("ball_visible")),
+                    "reason": reason,
+                    "note": str(vote.get("note") or "").strip()[:120],
+                }
+            )
+        counts = {"ball_out": 0, "ball_in_net": 0}
+        notes = {"ball_out": [], "ball_in_net": []}
+        for vote in normalized_votes:
+            if vote["reason"] in counts:
+                counts[vote["reason"]] += 1
+                if vote["note"]:
+                    notes[vote["reason"]].append(vote["note"])
+
+        if counts["ball_out"] >= 2 and counts["ball_in_net"] == 0:
+            return {
+                "reason_fact": "ball_out",
+                "reason_confidence": "high",
+                "reason_evidence": "锛?.join(notes["ball_out"][:2]) or "鏈鍏抽敭甯ц嚦灏戜袱娆′竴鑷存樉绀虹悆宸插嚭鐣屻€?,
+                "votes": normalized_votes,
+            }
+        if counts["ball_in_net"] >= 2 and counts["ball_out"] == 0:
+            return {
+                "reason_fact": "ball_in_net",
+                "reason_confidence": "high",
+                "reason_evidence": "锛?.join(notes["ball_in_net"][:2]) or "鏈鍏抽敭甯ц嚦灏戜袱娆′竴鑷存樉绀虹悆瑙︾綉鎴栨湭杩囩綉銆?,
+                "votes": normalized_votes,
+            }
+        return {
+            "reason_fact": "unknown",
+            "reason_confidence": "low",
+            "reason_evidence": "鏈鍏抽敭甯у鍑虹晫/涓嬬綉娌℃湁褰㈡垚鏃犲啿绐佺殑涓€鑷磋瘉鎹€?,
+            "votes": normalized_votes,
+        }
+
+    def generate_event_fact(
+        self,
+        video_path: str,
+        scene_info: dict,
+        duration: float = 0,
+    ) -> dict:
+        """鍏堣瘑鍒叧閿簨浠朵簨瀹烇紝閬垮厤鐩存帴鐢熸垚瑙ｈ鏃舵彁鍓嶆姤缁撴灉鎴栫紪鍓ф儏銆?"""
+        clip_duration = float(duration or 0) or max(
+            float(scene_info.get("end_time", 0)) - float(scene_info.get("start_time", 0)),
+            0,
+        )
+        if clip_duration <= 0:
+            clip_duration = 8.7
+        raw_desc = scene_info.get("prompt_raw_desc") or ""
+        focus = scene_info.get("key_event_focus") or ""
+        prompt = f"""
+浣犳槸鍖瑰厠鐞冭棰戜簨瀹炴爣娉ㄥ憳銆傚彧鐪嬪綋鍓嶇煭瑙嗛锛岀粨鍚堝閮ㄧ嚎绱紝杈撳嚭缁撴瀯鍖栦簨瀹?JSON銆?
+澶栭儴绾跨储鍙敤浜庡畾浣嶅€欓€夊叧閿簨浠讹紝涓嶄唬琛ㄦ渶缁堢湡鐩革細
+{raw_desc}
+
+鍊欓€夊叧閿簨浠讹細
+{focus}
+
+瑕佹眰锛?- 鍙兘鏍囨敞鐢婚潰閲岃兘楂樼疆淇＄湅鍒扮殑浜嬪疄銆?- 涓嶈鏍规嵁搴嗙銆佹瘮鍒嗐€乻core 鏍囩鍘荤紪閫犲緱鍒嗗師鍥犮€?- 濡傛灉娌℃竻妤氱湅鍒颁笅缃?鍑虹晫/鏈繃缃戯紝灏变笉瑕佸啓瀹冿紱visible_outcome 鐢?unknown銆乥all_landed銆乧elebration_only 鎴?official_call銆?- 濡傛灉娓呮鐪嬪埌鐞冮鍑虹晫澶栵紝visible_outcome 鐢?ball_out锛宬ey_event 鍐欐竻鏄皝鍥炵悆鍑虹晫銆?- event_end_offset 鏄叧閿簨浠剁湡姝ｅ彂鐢熸垨缁撴灉鍙鐨勬椂闂寸偣锛屽崟浣嶇锛岃寖鍥?0 鍒?{clip_duration:.1f}銆?- 濡傛灉鐗囨寮€澶村凡缁忔槸鐞冭惤鍦?姝荤悆/瑁佸垽鍒ゅ垎锛宲hase 鐢?already_over锛宔vent_start_offset 鍜?event_end_offset 閮界敤 0銆?- forbidden_claims 鍒楀嚭鏈墖娈典笉鑳借鐨勭寽娴嬶紝渚嬪鈥滄湭鍙婂洖闃测€濃€滀笅缃戔€濃€滃埗鑳滃垎鈥濈瓑銆?
+杈撳嚭涓ユ牸 JSON锛?{{
+  "phase": "live|already_over|official_call|celebration|unknown",
+  "key_event": "<涓€鍙ヤ腑鏂囦簨瀹?",
+  "event_start_offset": 0.0,
+  "event_end_offset": 0.0,
+  "visible_outcome": "ball_out|ball_in_net|ball_landed|official_call|celebration_only|unknown",
+  "outcome_confidence": "high|medium|low",
+  "forbidden_claims": ["<涓嶈兘璇寸殑鍐呭>"],
+  "evidence": "<鐢婚潰渚濇嵁锛岀畝鐭腑鏂?"
+}}
+"""
+        result = self._call_commentary_with_video(prompt, video_path, clip_duration)
+        try:
+            match = re.search(r"\{[\s\S]*\}", result or "")
+            fact = json.loads(match.group(0) if match else result)
+        except Exception:
+            fact = {}
+
+        valid_outcomes = {
+            "ball_out", "ball_in_net", "ball_landed", "official_call",
+            "celebration_only", "unknown",
+        }
+        valid_phases = {"live", "already_over", "official_call", "celebration", "unknown"}
+        phase = str(fact.get("phase") or "unknown")
+        outcome = str(fact.get("visible_outcome") or "unknown")
+        confidence = str(fact.get("outcome_confidence") or "low")
+        fact["phase"] = phase if phase in valid_phases else "unknown"
+        fact["visible_outcome"] = outcome if outcome in valid_outcomes else "unknown"
+        fact["outcome_confidence"] = confidence if confidence in {"high", "medium", "low"} else "low"
+        fact["key_event"] = str(fact.get("key_event") or focus or "杩欎竴鍒嗙粨鏉?).strip()
+        fact["evidence"] = str(fact.get("evidence") or "").strip()
+        if not isinstance(fact.get("forbidden_claims"), list):
+            fact["forbidden_claims"] = []
+        try:
+            start = float(fact.get("event_start_offset", 0))
+        except Exception:
+            start = 0.0
+        try:
+            end = float(fact.get("event_end_offset", start))
+        except Exception:
+            end = start
+        fact["event_start_offset"] = max(0.0, min(start, clip_duration))
+        fact["event_end_offset"] = max(0.0, min(max(end, fact["event_start_offset"]), clip_duration))
+
+        if any(term in fact["key_event"] for term in ("鏈強鍥為槻", "鏈兘鍥為槻", "鏈兘鎴愬姛鍥為槻")):
+            fact["forbidden_claims"].append(fact["key_event"])
+            fact["key_event"] = "杩欎竴鍒嗙粨鏉?
+            if fact["visible_outcome"] not in {"ball_out", "ball_in_net"}:
+                fact["visible_outcome"] = "unknown"
+                fact["outcome_confidence"] = "low"
+        return fact
+
+    def generate_commentary(
+        self,
+        video_path: str,
+        scene_info: dict,
+        lineup_info: str = "",
+        duration: float = 0,
+        use_clip_prompt: bool = True,
+        commentator_role: str = None,
+        language: str = "zh",
+        style_id: str = "style1",
+    ) -> dict:
+        """
+        涓哄崟涓満鏅敓鎴愯В璇磋瘝銆傛ā鍨嬩細瑙傜湅瑙嗛鐢婚潰锛屽苟缁撳悎 scene_info 涓庡満鏅笓鐢?prompt 鐢熸垚瑙ｈ銆?        杩斿洖: {"zh": "涓枃瑙ｈ", "en": "English commentary"}
+        use_clip_prompt:   鑻?True锛屼娇鐢?CLIP_SCENE_COMMENTARY_PROMPT锛堝垏鐗?浜嬩欢 pipeline锛?        commentator_role:  瑕嗙洊瑙ｈ鍛樿鑹叉弿杩帮紙澶氶鏍肩敓鎴愭椂浼犲叆锛?        """
+        scene_type = scene_info.get('scene_type', '閫氱敤')
+        has_lineup = bool(lineup_info.strip())
+        scene_duration = scene_info.get('end_time', 0) - scene_info.get('start_time', 0)
+        if scene_duration <= 0:
+            scene_duration = duration
+
+        prompt = build_prompt(
+            duration=scene_duration,
+            event_type=scene_type,
+            has_lineup=has_lineup,
+            lineup_info=lineup_info,
+            scene_info=scene_info,
+            use_clip_prompt=use_clip_prompt,
+            commentator_role=commentator_role,
+            language=language,
+            style_id=style_id,
+        )
+
+        model_name = DASHSCOPE_MODEL if (self.dashscope_key and _DASHSCOPE_AVAILABLE) else "unavailable"
+        print(f"    [gen] 鐢熸垚 {scene_type} 瑙ｈ ({model_name})锛屽熀浜庣敾闈?..")
+
+        result = self._call_commentary_with_video(prompt, video_path, scene_duration)
+        if not result:
+            return {"zh": "", "en": ""}
+        if str(language or "zh").lower().startswith("en"):
+            try:
+                json_match = re.search(r'\{[\s\S]*?"en"[\s\S]*?\}', result)
+                if json_match:
+                    payload = json.loads(json_match.group())
+                    return self._clean_commentary_payload({"zh": "", "en": payload.get("en", "")})
+            except Exception:
+                pass
+            return self._clean_commentary_payload({"zh": "", "en": result})
+        try:
+            json_match = re.search(r'\{[\s\S]*?"zh"[\s\S]*?"en"[\s\S]*?\}', result)
+            if json_match:
+                return self._clean_commentary_payload(json.loads(json_match.group()))
+        except Exception:
+            pass
+        return self._clean_commentary_payload({"zh": result, "en": result})
+
+    def generate_commentary_all_styles(
+        self,
+        video_path: str,
+        scene_info: dict,
+        lineup_info: str = "",
+        duration: float = 0,
+        use_clip_prompt: bool = True,
+        sport: str = None,
+        style_ids: list[str] | None = None,
+        language: str = "zh",
+    ) -> dict[str, dict]:
+        """
+        瀵瑰悓涓€鐗囨鐢熸垚鎸囧畾锛堟垨鍏ㄩ儴锛夎В璇撮鏍肩殑瑙ｈ璇嶃€?
+        style_ids: 鑻ユ寚瀹氾紝鍙敓鎴愯繖浜?style id 鐨勮В璇达紱鍚﹀垯鐢熸垚璇ヨ繍鍔ㄤ笅鍏ㄩ儴椋庢牸銆?        杩斿洖绀轰緥:
+            {
+                "style1": {"label": "璧勬繁涓撲笟", "zh": "...", "en": "..."},
+                "style2": {"label": "婵€鎯呭洓灏?, "zh": "...", "en": "..."},
+            }
+        """
+        from pipeline.prompt_templates import get_sport_config
+        cfg = get_sport_config(sport)
+        styles_to_run = cfg.commentator_styles
+        if style_ids is not None:
+            requested = set(style_ids)
+            styles_to_run = [s for s in styles_to_run if s["id"] in requested]
+        results = {}
+        for style in styles_to_run:
+            style_id = style["id"]
+            label = style.get("label", style_id)
+            role = style.get("role_en") if str(language or "zh").lower().startswith("en") else style["role"]
+            print(f"    [gen] [{label}] 瑙ｈ椋庢牸鐢熸垚涓?..")
+            commentary = self.generate_commentary(
+                video_path=video_path,
+                scene_info=scene_info,
+                lineup_info=lineup_info,
+                duration=duration,
+                use_clip_prompt=use_clip_prompt,
+                commentator_role=role,
+                language=language,
+                style_id=style_id,
+            )
+            results[style_id] = {"label": label, **commentary}
+        return results
+
+    def generate_full_commentary(
+        self,
+        video_path: str,
+        lineup_info: str = "",
+        duration: float = 0,
+        event_type: str = "閫氱敤",
+        language: str = "zh",
+    ) -> dict:
+        """
+        涓€娆℃€х敓鎴愭暣娈佃棰戠殑瑙ｈ璇嶏紙涓嶅垎娈碉級銆傛ā鍨嬩細瑙傜湅瑙嗛鐢婚潰銆?        杩斿洖: {"zh": "涓枃瑙ｈ", "en": "English commentary"}
+        """
+        has_lineup = bool(lineup_info.strip())
+        prompt = build_prompt(
+            duration=duration,
+            event_type=event_type,
+            has_lineup=has_lineup,
+            lineup_info=lineup_info,
+            scene_info=None,
+            language=language,
+        )
+        model_name = DASHSCOPE_MODEL if (self.dashscope_key and _DASHSCOPE_AVAILABLE) else "unavailable"
+        print(f"  [video] 鐢熸垚瑙嗛瑙ｈ: {os.path.basename(video_path)} ({model_name})锛屽熀浜庣敾闈?)
+        result = self._call_commentary_with_video(prompt, video_path, duration)
+        if not result:
+            return {"zh": "", "en": ""}
+        if str(language or "zh").lower().startswith("en"):
+            try:
+                start = result.find('{')
+                end = result.rfind('}')
+                if start != -1 and end != -1:
+                    payload = json.loads(result[start:end + 1])
+                    return self._clean_commentary_payload({"zh": "", "en": payload.get("en", "")})
+            except Exception:
+                pass
+            return self._clean_commentary_payload({"zh": "", "en": result})
+        try:
+            start = result.find('{')
+            end = result.rfind('}')
+            if start != -1 and end != -1:
+                return self._clean_commentary_payload(json.loads(result[start:end + 1]))
+        except Exception:
+            pass
+        return self._clean_commentary_payload({"zh": result, "en": result})
+
+    # ===========================================
+    # 3. TTS 璇煶鍚堟垚
+    # ===========================================
+
+    async def _tts_websocket(
+        self,
+        text: str,
+        output_path: str,
+        language: str = 'zh',
+        voice_config: dict = None,
+    ) -> tuple[bool, Optional[str]]:
+        """WebSocket TTS 鍚堟垚"""
+        if not _WEBSOCKETS_AVAILABLE:
+            return False, "鏈畨瑁?websockets 搴擄紝璇?pip install websockets"
+        if not self.minimax_key:
+            return False, "鏈厤缃?MiniMax API Key"
+
+        headers = {"Authorization": f"Bearer {self.minimax_key}"}
+
+        ssl_context = ssl.create_default_context()
+        ssl_context.check_hostname = False
+        ssl_context.verify_mode = ssl.CERT_NONE
+
+        if voice_config is None:
+            voice_config = VOICE_CONFIG.get(language, VOICE_CONFIG['zh'])
+        audio_data = b""
+
+        try:
+            async with websockets.connect(
+                MINIMAX_TTS_URL,
+                additional_headers=headers,
+                ssl=ssl_context,
+            ) as ws:
+                connected = json.loads(await ws.recv())
+                if connected.get("event") != "connected_success":
+                    return False, "杩炴帴澶辫触"
+
+                start_msg = {
+                    "event": "task_start",
+                    "model": MINIMAX_TTS_MODEL,
+                    "voice_setting": voice_config,
+                    "audio_setting": AUDIO_CONFIG
+                }
+                await ws.send(json.dumps(start_msg))
+                resp = json.loads(await ws.recv())
+
+                if resp.get("event") != "task_started":
+                    return False, "浠诲姟鍚姩澶辫触"
+
+                await ws.send(json.dumps({
+                    "event": "task_continue",
+                    "text": text
+                }))
+
+                while True:
+                    resp = json.loads(await ws.recv())
+                    if "data" in resp and "audio" in resp["data"]:
+                        audio = resp["data"]["audio"]
+                        if audio:
+                            audio_data += bytes.fromhex(audio)
+                    if resp.get("is_final"):
+                        break
+
+                await ws.send(json.dumps({"event": "task_finish"}))
+
+                with open(output_path, "wb") as f:
+                    f.write(audio_data)
+
+                return True, None
+
+        except Exception as e:
+            return False, str(e)
+
+    async def _tts_openai(
+        self,
+        text: str,
+        output_path: str,
+        voice_config: dict,
+    ) -> tuple[bool, Optional[str]]:
+        """OpenAI TTS 鍚堟垚锛坓pt-4o-mini-tts 绛夛級锛岃緭鍑?mp3 鏂囦欢"""
+        if not _OPENAI_AVAILABLE:
+            return False, "鏈畨瑁?openai 搴擄紝璇?pip install openai"
+
+        api_key = voice_config.get("api_key")
+        if not api_key:
+            return False, "鏈厤缃?OpenAI TTS API Key锛圤PENAI_TTS_API_KEY 鎴?COMMENTARY_API_KEY锛?
+
+        try:
+            client = _AsyncOpenAI(
+                api_key=api_key,
+                base_url=voice_config.get("base_url", "https://api.openai.com/v1"),
+            )
+            model = voice_config.get("model", "gpt-4o-mini-tts-2025-03-20")
+            kwargs = dict(
+                model=model,
+                voice=voice_config.get("voice", "ballad"),
+                input=text,
+                response_format="mp3",
+                speed=voice_config.get("speed", 1.25),
+            )
+            # instructions 浠?gpt-4o-mini-tts / gpt-4o-tts 鏀寔锛屽叾浣欐ā鍨嬭烦杩?            instructions = voice_config.get("instructions")
+            if instructions and "gpt-4o" in model:
+                kwargs["instructions"] = instructions
+
+            async with client.audio.speech.with_streaming_response.create(**kwargs) as response:
+                with open(output_path, "wb") as f:
+                    async for chunk in response.iter_bytes(chunk_size=4096):
+                        f.write(chunk)
+            return True, None
+        except Exception as e:
+            return False, str(e)
+
+    def generate_audio(
+        self,
+        text: str,
+        output_path: str,
+        language: str = 'zh',
+        voice_config: dict = None,
+    ) -> tuple[bool, float]:
+        """
+        鐢熸垚 TTS 闊抽銆傛牴鎹?voice_config["tts_provider"] 鑷姩璺敱鍒?OpenAI 鎴?MiniMax銆?
+        鍙傛暟:
+            voice_config: 瑕嗙洊榛樿闊宠壊閰嶇疆锛堝椋庢牸妯″紡鏃朵紶鍏?COMMENTARY_STYLES[style_id]["voice_zh/en"]锛?        杩斿洖: (鏄惁鎴愬姛, 鑰楁椂绉掓暟)
+        """
+        text = self._normalize_tts_text(text, language)
+        compact_text = re.sub(r"[\W_]+", "", text or "", flags=re.UNICODE)
+        if not text or len(compact_text) < 2:
+            print(f"    [warn] 鏂囨湰鍐呭澶煭锛岃烦杩?TTS")
+            return False, 0
+
+        start_time = time.time()
+        cfg = self._resolve_voice_config(language, voice_config)
+        provider = (cfg or {}).get("tts_provider", "minimax")
+        available, reason = self.can_generate_audio(language, cfg)
+        if not available:
+            print(f"    [warn] 璺宠繃璇煶鐢熸垚: {reason}")
+            return False, 0
+
+        lang_label = '涓枃' if language == 'zh' else '鑻辨枃'
+        print(f"    [tts] 鐢熸垚{lang_label}璇煶...")
+
+        if provider == "openai":
+            success, error = asyncio.run(self._tts_openai(text, output_path, cfg))
+        else:
+            success, error = asyncio.run(
+                self._tts_websocket(text, output_path, language, voice_config=cfg)
+            )
+
+        elapsed = time.time() - start_time
+
+        if success:
+            file_size = os.path.getsize(output_path) / 1024
+            print(f"      [ok] 瀹屾垚 ({file_size:.1f} KB, {elapsed:.2f}绉?")
+            return True, elapsed
+        else:
+            print(f"      鉁?澶辫触: {error}")
+            return False, elapsed
+
+    # ===========================================
+    # 4. 瑙嗛 mux锛堝皢闊抽鍚堝叆瑙嗛锛?    # ===========================================
+
+    @staticmethod
+    def _get_media_duration(path: str) -> float:
+        """鑾峰彇闊?瑙嗛鏃堕暱锛堢锛?"""
+        try:
+            proc = subprocess.run(
+                ['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                 '-of', 'default=noprint_wrappers=1:nokey=1', str(path)],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=10,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                return float(proc.stdout.strip())
+        except Exception:
+            pass
+        return 0.0
+
+    @staticmethod
+    def mux_audio_to_video(
+        video_path: str,
+        audio_path: str,
+        output_path: str,
+    ) -> bool:
+        """
+        浣跨敤 FFmpeg 灏嗛煶棰戝悎骞跺埌瑙嗛銆?        濮嬬粓淇濈暀瀹屾暣瑙嗛鏃堕暱锛氳嫢瑙ｈ鐭簬瑙嗛锛岀敤闈欓煶濉厖鑷充笌瑙嗛鍚岄暱锛屼笉瑁佸垏鐢婚潰銆?        """
+        print("  [mux] 鍚堝苟闊抽鍒拌棰?..")
+        print(f"     瑙嗛: {Path(video_path).name}")
+        print(f"     闊抽: {Path(audio_path).name}")
+
+        video_dur = VideoCommentaryGenerator._get_media_duration(video_path)
+        audio_dur = VideoCommentaryGenerator._get_media_duration(audio_path)
+
+        if video_dur > 0 and audio_dur < video_dur - 0.5:
+            pad_dur = video_dur - audio_dur
+            print(f"     淇濈暀瀹屾暣瑙嗛 {video_dur:.1f}s锛岃В璇?{audio_dur:.1f}s锛屽熬娈?{pad_dur:.1f}s 闈欓煶")
+            filter_complex = f"[1:a]apad=whole_dur={video_dur}[a]"
+            cmd = [
+                'ffmpeg', '-i', str(video_path), '-i', str(audio_path),
+                '-filter_complex', filter_complex,
+                '-map', '0:v:0', '-map', '[a]',
+                '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+                '-t', str(video_dur),
+                '-y', str(output_path),
+            ]
+        else:
+            cmd = [
+                'ffmpeg', '-i', str(video_path), '-i', str(audio_path),
+                '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+                '-map', '0:v:0', '-map', '1:a:0',
+                '-t', str(video_dur) if video_dur > 0 else None,
+                '-y', str(output_path),
+            ]
+            cmd = [x for x in cmd if x is not None]
+
+        try:
+            result = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=120,
+            )
+
+            if result.returncode == 0 and Path(output_path).exists():
+                size = Path(output_path).stat().st_size / (1024 * 1024)
+                print(f"     [ok] 杈撳嚭瑙嗛: {Path(output_path).name} ({size:.1f} MB)")
+                return True
+            else:
+                print(f"     鉁?FFmpeg 澶辫触")
+                if result.stderr:
+                    print(f"       {result.stderr[-200:]}")
+                return False
+
+        except subprocess.TimeoutExpired:
+            print(f"     鉁?FFmpeg 瓒呮椂")
+            return False
+        except FileNotFoundError:
+            print(f"     鉁?鏈壘鍒?FFmpeg锛岃瀹夎: brew install ffmpeg")
+            return False
+        except Exception as e:
+            print(f"     鉁?鍚堝苟澶辫触: {e}")
+            return False
+
+    # ===========================================
+    # 5. 瀹屾暣澶勭悊娴佺▼
+    # ===========================================
+
+    def process_video(
+        self,
+        video_path: str,
+        lineup_info: str = "",
+        output_dir: str = "output",
+        languages: list = None,
+        mux: bool = True,
+    ) -> dict:
+        """
+        瀹屾暣澶勭悊鍗曚釜瑙嗛锛堣嚜鍔ㄩ€夋嫨妯″紡锛夈€?
+        鍙傛暟:
+            video_path: 瑙嗛璺緞
+            lineup_info: 闃靛鏂囨湰锛堝彲涓虹┖锛?            output_dir: 杈撳嚭鐩綍
+            languages: 瑕佺敓鎴愮殑璇█鍒楄〃锛岄粯璁?["zh", "en"]
+            mux: 鏄惁灏嗛煶棰戝悎鍏ヨ棰戠敓鎴愭渶缁堟枃浠?
+        杩斿洖: 澶勭悊缁撴灉 dict
+        """
+        if languages is None:
+            languages = ["zh", "en"]
+
+        output_path = Path(output_dir)
+        output_path.mkdir(parents=True, exist_ok=True)
+
+        # -- 妫€娴嬪厓鏁版嵁 --
+        meta = detect_clip_metadata(video_path)
+        duration = meta["duration"]
+        event_type = meta["event_type"]
+        video_name = Path(video_path).stem
+        has_lineup = bool(lineup_info.strip())
+
+        limits = get_duration_limits(duration)
+
+        print(f"\n{'=' * 60}")
+        print(f"[video] 澶勭悊瑙嗛: {meta['filename']}")
+        print(f"   鏃堕暱: {duration:.1f}绉?| 浜嬩欢: {event_type} | 闃靛: {'鏈? if has_lineup else '鏃?}")
+        print(f"   瀛楁暟瑙勫垯: 涓枃鈮limits['zh_max']}瀛? 鑻辨枃鈮limits['en_max']}璇?({limits['label']})")
+        print(f"{'=' * 60}")
+
+        result = {
+            'video': video_path,
+            'metadata': meta,
+            'scenes': [],
+            'audio_files': [],
+            'srt_files': [],
+            'final_videos': [],
+        }
+
+        # 鏃堕棿杞村垎鏋愭ā寮忓凡搴熷純锛岀粺涓€璧扮畝鍗曟ā寮?        result = self._process_simple_mode(
+            video_path, video_name, lineup_info, has_lineup,
+            duration, event_type, output_path, languages, result
+        )
+
+        # -- Mux 鏈€缁堣棰?--
+        if mux and result['audio_files']:
+            self._mux_final_videos(
+                video_path, video_name, output_path, languages, result
+            )
+
+        print(f"\n[done] 澶勭悊瀹屾垚: {meta['filename']}")
+        return result
+
+    def _process_simple_mode(
+        self, video_path, video_name, lineup_info, has_lineup,
+        duration, event_type, output_path, languages, result
+    ) -> dict:
+        """绠€鍗曟ā寮忥紙鐭棰戞垨鏃堕棿杞村洖閫€锛?"""
+        print(f"\n  [妯″紡] 绠€鍗曟ā寮忥紙涓€娆℃€х敓鎴愯В璇磋瘝锛?)
+
+        commentary = self.generate_full_commentary(
+            video_path, lineup_info, duration, event_type
+        )
+        result['scenes'] = [{'commentary': commentary, 'start_time': 0, 'end_time': duration}]
+
+        # 淇濆瓨鏂囨湰
+        txt_file = output_path / f"{video_name}_commentary.txt"
+        with open(txt_file, 'w', encoding='utf-8') as f:
+            f.write(f"涓枃瑙ｈ锛歕n{commentary.get('zh', '')}\n\n")
+            f.write(f"English Commentary:\n{commentary.get('en', '')}\n")
+        print(f"  [ok] 瑙ｈ璇嶅凡淇濆瓨: {txt_file.name}")
+
+        # 涔熶繚瀛?JSON 鏍煎紡锛堟柟渚垮悎骞堕煶棰戜娇鐢級
+        json_file = output_path / f"{video_name}_commentary.json"
+        with open(json_file, 'w', encoding='utf-8') as f:
+            json.dump(result['scenes'], f, ensure_ascii=False, indent=2)
+
+        # 鐢熸垚闊抽
+        for lang in languages:
+            text = commentary.get(lang, '')
+            if not text:
+                continue
+            can_audio, _ = self.can_generate_audio(lang)
+            if not can_audio:
+                continue
+            audio_path = output_path / f"{video_name}_{lang}_merged.mp3"
+            success, _ = self.generate_audio(text, str(audio_path), lang)
+            if success:
+                result['audio_files'].append(str(audio_path))
+
+        # 鐢熸垚 SRT
+        for lang in languages:
+            srt_file = output_path / f"{video_name}_{lang}.srt"
+            self._generate_srt(result['scenes'], srt_file, lang)
+            result['srt_files'].append(str(srt_file))
+
+        return result
+
+    def _mux_final_videos(
+        self, video_path, video_name, output_path, languages, result
+    ):
+        """灏嗗悎骞跺悗鐨勯煶棰?mux 鍒板師瑙嗛"""
+        print("\n  [video] 鐢熸垚鏈€缁堥厤闊宠棰?..")
+
+        final_dir = output_path / "final"
+        final_dir.mkdir(exist_ok=True)
+
+        for lang in languages:
+            merged_audio = output_path / f"{video_name}_{lang}_merged.mp3"
+            if merged_audio.exists():
+                final_video = final_dir / f"{video_name}_{lang}.mp4"
+                success = self.mux_audio_to_video(
+                    video_path, str(merged_audio), str(final_video)
+                )
+                if success:
+                    result['final_videos'].append(str(final_video))
+
+    def _generate_srt(self, scenes: list, output_path: Path, language: str = 'zh'):
+        """鐢熸垚 SRT 瀛楀箷鏂囦欢"""
+        def format_time(seconds):
+            td = timedelta(seconds=seconds)
+            hours = int(td.total_seconds() // 3600)
+            minutes = int((td.total_seconds() % 3600) // 60)
+            secs = int(td.total_seconds() % 60)
+            millis = int((td.total_seconds() % 1) * 1000)
+            return f"{hours:02d}:{minutes:02d}:{secs:02d},{millis:03d}"
+
+        with open(output_path, 'w', encoding='utf-8') as f:
+            for i, scene in enumerate(scenes, 1):
+                start_time = format_time(scene.get('start_time', 0))
+                end_time = format_time(scene.get('end_time', 0))
+                commentary = scene.get('commentary', {}).get(language, '')
+
+                f.write(f"{i}\n")
+                f.write(f"{start_time} --> {end_time}\n")
+                f.write(f"{commentary}\n\n")
+
+        print(f"  [ok] SRT 瀛楀箷: {output_path.name}")
+
+
+# ===========================================
+# 渚挎嵎鍑芥暟
+# ===========================================
+
+def process_video(
+    video_path: str,
+    lineup_info: str = "",
+    output_dir: str = "output",
+    languages: list = None,
+    mux: bool = True,
+) -> dict:
+    """澶勭悊鍗曚釜瑙嗛鐨勪究鎹峰嚱鏁?"""
+    generator = VideoCommentaryGenerator()
+    return generator.process_video(
+        video_path, lineup_info, output_dir, languages, mux
+    )
+
+
+def generate_commentary(video_path: str, lineup_info: str = "", language: str = "zh") -> dict:
+    """浠呯敓鎴愯В璇磋瘝鐨勪究鎹峰嚱鏁?"""
+    generator = VideoCommentaryGenerator()
+    meta = detect_clip_metadata(video_path)
+    return generator.generate_full_commentary(
+        video_path, lineup_info, meta["duration"], meta["event_type"], language=language
+    )
+
+
+# ===========================================
+# 涓荤▼搴?# ===========================================
+
+if __name__ == "__main__":
+    import sys
+
+    if not DASHSCOPE_API_KEY:
+        print("[error] 璇疯缃?DASHSCOPE_API_KEY 鐜鍙橀噺")
+        print("   export DASHSCOPE_API_KEY='your-key'")
+        sys.exit(1)
+
+    if len(sys.argv) > 1:
+        video_path = sys.argv[1]
+        lineup_path = sys.argv[2] if len(sys.argv) > 2 else None
+        lineup_info = read_lineup_file(lineup_path) if lineup_path else ""
+        result = process_video(video_path, lineup_info)
+        print(f"\n澶勭悊缁撴灉: {json.dumps(result, ensure_ascii=False, indent=2)}")
+    else:
+        print("鐢ㄦ硶: python core_generator.py <video_path> [lineup_file]")
+        print("\n绀轰緥:")
+        print("  python core_generator.py test.mp4")
+        print("  python core_generator.py test.mp4 lineup.xlsx")

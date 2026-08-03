@@ -1,0 +1,472 @@
+[
+  {
+    "segment_index": 0,
+    "label": "segment_00",
+    "start": 0.03,
+    "end": 13.8,
+    "duration": 13.77,
+    "total_frames": 827,
+    "visible_frames": 443,
+    "csv_path": "pred_results_female/segment_00/segment_00_ball.csv"
+  },
+  {
+    "segment_index": 1,
+    "label": "segment_01",
+    "start": 23.93,
+    "end": 34.63,
+    "duration": 10.7,
+    "total_frames": 642,
+    "visible_frames": 280,
+    "csv_path": "pred_results_female/segment_01/segment_01_ball.csv"
+  },
+  {
+    "segment_index": 2,
+    "label": "segment_02",
+    "start": 38.93,
+    "end": 50.4,
+    "duration": 11.47,
+    "total_frames": 689,
+    "visible_frames": 395,
+    "csv_path": "pred_results_female/segment_02/segment_02_ball.csv"
+  },
+  {
+    "segment_index": 3,
+    "label": "segment_03",
+    "start": 59.97,
+    "end": 67.0,
+    "duration": 7.03,
+    "total_frames": 423,
+    "visible_frames": 242,
+    "csv_path": "pred_results_female/segment_03/segment_03_ball.csv"
+  },
+  {
+    "segment_index": 4,
+    "label": "segment_04",
+    "start": 74.03,
+    "end": 85.5,
+    "duration": 11.47,
+    "total_frames": 689,
+    "visible_frames": 557,
+    "csv_path": "pred_results_female/segment_04/segment_04_ball.csv"
+  },
+  {
+    "segment_index": 5,
+    "label": "segment_05",
+    "start": 94.5,
+    "end": 99.3,
+    "duration": 4.8,
+    "total_frames": 288,
+    "visible_frames": 107,
+    "csv_path": "pred_results_female/segment_05/segment_05_ball.csv"
+  },
+  {
+    "segment_index": 6,
+    "label": "segment_06",
+    "start": 103.93,
+    "end": 109.7,
+    "duration": 5.77,
+    "total_frames": 347,
+    "visible_frames": 200,
+    "csv_path": "pred_results_female/segment_06/segment_06_ball.csv"
+  },
+  {
+    "segment_index": 7,
+    "label": "segment_07",
+    "start": 118.23,
+    "end": 129.07,
+    "duration": 10.84,
+    "total_frames": 651,
+    "visible_frames": 409,
+    "csv_path": "pred_results_female/segment_07/segment_07_ball.csv"
+  },
+  {
+    "segment_index": 8,
+    "label": "segment_08",
+    "start": 136.1,
+    "end": 149.37,
+    "duration": 13.27,
+    "total_frames": 797,
+    "visible_frames": 541,
+    "csv_path": "pred_results_female/segment_08/segment_08_ball.csv"
+  },
+  {
+    "segment_index": 9,
+    "label": "segment_09",
+    "start": 158.07,
+    "end": 167.93,
+    "duration": 9.86,
+    "total_frames": 593,
+    "visible_frames": 480,
+    "csv_path": "pred_results_female/segment_09/segment_09_ball.csv"
+  },
+  {
+    "segment_index": 10,
+    "label": "segment_10",
+    "start": 175.57,
+    "end": 186.03,
+    "duration": 10.46,
+    "total_frames": 629,
+    "visible_frames": 486,
+    "csv_path": "pred_results_female/segment_10/segment_10_ball.csv"
+  },
+  {
+    "segment_index": 11,
+    "label": "segment_11",
+    "start": 200.03,
+    "end": 209.63,
+    "duration": 9.6,
+    "total_frames": 576,
+    "visible_frames": 358,
+    "csv_path": "pred_results_female/segment_11/segment_11_ball.csv"
+  },
+  {
+    "segment_index": 12,
+    "label": "segment_12",
+    "start": 220.23,
+    "end": 225.33,
+    "duration": 5.1,
+    "total_frames": 306,
+    "visible_frames": 257,
+    "csv_path": "pred_results_female/segment_12/segment_12_ball.csv"
+  },
+  {
+    "segment_index": 13,
+    "label": "segment_13",
+    "start": 227.23,
+    "end": 239.3,
+    "duration": 12.07,
+    "total_frames": 725,
+    "visible_frames": 412,
+    "csv_path": "pred_results_female/segment_13/segment_13_ball.csv"
+  },
+  {
+    "segment_index": 14,
+    "label": "segment_14",
+    "start": 243.27,
+    "end": 258.0,
+    "duration": 14.73,
+    "total_frames": 885,
+    "visible_frames": 474,
+    "csv_path": "pred_results_female/segment_14/segment_14_ball.csv"
+  },
+  {
+    "segment_index": 15,
+    "label": "segment_15",
+    "start": 266.4,
+    "end": 270.67,
+    "duration": 4.27,
+    "total_frames": 257,
+    "visible_frames": 232,
+    "csv_path": "pred_results_female/segment_15/segment_15_ball.csv"
+  },
+  {
+    "segment_index": 16,
+    "label": "segment_16",
+    "start": 284.7,
+    "end": 293.73,
+    "duration": 9.03,
+    "total_frames": 542,
+    "visible_frames": 211,
+    "csv_path": "pred_results_female/segment_16/segment_16_ball.csv"
+  },
+  {
+    "segment_index": 17,
+    "label": "segment_17",
+    "start": 313.0,
+    "end": 320.9,
+    "duration": 7.9,
+    "total_frames": 474,
+    "visible_frames": 81,
+    "csv_path": "pred_results_female/segment_17/segment_17_ball.csv"
+  },
+  {
+    "segment_index": 18,
+    "label": "segment_18",
+    "start": 327.1,
+    "end": 335.33,
+    "duration": 8.23,
+    "total_frames": 494,
+    "visible_frames": 240,
+    "csv_path": "pred_results_female/segment_18/segment_18_ball.csv"
+  },
+  {
+    "segment_index": 19,
+    "label": "segment_19",
+    "start": 344.0,
+    "end": 349.97,
+    "duration": 5.97,
+    "total_frames": 359,
+    "visible_frames": 296,
+    "csv_path": "pred_results_female/segment_19/segment_19_ball.csv"
+  },
+  {
+    "segment_index": 20,
+    "label": "segment_20",
+    "start": 357.33,
+    "end": 365.47,
+    "duration": 8.14,
+    "total_frames": 489,
+    "visible_frames": 356,
+    "csv_path": "pred_results_female/segment_20/segment_20_ball.csv"
+  },
+  {
+    "segment_index": 21,
+    "label": "segment_21",
+    "start": 372.8,
+    "end": 377.07,
+    "duration": 4.27,
+    "total_frames": 257,
+    "visible_frames": 128,
+    "csv_path": "pred_results_female/segment_21/segment_21_ball.csv"
+  },
+  {
+    "segment_index": 22,
+    "label": "segment_22",
+    "start": 382.1,
+    "end": 388.63,
+    "duration": 6.53,
+    "total_frames": 392,
+    "visible_frames": 312,
+    "csv_path": "pred_results_female/segment_22/segment_22_ball.csv"
+  },
+  {
+    "segment_index": 23,
+    "label": "segment_23",
+    "start": 398.03,
+    "end": 406.23,
+    "duration": 8.2,
+    "total_frames": 492,
+    "visible_frames": 266,
+    "csv_path": "pred_results_female/segment_23/segment_23_ball.csv"
+  },
+  {
+    "segment_index": 24,
+    "label": "segment_24",
+    "start": 436.8,
+    "end": 447.9,
+    "duration": 11.1,
+    "total_frames": 666,
+    "visible_frames": 418,
+    "csv_path": "pred_results_female/segment_24/segment_24_ball.csv"
+  },
+  {
+    "segment_index": 25,
+    "label": "segment_25",
+    "start": 459.9,
+    "end": 468.57,
+    "duration": 8.67,
+    "total_frames": 521,
+    "visible_frames": 231,
+    "csv_path": "pred_results_female/segment_25/segment_25_ball.csv"
+  },
+  {
+    "segment_index": 26,
+    "label": "segment_26",
+    "start": 482.57,
+    "end": 489.37,
+    "duration": 6.8,
+    "total_frames": 409,
+    "visible_frames": 47,
+    "csv_path": "pred_results_female/segment_26/segment_26_ball.csv"
+  },
+  {
+    "segment_index": 27,
+    "label": "segment_27",
+    "start": 492.1,
+    "end": 497.43,
+    "duration": 5.33,
+    "total_frames": 320,
+    "visible_frames": 205,
+    "csv_path": "pred_results_female/segment_27/segment_27_ball.csv"
+  },
+  {
+    "segment_index": 28,
+    "label": "segment_28",
+    "start": 502.0,
+    "end": 508.33,
+    "duration": 6.33,
+    "total_frames": 380,
+    "visible_frames": 217,
+    "csv_path": "pred_results_female/segment_28/segment_28_ball.csv"
+  },
+  {
+    "segment_index": 29,
+    "label": "segment_29",
+    "start": 514.57,
+    "end": 521.13,
+    "duration": 6.56,
+    "total_frames": 395,
+    "visible_frames": 260,
+    "csv_path": "pred_results_female/segment_29/segment_29_ball.csv"
+  },
+  {
+    "segment_index": 30,
+    "label": "segment_30",
+    "start": 530.6,
+    "end": 547.87,
+    "duration": 17.27,
+    "total_frames": 1037,
+    "visible_frames": 680,
+    "csv_path": "pred_results_female/segment_30/segment_30_ball.csv"
+  },
+  {
+    "segment_index": 31,
+    "label": "segment_31",
+    "start": 576.0,
+    "end": 582.93,
+    "duration": 6.93,
+    "total_frames": 416,
+    "visible_frames": 258,
+    "csv_path": "pred_results_female/segment_31/segment_31_ball.csv"
+  },
+  {
+    "segment_index": 32,
+    "label": "segment_32",
+    "start": 603.6,
+    "end": 616.13,
+    "duration": 12.53,
+    "total_frames": 752,
+    "visible_frames": 450,
+    "csv_path": "pred_results_female/segment_32/segment_32_ball.csv"
+  },
+  {
+    "segment_index": 33,
+    "label": "segment_33",
+    "start": 629.67,
+    "end": 647.17,
+    "duration": 17.5,
+    "total_frames": 1051,
+    "visible_frames": 744,
+    "csv_path": "pred_results_female/segment_33/segment_33_ball.csv"
+  },
+  {
+    "segment_index": 34,
+    "label": "segment_34",
+    "start": 659.63,
+    "end": 665.37,
+    "duration": 5.74,
+    "total_frames": 345,
+    "visible_frames": 254,
+    "csv_path": "pred_results_female/segment_34/segment_34_ball.csv"
+  },
+  {
+    "segment_index": 35,
+    "label": "segment_35",
+    "start": 675.07,
+    "end": 682.9,
+    "duration": 7.83,
+    "total_frames": 471,
+    "visible_frames": 355,
+    "csv_path": "pred_results_female/segment_35/segment_35_ball.csv"
+  },
+  {
+    "segment_index": 36,
+    "label": "segment_36",
+    "start": 690.5,
+    "end": 696.37,
+    "duration": 5.87,
+    "total_frames": 353,
+    "visible_frames": 194,
+    "csv_path": "pred_results_female/segment_36/segment_36_ball.csv"
+  },
+  {
+    "segment_index": 37,
+    "label": "segment_37",
+    "start": 707.5,
+    "end": 720.1,
+    "duration": 12.6,
+    "total_frames": 756,
+    "visible_frames": 554,
+    "csv_path": "pred_results_female/segment_37/segment_37_ball.csv"
+  },
+  {
+    "segment_index": 38,
+    "label": "segment_38",
+    "start": 727.1,
+    "end": 732.3,
+    "duration": 5.2,
+    "total_frames": 312,
+    "visible_frames": 210,
+    "csv_path": "pred_results_female/segment_38/segment_38_ball.csv"
+  },
+  {
+    "segment_index": 39,
+    "label": "segment_39",
+    "start": 738.53,
+    "end": 749.83,
+    "duration": 11.3,
+    "total_frames": 678,
+    "visible_frames": 473,
+    "csv_path": "pred_results_female/segment_39/segment_39_ball.csv"
+  },
+  {
+    "segment_index": 40,
+    "label": "segment_40",
+    "start": 785.83,
+    "end": 794.63,
+    "duration": 8.8,
+    "total_frames": 528,
+    "visible_frames": 251,
+    "csv_path": "pred_results_female/segment_40/segment_40_ball.csv"
+  },
+  {
+    "segment_index": 41,
+    "label": "segment_41",
+    "start": 835.23,
+    "end": 851.67,
+    "duration": 16.44,
+    "total_frames": 987,
+    "visible_frames": 512,
+    "csv_path": "pred_results_female/segment_41/segment_41_ball.csv"
+  },
+  {
+    "segment_index": 42,
+    "label": "segment_42",
+    "start": 861.23,
+    "end": 870.23,
+    "duration": 9.0,
+    "total_frames": 540,
+    "visible_frames": 339,
+    "csv_path": "pred_results_female/segment_42/segment_42_ball.csv"
+  },
+  {
+    "segment_index": 43,
+    "label": "segment_43",
+    "start": 964.53,
+    "end": 969.37,
+    "duration": 4.84,
+    "total_frames": 291,
+    "visible_frames": 70,
+    "csv_path": "pred_results_female/segment_43/segment_43_ball.csv"
+  },
+  {
+    "segment_index": 44,
+    "label": "segment_44",
+    "start": 1006.3,
+    "end": 1013.83,
+    "duration": 7.53,
+    "total_frames": 452,
+    "visible_frames": 271,
+    "csv_path": "pred_results_female/segment_44/segment_44_ball.csv"
+  },
+  {
+    "segment_index": 45,
+    "label": "segment_45",
+    "start": 1079.13,
+    "end": 1081.27,
+    "duration": 2.14,
+    "total_frames": 129,
+    "visible_frames": 119,
+    "csv_path": "pred_results_female/segment_45/segment_45_ball.csv"
+  },
+  {
+    "segment_index": 46,
+    "label": "segment_46",
+    "start": 1205.83,
+    "end": 1216.77,
+    "duration": 10.94,
+    "total_frames": 657,
+    "visible_frames": 477,
+    "csv_path": "pred_results_female/segment_46/segment_46_ball.csv"
+  }
+]

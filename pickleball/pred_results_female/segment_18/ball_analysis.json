@@ -1,0 +1,228 @@
+{
+  "folder": "segment_18",
+  "folder_idx": 18,
+  "fps": 60.0,
+  "folder_time_info": {
+    "match_segment_idx": 18,
+    "start_time": 327.1,
+    "end_time": 335.33,
+    "duration": 8.23,
+    "start_frame_ref": 19626,
+    "end_frame_ref": 20120
+  },
+  "vis_time_info": {
+    "vis_min_frame": 0,
+    "vis_max_frame": 345,
+    "vis_frame_count": 240,
+    "vis_start_clip_sec": 0.0,
+    "vis_end_clip_sec": 5.75,
+    "vis_duration_sec": 5.75,
+    "vis_start_abs_sec": 327.1,
+    "vis_end_abs_sec": 332.85
+  },
+  "total_frames": 345,
+  "trajectory_points": 240,
+  "crossings": [
+    {
+      "trajectory_id": 1,
+      "frame": 181.7,
+      "direction": "toward_down"
+    },
+    {
+      "trajectory_id": 1,
+      "frame": 239.625,
+      "direction": "toward_up"
+    },
+    {
+      "trajectory_id": 1,
+      "frame": 340.5,
+      "direction": "toward_down"
+    }
+  ],
+  "hit_points": [
+    {
+      "frame": 0.0,
+      "Y": 138.0,
+      "X": 660.0,
+      "segment_idx": -1,
+      "is_first_frame": true
+    },
+    {
+      "frame": 218.0,
+      "Y": 570.0,
+      "X": 432.0,
+      "segment_idx": 0,
+      "is_first_frame": false
+    },
+    {
+      "frame": 316.0,
+      "Y": 192.0,
+      "X": 660.0,
+      "segment_idx": 1,
+      "is_first_frame": false
+    }
+  ],
+  "bounce_points": [
+    {
+      "frame": 198.0,
+      "X": 498.0,
+      "Y": 478.0,
+      "distance_to_line": 33.05263157894751,
+      "direction": "toward_down",
+      "original_idx": 97,
+      "line_k": -1.894736842105263,
+      "line_b": 1388.5263157894735,
+      "start_point": {
+        "X": 660.0,
+        "Y": 138.0
+      },
+      "end_point": {
+        "X": 432.0,
+        "Y": 570.0
+      },
+      "path_idx": 0
+    },
+    {
+      "frame": 305.0,
+      "X": 672.0,
+      "Y": 210.0,
+      "distance_to_line": 36.027906976744134,
+      "direction": "toward_up",
+      "original_idx": 83,
+      "line_k": -1.5023255813953489,
+      "line_b": 1183.5348837209303,
+      "start_point": {
+        "X": 445.0,
+        "Y": 515.0
+      },
+      "end_point": {
+        "X": 660.0,
+        "Y": 192.0
+      },
+      "path_idx": 1
+    },
+    {
+      "frame": 345.0,
+      "X": 635.0,
+      "Y": 282.0,
+      "distance_to_line": 0.0,
+      "direction": "toward_down",
+      "original_idx": 28,
+      "line_k": -3.9130434782608696,
+      "line_b": 2766.782608695652,
+      "start_point": {
+        "X": 658.0,
+        "Y": 192.0
+      },
+      "end_point": {
+        "X": 635.0,
+        "Y": 282.0
+      },
+      "path_idx": 2
+    }
+  ],
+  "ball_paths": [
+    {
+      "path_idx": 0,
+      "points_count": 116,
+      "has_bounce": true,
+      "path_min_frame": 0,
+      "path_max_frame": 218,
+      "path_time_info": {
+        "path_min_frame": 0,
+        "path_max_frame": 218,
+        "path_start_clip_sec": 0.0,
+        "path_end_clip_sec": 3.633,
+        "path_duration_sec": 3.633,
+        "path_start_abs_sec": 327.1,
+        "path_end_abs_sec": 330.733
+      },
+      "folder_time_info": {
+        "match_segment_idx": 18,
+        "start_time": 327.1,
+        "end_time": 335.33,
+        "duration": 8.23,
+        "start_frame_ref": 19626,
+        "end_frame_ref": 20120
+      },
+      "vis_time_info": {
+        "vis_min_frame": 0,
+        "vis_max_frame": 345,
+        "vis_frame_count": 240,
+        "vis_start_clip_sec": 0.0,
+        "vis_end_clip_sec": 5.75,
+        "vis_duration_sec": 5.75,
+        "vis_start_abs_sec": 327.1,
+        "vis_end_abs_sec": 332.85
+      }
+    },
+    {
+      "path_idx": 1,
+      "points_count": 95,
+      "has_bounce": true,
+      "path_min_frame": 220,
+      "path_max_frame": 316,
+      "path_time_info": {
+        "path_min_frame": 220,
+        "path_max_frame": 316,
+        "path_start_clip_sec": 3.667,
+        "path_end_clip_sec": 5.267,
+        "path_duration_sec": 1.6,
+        "path_start_abs_sec": 330.767,
+        "path_end_abs_sec": 332.367
+      },
+      "folder_time_info": {
+        "match_segment_idx": 18,
+        "start_time": 327.1,
+        "end_time": 335.33,
+        "duration": 8.23,
+        "start_frame_ref": 19626,
+        "end_frame_ref": 20120
+      },
+      "vis_time_info": {
+        "vis_min_frame": 0,
+        "vis_max_frame": 345,
+        "vis_frame_count": 240,
+        "vis_start_clip_sec": 0.0,
+        "vis_end_clip_sec": 5.75,
+        "vis_duration_sec": 5.75,
+        "vis_start_abs_sec": 327.1,
+        "vis_end_abs_sec": 332.85
+      }
+    },
+    {
+      "path_idx": 2,
+      "points_count": 29,
+      "has_bounce": true,
+      "path_min_frame": 317,
+      "path_max_frame": 345,
+      "path_time_info": {
+        "path_min_frame": 317,
+        "path_max_frame": 345,
+        "path_start_clip_sec": 5.283,
+        "path_end_clip_sec": 5.75,
+        "path_duration_sec": 0.467,
+        "path_start_abs_sec": 332.383,
+        "path_end_abs_sec": 332.85
+      },
+      "folder_time_info": {
+        "match_segment_idx": 18,
+        "start_time": 327.1,
+        "end_time": 335.33,
+        "duration": 8.23,
+        "start_frame_ref": 19626,
+        "end_frame_ref": 20120
+      },
+      "vis_time_info": {
+        "vis_min_frame": 0,
+        "vis_max_frame": 345,
+        "vis_frame_count": 240,
+        "vis_start_clip_sec": 0.0,
+        "vis_end_clip_sec": 5.75,
+        "vis_duration_sec": 5.75,
+        "vis_start_abs_sec": 327.1,
+        "vis_end_abs_sec": 332.85
+      }
+    }
+  ]
+}

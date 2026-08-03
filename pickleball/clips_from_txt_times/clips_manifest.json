@@ -1,0 +1,759 @@
+{
+  "source_txt_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/片段时间_分秒版.txt",
+  "video_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/video/Staksrud vs Haworth at the Veolia Texas Open.mp4",
+  "total_segments": 75,
+  "total_clips": 75,
+  "failed_segments": 0,
+  "clips": [
+    {
+      "segment_id": "001",
+      "line": 1,
+      "start": "00:00.000",
+      "end": "00:09.400",
+      "duration_seconds": 9.4,
+      "output_filename": "clip_001_00-00.000_00-09.400.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_001_00-00.000_00-09.400.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "002",
+      "line": 2,
+      "start": "00:17.700",
+      "end": "00:25.000",
+      "duration_seconds": 7.3,
+      "output_filename": "clip_002_00-17.700_00-25.000.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_002_00-17.700_00-25.000.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "003",
+      "line": 3,
+      "start": "00:46.670",
+      "end": "00:52.430",
+      "duration_seconds": 5.76,
+      "output_filename": "clip_003_00-46.670_00-52.430.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_003_00-46.670_00-52.430.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "004",
+      "line": 4,
+      "start": "01:03.100",
+      "end": "01:07.530",
+      "duration_seconds": 4.43,
+      "output_filename": "clip_004_01-03.100_01-07.530.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_004_01-03.100_01-07.530.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "005",
+      "line": 5,
+      "start": "01:15.900",
+      "end": "01:28.330",
+      "duration_seconds": 12.43,
+      "output_filename": "clip_005_01-15.900_01-28.330.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_005_01-15.900_01-28.330.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "006",
+      "line": 6,
+      "start": "01:44.630",
+      "end": "01:57.230",
+      "duration_seconds": 12.6,
+      "output_filename": "clip_006_01-44.630_01-57.230.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_006_01-44.630_01-57.230.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "007",
+      "line": 7,
+      "start": "02:08.200",
+      "end": "02:13.070",
+      "duration_seconds": 4.87,
+      "output_filename": "clip_007_02-08.200_02-13.070.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_007_02-08.200_02-13.070.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "008",
+      "line": 8,
+      "start": "02:24.530",
+      "end": "02:33.500",
+      "duration_seconds": 8.97,
+      "output_filename": "clip_008_02-24.530_02-33.500.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_008_02-24.530_02-33.500.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "009",
+      "line": 9,
+      "start": "02:39.430",
+      "end": "02:45.630",
+      "duration_seconds": 6.2,
+      "output_filename": "clip_009_02-39.430_02-45.630.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_009_02-39.430_02-45.630.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "010",
+      "line": 10,
+      "start": "02:52.870",
+      "end": "03:02.300",
+      "duration_seconds": 9.43,
+      "output_filename": "clip_010_02-52.870_03-02.300.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_010_02-52.870_03-02.300.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "011",
+      "line": 11,
+      "start": "03:11.200",
+      "end": "03:21.830",
+      "duration_seconds": 10.63,
+      "output_filename": "clip_011_03-11.200_03-21.830.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_011_03-11.200_03-21.830.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "012",
+      "line": 12,
+      "start": "03:35.700",
+      "end": "03:41.000",
+      "duration_seconds": 5.3,
+      "output_filename": "clip_012_03-35.700_03-41.000.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_012_03-35.700_03-41.000.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "013",
+      "line": 13,
+      "start": "03:47.630",
+      "end": "03:54.100",
+      "duration_seconds": 6.47,
+      "output_filename": "clip_013_03-47.630_03-54.100.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_013_03-47.630_03-54.100.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "014",
+      "line": 14,
+      "start": "04:08.170",
+      "end": "04:19.600",
+      "duration_seconds": 11.43,
+      "output_filename": "clip_014_04-08.170_04-19.600.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_014_04-08.170_04-19.600.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "015",
+      "line": 15,
+      "start": "04:32.570",
+      "end": "04:41.400",
+      "duration_seconds": 8.83,
+      "output_filename": "clip_015_04-32.570_04-41.400.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_015_04-32.570_04-41.400.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "016",
+      "line": 16,
+      "start": "04:54.170",
+      "end": "05:03.070",
+      "duration_seconds": 8.9,
+      "output_filename": "clip_016_04-54.170_05-03.070.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_016_04-54.170_05-03.070.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "017",
+      "line": 17,
+      "start": "05:12.370",
+      "end": "05:19.170",
+      "duration_seconds": 6.8,
+      "output_filename": "clip_017_05-12.370_05-19.170.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_017_05-12.370_05-19.170.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "018",
+      "line": 18,
+      "start": "05:33.130",
+      "end": "05:39.100",
+      "duration_seconds": 5.97,
+      "output_filename": "clip_018_05-33.130_05-39.100.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_018_05-33.130_05-39.100.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "019",
+      "line": 19,
+      "start": "05:42.000",
+      "end": "05:46.230",
+      "duration_seconds": 4.23,
+      "output_filename": "clip_019_05-42.000_05-46.230.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_019_05-42.000_05-46.230.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "020",
+      "line": 20,
+      "start": "05:51.800",
+      "end": "06:04.830",
+      "duration_seconds": 13.03,
+      "output_filename": "clip_020_05-51.800_06-04.830.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_020_05-51.800_06-04.830.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "021",
+      "line": 21,
+      "start": "06:19.930",
+      "end": "06:27.100",
+      "duration_seconds": 7.17,
+      "output_filename": "clip_021_06-19.930_06-27.100.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_021_06-19.930_06-27.100.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "022",
+      "line": 22,
+      "start": "06:34.700",
+      "end": "06:40.470",
+      "duration_seconds": 5.77,
+      "output_filename": "clip_022_06-34.700_06-40.470.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_022_06-34.700_06-40.470.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "023",
+      "line": 23,
+      "start": "06:49.600",
+      "end": "06:56.830",
+      "duration_seconds": 7.23,
+      "output_filename": "clip_023_06-49.600_06-56.830.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_023_06-49.600_06-56.830.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "024",
+      "line": 24,
+      "start": "07:09.870",
+      "end": "07:18.370",
+      "duration_seconds": 8.5,
+      "output_filename": "clip_024_07-09.870_07-18.370.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_024_07-09.870_07-18.370.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "025",
+      "line": 25,
+      "start": "07:37.330",
+      "end": "07:44.800",
+      "duration_seconds": 7.47,
+      "output_filename": "clip_025_07-37.330_07-44.800.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_025_07-37.330_07-44.800.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "026",
+      "line": 26,
+      "start": "07:53.030",
+      "end": "07:57.630",
+      "duration_seconds": 4.6,
+      "output_filename": "clip_026_07-53.030_07-57.630.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_026_07-53.030_07-57.630.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "027",
+      "line": 27,
+      "start": "07:59.400",
+      "end": "08:15.770",
+      "duration_seconds": 16.37,
+      "output_filename": "clip_027_07-59.400_08-15.770.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_027_07-59.400_08-15.770.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "028",
+      "line": 28,
+      "start": "08:24.700",
+      "end": "08:30.500",
+      "duration_seconds": 5.8,
+      "output_filename": "clip_028_08-24.700_08-30.500.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_028_08-24.700_08-30.500.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "029",
+      "line": 29,
+      "start": "08:44.770",
+      "end": "08:51.300",
+      "duration_seconds": 6.53,
+      "output_filename": "clip_029_08-44.770_08-51.300.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_029_08-44.770_08-51.300.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "030",
+      "line": 30,
+      "start": "09:04.000",
+      "end": "09:11.030",
+      "duration_seconds": 7.03,
+      "output_filename": "clip_030_09-04.000_09-11.030.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_030_09-04.000_09-11.030.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "031",
+      "line": 31,
+      "start": "09:26.030",
+      "end": "09:31.100",
+      "duration_seconds": 5.07,
+      "output_filename": "clip_031_09-26.030_09-31.100.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_031_09-26.030_09-31.100.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "032",
+      "line": 32,
+      "start": "09:54.070",
+      "end": "09:59.930",
+      "duration_seconds": 5.86,
+      "output_filename": "clip_032_09-54.070_09-59.930.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_032_09-54.070_09-59.930.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "033",
+      "line": 33,
+      "start": "10:10.830",
+      "end": "10:16.530",
+      "duration_seconds": 5.7,
+      "output_filename": "clip_033_10-10.830_10-16.530.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_033_10-10.830_10-16.530.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "034",
+      "line": 34,
+      "start": "10:23.870",
+      "end": "10:37.930",
+      "duration_seconds": 14.06,
+      "output_filename": "clip_034_10-23.870_10-37.930.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_034_10-23.870_10-37.930.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "035",
+      "line": 35,
+      "start": "10:51.200",
+      "end": "10:55.370",
+      "duration_seconds": 4.17,
+      "output_filename": "clip_035_10-51.200_10-55.370.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_035_10-51.200_10-55.370.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "036",
+      "line": 36,
+      "start": "11:06.230",
+      "end": "11:11.370",
+      "duration_seconds": 5.14,
+      "output_filename": "clip_036_11-06.230_11-11.370.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_036_11-06.230_11-11.370.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "037",
+      "line": 37,
+      "start": "11:21.570",
+      "end": "11:26.930",
+      "duration_seconds": 5.36,
+      "output_filename": "clip_037_11-21.570_11-26.930.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_037_11-21.570_11-26.930.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "038",
+      "line": 38,
+      "start": "11:38.700",
+      "end": "11:48.200",
+      "duration_seconds": 9.5,
+      "output_filename": "clip_038_11-38.700_11-48.200.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_038_11-38.700_11-48.200.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "039",
+      "line": 39,
+      "start": "11:53.800",
+      "end": "11:59.870",
+      "duration_seconds": 6.07,
+      "output_filename": "clip_039_11-53.800_11-59.870.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_039_11-53.800_11-59.870.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "040",
+      "line": 40,
+      "start": "12:17.930",
+      "end": "12:26.600",
+      "duration_seconds": 8.67,
+      "output_filename": "clip_040_12-17.930_12-26.600.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_040_12-17.930_12-26.600.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "041",
+      "line": 41,
+      "start": "12:38.430",
+      "end": "12:47.230",
+      "duration_seconds": 8.8,
+      "output_filename": "clip_041_12-38.430_12-47.230.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_041_12-38.430_12-47.230.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "042",
+      "line": 42,
+      "start": "13:02.030",
+      "end": "13:14.030",
+      "duration_seconds": 12.0,
+      "output_filename": "clip_042_13-02.030_13-14.030.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_042_13-02.030_13-14.030.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "043",
+      "line": 43,
+      "start": "13:26.870",
+      "end": "13:34.830",
+      "duration_seconds": 7.96,
+      "output_filename": "clip_043_13-26.870_13-34.830.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_043_13-26.870_13-34.830.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "044",
+      "line": 44,
+      "start": "13:49.470",
+      "end": "13:59.500",
+      "duration_seconds": 10.03,
+      "output_filename": "clip_044_13-49.470_13-59.500.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_044_13-49.470_13-59.500.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "045",
+      "line": 45,
+      "start": "14:11.000",
+      "end": "14:17.430",
+      "duration_seconds": 6.43,
+      "output_filename": "clip_045_14-11.000_14-17.430.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_045_14-11.000_14-17.430.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "046",
+      "line": 46,
+      "start": "14:32.070",
+      "end": "14:38.330",
+      "duration_seconds": 6.26,
+      "output_filename": "clip_046_14-32.070_14-38.330.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_046_14-32.070_14-38.330.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "047",
+      "line": 47,
+      "start": "14:45.870",
+      "end": "14:52.470",
+      "duration_seconds": 6.6,
+      "output_filename": "clip_047_14-45.870_14-52.470.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_047_14-45.870_14-52.470.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "048",
+      "line": 48,
+      "start": "14:56.170",
+      "end": "15:03.270",
+      "duration_seconds": 7.1,
+      "output_filename": "clip_048_14-56.170_15-03.270.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_048_14-56.170_15-03.270.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "049",
+      "line": 49,
+      "start": "15:12.070",
+      "end": "15:23.770",
+      "duration_seconds": 11.7,
+      "output_filename": "clip_049_15-12.070_15-23.770.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_049_15-12.070_15-23.770.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "050",
+      "line": 50,
+      "start": "15:42.770",
+      "end": "15:49.230",
+      "duration_seconds": 6.46,
+      "output_filename": "clip_050_15-42.770_15-49.230.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_050_15-42.770_15-49.230.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "051",
+      "line": 51,
+      "start": "16:01.100",
+      "end": "16:07.870",
+      "duration_seconds": 6.77,
+      "output_filename": "clip_051_16-01.100_16-07.870.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_051_16-01.100_16-07.870.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "052",
+      "line": 52,
+      "start": "16:28.200",
+      "end": "16:37.030",
+      "duration_seconds": 8.83,
+      "output_filename": "clip_052_16-28.200_16-37.030.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_052_16-28.200_16-37.030.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "053",
+      "line": 53,
+      "start": "16:49.430",
+      "end": "16:52.830",
+      "duration_seconds": 3.4,
+      "output_filename": "clip_053_16-49.430_16-52.830.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_053_16-49.430_16-52.830.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "054",
+      "line": 54,
+      "start": "17:02.100",
+      "end": "17:07.670",
+      "duration_seconds": 5.57,
+      "output_filename": "clip_054_17-02.100_17-07.670.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_054_17-02.100_17-07.670.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "055",
+      "line": 55,
+      "start": "17:30.470",
+      "end": "17:38.070",
+      "duration_seconds": 7.6,
+      "output_filename": "clip_055_17-30.470_17-38.070.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_055_17-30.470_17-38.070.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "056",
+      "line": 56,
+      "start": "17:49.470",
+      "end": "17:57.800",
+      "duration_seconds": 8.33,
+      "output_filename": "clip_056_17-49.470_17-57.800.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_056_17-49.470_17-57.800.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "057",
+      "line": 57,
+      "start": "18:13.430",
+      "end": "18:20.070",
+      "duration_seconds": 6.64,
+      "output_filename": "clip_057_18-13.430_18-20.070.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_057_18-13.430_18-20.070.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "058",
+      "line": 58,
+      "start": "18:34.430",
+      "end": "18:38.600",
+      "duration_seconds": 4.17,
+      "output_filename": "clip_058_18-34.430_18-38.600.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_058_18-34.430_18-38.600.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "059",
+      "line": 59,
+      "start": "18:47.800",
+      "end": "18:59.770",
+      "duration_seconds": 11.97,
+      "output_filename": "clip_059_18-47.800_18-59.770.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_059_18-47.800_18-59.770.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "060",
+      "line": 60,
+      "start": "19:17.500",
+      "end": "19:22.600",
+      "duration_seconds": 5.1,
+      "output_filename": "clip_060_19-17.500_19-22.600.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_060_19-17.500_19-22.600.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "061",
+      "line": 61,
+      "start": "19:33.500",
+      "end": "19:43.670",
+      "duration_seconds": 10.17,
+      "output_filename": "clip_061_19-33.500_19-43.670.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_061_19-33.500_19-43.670.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "062",
+      "line": 62,
+      "start": "19:58.330",
+      "end": "20:03.430",
+      "duration_seconds": 5.1,
+      "output_filename": "clip_062_19-58.330_20-03.430.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_062_19-58.330_20-03.430.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "063",
+      "line": 63,
+      "start": "20:17.630",
+      "end": "20:23.200",
+      "duration_seconds": 5.57,
+      "output_filename": "clip_063_20-17.630_20-23.200.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_063_20-17.630_20-23.200.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "064",
+      "line": 64,
+      "start": "20:35.630",
+      "end": "20:38.730",
+      "duration_seconds": 3.1,
+      "output_filename": "clip_064_20-35.630_20-38.730.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_064_20-35.630_20-38.730.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "065",
+      "line": 65,
+      "start": "20:41.600",
+      "end": "20:53.330",
+      "duration_seconds": 11.73,
+      "output_filename": "clip_065_20-41.600_20-53.330.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_065_20-41.600_20-53.330.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "066",
+      "line": 66,
+      "start": "21:10.100",
+      "end": "21:18.830",
+      "duration_seconds": 8.73,
+      "output_filename": "clip_066_21-10.100_21-18.830.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_066_21-10.100_21-18.830.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "067",
+      "line": 67,
+      "start": "21:23.230",
+      "end": "21:29.100",
+      "duration_seconds": 5.87,
+      "output_filename": "clip_067_21-23.230_21-29.100.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_067_21-23.230_21-29.100.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "068",
+      "line": 68,
+      "start": "21:38.130",
+      "end": "21:44.370",
+      "duration_seconds": 6.24,
+      "output_filename": "clip_068_21-38.130_21-44.370.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_068_21-38.130_21-44.370.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "069",
+      "line": 69,
+      "start": "21:54.770",
+      "end": "22:03.270",
+      "duration_seconds": 8.5,
+      "output_filename": "clip_069_21-54.770_22-03.270.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_069_21-54.770_22-03.270.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "070",
+      "line": 70,
+      "start": "22:18.570",
+      "end": "22:25.770",
+      "duration_seconds": 7.2,
+      "output_filename": "clip_070_22-18.570_22-25.770.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_070_22-18.570_22-25.770.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "071",
+      "line": 71,
+      "start": "22:37.500",
+      "end": "22:45.430",
+      "duration_seconds": 7.93,
+      "output_filename": "clip_071_22-37.500_22-45.430.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_071_22-37.500_22-45.430.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "072",
+      "line": 72,
+      "start": "22:58.200",
+      "end": "23:04.600",
+      "duration_seconds": 6.4,
+      "output_filename": "clip_072_22-58.200_23-04.600.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_072_22-58.200_23-04.600.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "073",
+      "line": 73,
+      "start": "23:13.330",
+      "end": "23:23.200",
+      "duration_seconds": 9.87,
+      "output_filename": "clip_073_23-13.330_23-23.200.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_073_23-13.330_23-23.200.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "074",
+      "line": 74,
+      "start": "23:35.630",
+      "end": "23:41.870",
+      "duration_seconds": 6.24,
+      "output_filename": "clip_074_23-35.630_23-41.870.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_074_23-35.630_23-41.870.mp4",
+      "status": "created"
+    },
+    {
+      "segment_id": "075",
+      "line": 75,
+      "start": "23:52.370",
+      "end": "24:02.200",
+      "duration_seconds": 9.83,
+      "output_filename": "clip_075_23-52.370_24-02.200.mp4",
+      "output_path": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/score_detector/clips_from_txt_times/clip_075_23-52.370_24-02.200.mp4",
+      "status": "created"
+    }
+  ]
+}

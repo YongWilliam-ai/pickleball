@@ -1,0 +1,3414 @@
+{
+  "video": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/scoreboard_detector/video/Staksrud vs Haworth at the Veolia Texas Open.mp4",
+  "start_sec": 0.0,
+  "duration_sec": 1442.2,
+  "total_events": 75,
+  "pickleball_rules_summary": "Per segment: compare this segment's start snapshot to the next known segment's start. Unit point delta → score + point_winner; no point delta → side_out; set_wins or new game column with 0–0 → score_and_set_won (won the game/set, not necessarily the match) or score_and_game_won when set_wins reach match length; last segment with no next snapshot → score_and_game_won if the board shows match decided, else terminal_rally. VL does not read server from graphics; state_after.server_side (1|2|null) is inferred from those events (winner serves after a point; side_out flips; set/game winner uses game_winner heuristic).",
+  "events": [
+    {
+      "event_id": 0,
+      "event": "score",
+      "event_start_timestamp": 0.0,
+      "event_end_timestamp": 9.4,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 0,
+        "next_known_segment_index": 1,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_000_0.00-9.40.mp4",
+        "duration": 9.4,
+        "text_en": "Haworth serves from the back. Staksrud drives deep. Haworth takes the transition step and volleys. Haworth wins it at zero one.",
+        "audio_en": "audio/style1/en/clip_000_0.00-9.40.mp3",
+        "video_en": "clip_000_0.00-9.40_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 1,
+      "event": "score",
+      "event_start_timestamp": 17.7,
+      "event_end_timestamp": 25.0,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 2
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 1,
+        "next_known_segment_index": 2,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_001_17.70-25.00.mp4",
+        "duration": 7.3,
+        "text_en": "Haworth misses the serve long. Side out.",
+        "audio_en": "audio/style1/en/clip_001_17.70-25.00.mp3",
+        "video_en": "clip_001_17.70-25.00_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 2,
+      "event": "score",
+      "event_start_timestamp": 46.67,
+      "event_end_timestamp": 52.43,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 2,
+        "next_known_segment_index": 3,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_002_46.67-52.43.mp4",
+        "duration": 5.77,
+        "text_en": "Haworth on serve here. Staksrud returns deep. Haworth drives a winner. ",
+        "audio_en": "audio/style1/en/clip_002_46.67-52.43.mp3",
+        "video_en": "clip_002_46.67-52.43_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 3,
+      "event": "score",
+      "event_start_timestamp": 63.1,
+      "event_end_timestamp": 67.53,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 4
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 3,
+        "next_known_segment_index": 4,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_003_63.10-67.53.mp4",
+        "duration": 4.43,
+        "text_en": "Haworth on the serve. The return clips the net. That's a winning serve! Zero four.",
+        "audio_en": "audio/style1/en/clip_003_63.10-67.53.mp3",
+        "video_en": "clip_003_63.10-67.53_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 4,
+      "event": "score",
+      "event_start_timestamp": 75.9,
+      "event_end_timestamp": 88.33,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 4,
+        "next_known_segment_index": 5,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_004_75.90-88.33.mp4",
+        "duration": 12.43,
+        "text_en": "Haworth serves from the baseline. Staksrud drives the return deep. Haworth steps to the kitchen to punish a float. The forced error seals zero to five.",
+        "audio_en": "audio/style1/en/clip_004_75.90-88.33.mp3",
+        "video_en": "clip_004_75.90-88.33_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 5,
+      "event": "score",
+      "event_start_timestamp": 104.63,
+      "event_end_timestamp": 117.23,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 6
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 5,
+        "next_known_segment_index": 6,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_005_104.63-117.23.mp4",
+        "duration": 12.6,
+        "text_en": "Haworth steps to serve. Staksrud digs a deep return. Haworth fires a third shot drive. Staksrud floats a weak reply. Haworth forces the error for a 0-6 lead.",
+        "audio_en": "audio/style1/en/clip_005_104.63-117.23.mp3",
+        "video_en": "clip_005_104.63-117.23_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 6,
+      "event": "score",
+      "event_start_timestamp": 128.2,
+      "event_end_timestamp": 133.07,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 7
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 6,
+        "next_known_segment_index": 7,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_006_128.20-133.07.mp4",
+        "duration": 4.88,
+        "text_en": "Haworth serves deep. Staksrud returns short. Haworth drives. Seven zero.",
+        "audio_en": "audio/style1/en/clip_006_128.20-133.07.mp3",
+        "video_en": "clip_006_128.20-133.07_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 7,
+      "event": "score",
+      "event_start_timestamp": 144.53,
+      "event_end_timestamp": 153.5,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 8
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 7,
+        "next_known_segment_index": 8,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_007_144.53-153.50.mp4",
+        "duration": 8.98,
+        "text_en": "Haworth serves from the back. Staksrud returns deep. Haworth transitions and punches a volley winner. Zero to eight.",
+        "audio_en": "audio/style1/en/clip_007_144.53-153.50.mp3",
+        "video_en": "clip_007_144.53-153.50_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 8,
+      "event": "side_out",
+      "event_start_timestamp": 159.43,
+      "event_end_timestamp": 165.63,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 8
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 8,
+        "next_known_segment_index": 9,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_008_159.43-165.63.mp4",
+        "duration": 6.2,
+        "text_en": "Haworth steps back to serve. Return drives deep. Third shot floats long. Side out.",
+        "audio_en": "audio/style1/en/clip_008_159.43-165.63.mp3",
+        "video_en": "clip_008_159.43-165.63_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 9,
+      "event": "score",
+      "event_start_timestamp": 172.87,
+      "event_end_timestamp": 182.3,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 8
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 9,
+        "next_known_segment_index": 10,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "reset",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_009_172.87-182.30.mp4",
+        "duration": 9.43,
+        "text_en": "Staksrud serves deep. Haworth returns deep. Staksrud drops a third. Haworth floats a reset. Staksrud attacks. Forced error. One eight.",
+        "audio_en": "audio/style1/en/clip_009_172.87-182.30.mp3",
+        "video_en": "clip_009_172.87-182.30_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 10,
+      "event": "score",
+      "event_start_timestamp": 191.2,
+      "event_end_timestamp": 201.83,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 8
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 10,
+        "next_known_segment_index": 11,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_010_191.20-201.83.mp4",
+        "duration": 10.63,
+        "text_en": "Staksrud steps up to serve. Haworth returns shallow. Staksrud attacks the kitchen. Sharp volley forces the error. Score is two to eight.",
+        "audio_en": "audio/style1/en/clip_010_191.20-201.83.mp3",
+        "video_en": "clip_010_191.20-201.83_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 11,
+      "event": "side_out",
+      "event_start_timestamp": 215.7,
+      "event_end_timestamp": 221.0,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 8
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 11,
+        "next_known_segment_index": 12,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_011_215.70-221.00.mp4",
+        "duration": 5.3,
+        "text_en": "Staksrud goes to serve, but catches the net. Side out.",
+        "audio_en": "audio/style1/en/clip_011_215.70-221.00.mp3",
+        "video_en": "clip_011_215.70-221.00_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 12,
+      "event": "side_out",
+      "event_start_timestamp": 227.63,
+      "event_end_timestamp": 234.1,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 8
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 12,
+        "next_known_segment_index": 13,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "volley",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_012_227.63-234.10.mp4",
+        "duration": 6.48,
+        "text_en": "Haworth steps to serve. Staksrud steps in and volleys. Haworth sends the reply wide. Side out.",
+        "audio_en": "audio/style1/en/clip_012_227.63-234.10.mp3",
+        "video_en": "clip_012_227.63-234.10_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 13,
+      "event": "side_out",
+      "event_start_timestamp": 248.17,
+      "event_end_timestamp": 259.6,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 8
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 13,
+        "next_known_segment_index": 14,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_013_248.17-259.60.mp4",
+        "duration": 11.43,
+        "text_en": "Staksrud on the serve. Haworth drives deep. The third sits up. Haworth keeps the pressure on and draws the error. Side out.",
+        "audio_en": "audio/style1/en/clip_013_248.17-259.60.mp3",
+        "video_en": "clip_013_248.17-259.60_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 14,
+      "event": "score",
+      "event_start_timestamp": 272.57,
+      "event_end_timestamp": 281.4,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 9
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 14,
+        "next_known_segment_index": 15,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_014_272.57-281.40.mp4",
+        "duration": 8.83,
+        "text_en": "Haworth steps to serve. Staksrud drives deep. Haworth responds with a strong drive, forcing the error. Two to nine.",
+        "audio_en": "audio/style1/en/clip_014_272.57-281.40.mp3",
+        "video_en": "clip_014_272.57-281.40_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 15,
+      "event": "score",
+      "event_start_timestamp": 294.17,
+      "event_end_timestamp": 303.07,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 10
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 15,
+        "next_known_segment_index": 16,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_015_294.17-303.07.mp4",
+        "duration": 8.9,
+        "text_en": "Haworth serves deep. Staksrud steps in with a volley. Haworth answers with a quality reply, forcing the error. Point Haworth.",
+        "audio_en": "audio/style1/en/clip_015_294.17-303.07.mp3",
+        "video_en": "clip_015_294.17-303.07_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 16,
+      "event": "score_and_set_won",
+      "event_start_timestamp": 312.37,
+      "event_end_timestamp": 319.17,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 16,
+        "next_known_segment_index": 17,
+        "game_winner": 2,
+        "inference": "set_wins_increased_p2"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_016_312.37-319.17.mp4",
+        "duration": 6.8,
+        "text_en": "Haworth at the baseline to serve. Staksrud returns short. Haworth drives it away. Set won.",
+        "audio_en": "audio/style1/en/clip_016_312.37-319.17.mp3",
+        "video_en": "clip_016_312.37-319.17_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 17,
+      "event": "side_out",
+      "event_start_timestamp": 333.13,
+      "event_end_timestamp": 339.1,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 17,
+        "next_known_segment_index": 18,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "service_fault"
+      ],
+      "commentary": {
+        "clip_file": "clip_017_333.13-339.10.mp4",
+        "duration": 5.98,
+        "text_en": "Haworth steps back to serve. The drive clips the net and faults. Side out.",
+        "audio_en": "audio/style1/en/clip_017_333.13-339.10.mp3",
+        "video_en": "clip_017_333.13-339.10_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 18,
+      "event": "score",
+      "event_start_timestamp": 342.0,
+      "event_end_timestamp": 346.23,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 18,
+        "next_known_segment_index": 19,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "lob",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_018_342.00-346.23.mp4",
+        "duration": 4.23,
+        "text_en": "Haworth starts serving. Staksrud floats short. Haworth wins zero one.",
+        "audio_en": "audio/style1/en/clip_018_342.00-346.23.mp3",
+        "video_en": "clip_018_342.00-346.23_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 19,
+      "event": "side_out",
+      "event_start_timestamp": 351.8,
+      "event_end_timestamp": 364.83,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 19,
+        "next_known_segment_index": 20,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "volley",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_019_351.80-364.83.mp4",
+        "duration": 13.03,
+        "text_en": "Haworth steps in to serve. Staksrud rips a deep return. Haworth drops to the kitchen. A quick volley clips the tape. Unforced error hands Staksrud the serve.",
+        "audio_en": "audio/style1/en/clip_019_351.80-364.83.mp3",
+        "video_en": "clip_019_351.80-364.83_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 20,
+      "event": "score",
+      "event_start_timestamp": 379.93,
+      "event_end_timestamp": 387.1,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 20,
+        "next_known_segment_index": 21,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "volley",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_020_379.93-387.10.mp4",
+        "duration": 7.18,
+        "text_en": "Staksrud steps to serve. Haworth floats the reply. Staksrud volleys the error. One all.",
+        "audio_en": "audio/style1/en/clip_020_379.93-387.10.mp3",
+        "video_en": "clip_020_379.93-387.10_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 21,
+      "event": "side_out",
+      "event_start_timestamp": 394.7,
+      "event_end_timestamp": 400.47,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 21,
+        "next_known_segment_index": 22,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_021_394.70-400.47.mp4",
+        "duration": 5.78,
+        "text_en": "Staksrud on serve. Haworth drives deep. Third shot floats. Haworth nets. Side out.",
+        "audio_en": "audio/style1/en/clip_021_394.70-400.47.mp3",
+        "video_en": "clip_021_394.70-400.47_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 22,
+      "event": "side_out",
+      "event_start_timestamp": 409.6,
+      "event_end_timestamp": 416.83,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 22,
+        "next_known_segment_index": 23,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "volley",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_022_409.60-416.83.mp4",
+        "duration": 7.23,
+        "text_en": "Haworth on serve here. Staksrud drives a deep return. Haworth volleys wide. Side out.",
+        "audio_en": "audio/style1/en/clip_022_409.60-416.83.mp3",
+        "video_en": "clip_022_409.60-416.83_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 23,
+      "event": "score",
+      "event_start_timestamp": 429.87,
+      "event_end_timestamp": 438.37,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 23,
+        "next_known_segment_index": 24,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_023_429.87-438.37.mp4",
+        "duration": 8.5,
+        "text_en": "Staksrud serves deep. Haworth floats short. Staksrud steps in, volleys a forced error. Staksrud leads two to one.",
+        "audio_en": "audio/style1/en/clip_023_429.87-438.37.mp3",
+        "video_en": "clip_023_429.87-438.37_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 24,
+      "event": "score",
+      "event_start_timestamp": 457.33,
+      "event_end_timestamp": 464.8,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 24,
+        "next_known_segment_index": 25,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drop_shot",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_024_457.33-464.80.mp4",
+        "duration": 7.48,
+        "text_en": "Staksrud serves from deep. Haworth floats the return. Staksrud drops it tight. Forced error seals three one.",
+        "audio_en": "audio/style1/en/clip_024_457.33-464.80.mp3",
+        "video_en": "clip_024_457.33-464.80_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 25,
+      "event": "score",
+      "event_start_timestamp": 473.03,
+      "event_end_timestamp": 477.63,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 4,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 25,
+        "next_known_segment_index": 26,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_025_473.03-477.63.mp4",
+        "duration": 4.6,
+        "text_en": "Staksrud serves deep. Haworth floats reply. Staksrud drives. Four one.",
+        "audio_en": "audio/style1/en/clip_025_473.03-477.63.mp3",
+        "video_en": "clip_025_473.03-477.63_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 26,
+      "event": "score",
+      "event_start_timestamp": 479.4,
+      "event_end_timestamp": 495.77,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 26,
+        "next_known_segment_index": 27,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "lob",
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_026_479.40-495.77.mp4",
+        "duration": 16.38,
+        "text_en": "Staksrud steps back to serve. Haworth returns deep. Staksrud drops a tight third shot. Haworth floats a defensive lob. Staksrud rushes in and volleys for a forced error. The score moves to five one.",
+        "audio_en": "audio/style1/en/clip_026_479.40-495.77.mp3",
+        "video_en": "clip_026_479.40-495.77_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 27,
+      "event": "score",
+      "event_start_timestamp": 504.7,
+      "event_end_timestamp": 510.5,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 27,
+        "next_known_segment_index": 28,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_027_504.70-510.50.mp4",
+        "duration": 5.8,
+        "text_en": "Staksrud serves wide. Haworth floats it back. Staksrud drives a winner. Six one.",
+        "audio_en": "audio/style1/en/clip_027_504.70-510.50.mp3",
+        "video_en": "clip_027_504.70-510.50_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 28,
+      "event": "side_out",
+      "event_start_timestamp": 524.77,
+      "event_end_timestamp": 531.3,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 28,
+        "next_known_segment_index": 29,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_028_524.77-531.30.mp4",
+        "duration": 6.53,
+        "text_en": "Staksrud serves deep. Haworth floats a reply. Staksrud volleys wide for the side out.",
+        "audio_en": "audio/style1/en/clip_028_524.77-531.30.mp3",
+        "video_en": "clip_028_524.77-531.30_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 29,
+      "event": "score",
+      "event_start_timestamp": 544.0,
+      "event_end_timestamp": 551.03,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 2
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 29,
+        "next_known_segment_index": 30,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_029_544.00-551.03.mp4",
+        "duration": 7.03,
+        "text_en": "Haworth serves from the back. Staksrud floats a short return. Haworth puts the reply away for a 6-2 lead",
+        "audio_en": "audio/style1/en/clip_029_544.00-551.03.mp3",
+        "video_en": "clip_029_544.00-551.03_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 30,
+      "event": "score",
+      "event_start_timestamp": 566.03,
+      "event_end_timestamp": 571.1,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 30,
+        "next_known_segment_index": 31,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_030_566.03-571.10.mp4",
+        "duration": 5.08,
+        "text_en": "Haworth serves deep. Return floats. Haworth drives. Score is six three.",
+        "audio_en": "audio/style1/en/clip_030_566.03-571.10.mp3",
+        "video_en": "clip_030_566.03-571.10_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 31,
+      "event": "side_out",
+      "event_start_timestamp": 594.07,
+      "event_end_timestamp": 599.93,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 31,
+        "next_known_segment_index": 32,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_031_594.07-599.93.mp4",
+        "duration": 5.87,
+        "text_en": "Haworth steps to serve. Staksrud drives a deep return. Haworth nets the reply.",
+        "audio_en": "audio/style1/en/clip_031_594.07-599.93.mp3",
+        "video_en": "clip_031_594.07-599.93_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 32,
+      "event": "side_out",
+      "event_start_timestamp": 610.83,
+      "event_end_timestamp": 616.53,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 32,
+        "next_known_segment_index": 33,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_032_610.83-616.53.mp4",
+        "duration": 5.7,
+        "text_en": "Staksrud steps to serve. Haworth drives deep. A floating third drops out.",
+        "audio_en": "audio/style1/en/clip_032_610.83-616.53.mp3",
+        "video_en": "clip_032_610.83-616.53_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 33,
+      "event": "score",
+      "event_start_timestamp": 623.87,
+      "event_end_timestamp": 637.93,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 4
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 33,
+        "next_known_segment_index": 34,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive",
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_033_623.87-637.93.mp4",
+        "duration": 14.07,
+        "text_en": "Haworth steps up to serve. Staksrud drives deep. Haworth takes the transition, steps into the kitchen, and volleys a floating reply. That unforced error puts Haworth up 6-4.",
+        "audio_en": "audio/style1/en/clip_033_623.87-637.93.mp3",
+        "video_en": "clip_033_623.87-637.93_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 34,
+      "event": "score",
+      "event_start_timestamp": 651.2,
+      "event_end_timestamp": 655.37,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 34,
+        "next_known_segment_index": 35,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_034_651.20-655.37.mp4",
+        "duration": 4.18,
+        "text_en": "Haworth serves deep. Staksrud floats. Haworth wins six five.",
+        "audio_en": "audio/style1/en/clip_034_651.20-655.37.mp3",
+        "video_en": "clip_034_651.20-655.37_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 35,
+      "event": "side_out",
+      "event_start_timestamp": 666.23,
+      "event_end_timestamp": 671.37,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 35,
+        "next_known_segment_index": 36,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "service_fault"
+      ],
+      "commentary": {
+        "clip_file": "clip_035_666.23-671.37.mp4",
+        "duration": 5.15,
+        "text_en": "Haworth on serve here. Floating reply sails long for a side out.",
+        "audio_en": "audio/style1/en/clip_035_666.23-671.37.mp3",
+        "video_en": "clip_035_666.23-671.37_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 36,
+      "event": "score",
+      "event_start_timestamp": 681.57,
+      "event_end_timestamp": 686.93,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 36,
+        "next_known_segment_index": 37,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_036_681.57-686.93.mp4",
+        "duration": 5.37,
+        "text_en": "Staksrud serves deep. Haworth floats the reply. Staksrud drives for seven five.",
+        "audio_en": "audio/style1/en/clip_036_681.57-686.93.mp3",
+        "video_en": "clip_036_681.57-686.93_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 37,
+      "event": "side_out",
+      "event_start_timestamp": 698.7,
+      "event_end_timestamp": 708.2,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 37,
+        "next_known_segment_index": 38,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_037_698.70-708.20.mp4",
+        "duration": 9.5,
+        "text_en": "Staksrud steps up to serve. Haworth returns deep. Staksrud fires a heavy drive. Haworth frames the volley. Side out.",
+        "audio_en": "audio/style1/en/clip_037_698.70-708.20.mp3",
+        "video_en": "clip_037_698.70-708.20_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 38,
+      "event": "side_out",
+      "event_start_timestamp": 713.8,
+      "event_end_timestamp": 719.87,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 38,
+        "next_known_segment_index": 39,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_038_713.80-719.87.mp4",
+        "duration": 6.08,
+        "text_en": "Haworth steps in to serve. Return floats short. Haworth into an error at the net. They trade servers.",
+        "audio_en": "audio/style1/en/clip_038_713.80-719.87.mp3",
+        "video_en": "clip_038_713.80-719.87_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 39,
+      "event": "score",
+      "event_start_timestamp": 737.93,
+      "event_end_timestamp": 746.6,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 39,
+        "next_known_segment_index": 40,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_039_737.93-746.60.mp4",
+        "duration": 8.68,
+        "text_en": "Staksrud steps in to serve. Haworth returns short. Staksrud drives a heavy third. Haworth's reply finds the net. Staksrud takes it, 8-5.",
+        "audio_en": "audio/style1/en/clip_039_737.93-746.60.mp3",
+        "video_en": "clip_039_737.93-746.60_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 40,
+      "event": "score",
+      "event_start_timestamp": 758.43,
+      "event_end_timestamp": 767.23,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 40,
+        "next_known_segment_index": 41,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_040_758.43-767.23.mp4",
+        "duration": 8.8,
+        "text_en": "Staksrud steps up to serve. Haworth returns deep, but Staksrud drives a forced volley error. Staksrud wins nine five.",
+        "audio_en": "audio/style1/en/clip_040_758.43-767.23.mp3",
+        "video_en": "clip_040_758.43-767.23_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 41,
+      "event": "side_out",
+      "event_start_timestamp": 782.03,
+      "event_end_timestamp": 794.03,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 41,
+        "next_known_segment_index": 42,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "drop_shot",
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_041_782.03-794.03.mp4",
+        "duration": 12.0,
+        "text_en": "Staksrud steps up to serve. Haworth returns deep to the baseline. Staksrud drops it to the kitchen line. Haworth drives for the forced error. Side out.",
+        "audio_en": "audio/style1/en/clip_041_782.03-794.03.mp3",
+        "video_en": "clip_041_782.03-794.03_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 42,
+      "event": "side_out",
+      "event_start_timestamp": 806.87,
+      "event_end_timestamp": 814.83,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 42,
+        "next_known_segment_index": 43,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_042_806.87-814.83.mp4",
+        "duration": 7.97,
+        "text_en": "Haworth on serve here. Staksrud drives deep. Haworth floats a reply into the net. Side out.",
+        "audio_en": "audio/style1/en/clip_042_806.87-814.83.mp3",
+        "video_en": "clip_042_806.87-814.83_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 43,
+      "event": "score",
+      "event_start_timestamp": 829.47,
+      "event_end_timestamp": 839.5,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2
+          ],
+          "p2_games": [
+            11
+          ]
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 43,
+        "next_known_segment_index": 44,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_043_829.47-839.50.mp4",
+        "duration": 10.03,
+        "text_en": "Staksrud on the serve. Haworth drives deep. Staksrud volleys sharp. Haworth floats a weak dink. Staksrud puts it away. Score stands ten five.",
+        "audio_en": "audio/style1/en/clip_043_829.47-839.50.mp3",
+        "video_en": "clip_043_829.47-839.50_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 44,
+      "event": "score_and_set_won",
+      "event_start_timestamp": 851.0,
+      "event_end_timestamp": 857.43,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 44,
+        "next_known_segment_index": 45,
+        "game_winner": 1,
+        "inference": "set_wins_increased_p1"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "lob"
+      ],
+      "commentary": {
+        "clip_file": "clip_044_851.00-857.43.mp4",
+        "duration": 6.43,
+        "text_en": "Staksrud steps up to serve. Haworth drives. The floating lob forces error. Set Staksrud.",
+        "audio_en": "audio/style1/en/clip_044_851.00-857.43.mp3",
+        "video_en": "clip_044_851.00-857.43_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 45,
+      "event": "side_out",
+      "event_start_timestamp": 872.07,
+      "event_end_timestamp": 878.33,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 45,
+        "next_known_segment_index": 46,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_045_872.07-878.33.mp4",
+        "duration": 6.27,
+        "text_en": "Staksrud steps to serve. Haworth drives deep. Staksrud nets it. Side out called.",
+        "audio_en": "audio/style1/en/clip_045_872.07-878.33.mp3",
+        "video_en": "clip_045_872.07-878.33_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 46,
+      "event": "side_out",
+      "event_start_timestamp": 885.87,
+      "event_end_timestamp": 892.47,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 46,
+        "next_known_segment_index": 47,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "service_fault"
+      ],
+      "commentary": {
+        "clip_file": "clip_046_885.87-892.47.mp4",
+        "duration": 6.6,
+        "text_en": "Haworth steps to serve. Ball clips the tape. Fault shifts serve to Staksrud.",
+        "audio_en": "audio/style1/en/clip_046_885.87-892.47.mp3",
+        "video_en": "clip_046_885.87-892.47_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 47,
+      "event": "score",
+      "event_start_timestamp": 896.17,
+      "event_end_timestamp": 903.27,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 47,
+        "next_known_segment_index": 48,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley",
+        "lob"
+      ],
+      "commentary": {
+        "clip_file": "clip_047_896.17-903.27.mp4",
+        "duration": 7.1,
+        "text_en": "Haworth steps to serve. Staksrud floats deep. Haworth drives third. Volley forces error. Score zero one.",
+        "audio_en": "audio/style1/en/clip_047_896.17-903.27.mp3",
+        "video_en": "clip_047_896.17-903.27_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 48,
+      "event": "side_out",
+      "event_start_timestamp": 912.07,
+      "event_end_timestamp": 923.77,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 48,
+        "next_known_segment_index": 49,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "lob",
+        "drive",
+        "volley",
+        "dink"
+      ],
+      "commentary": {
+        "clip_file": "clip_048_912.07-923.77.mp4",
+        "duration": 11.7,
+        "text_en": "Haworth steps to serve. Staksrud floats a deep lob. Haworth attacks from the transition. Staksrud wins the dink to side-out.",
+        "audio_en": "audio/style1/en/clip_048_912.07-923.77.mp3",
+        "video_en": "clip_048_912.07-923.77_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 49,
+      "event": "score",
+      "event_start_timestamp": 942.77,
+      "event_end_timestamp": 949.23,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 49,
+        "next_known_segment_index": 50,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error",
+        "drive",
+        "lob"
+      ],
+      "commentary": {
+        "clip_file": "clip_049_942.77-949.23.mp4",
+        "duration": 6.47,
+        "text_en": "Staksrud serves deep. Haworth drives short. Staksrud lobs. Haworth misses. Point Staksrud. One to one.",
+        "audio_en": "audio/style1/en/clip_049_942.77-949.23.mp3",
+        "video_en": "clip_049_942.77-949.23_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 50,
+      "event": "side_out",
+      "event_start_timestamp": 961.1,
+      "event_end_timestamp": 967.87,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 50,
+        "next_known_segment_index": 51,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "forced_error",
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_050_961.10-967.87.mp4",
+        "duration": 6.78,
+        "text_en": "Staksrud steps to serve. Haworth pins a deep return. Staksrud drives it long. Side out.",
+        "audio_en": "audio/style1/en/clip_050_961.10-967.87.mp3",
+        "video_en": "clip_050_961.10-967.87_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 51,
+      "event": "score",
+      "event_start_timestamp": 988.2,
+      "event_end_timestamp": 997.03,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 2
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 51,
+        "next_known_segment_index": 52,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "lob"
+      ],
+      "commentary": {
+        "clip_file": "clip_051_988.20-997.03.mp4",
+        "duration": 8.83,
+        "text_en": "Haworth steps to serve. Staksrud leaves the return shallow. Haworth drives a sharp lob for the forced error. One two.",
+        "audio_en": "audio/style1/en/clip_051_988.20-997.03.mp3",
+        "video_en": "clip_051_988.20-997.03_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 52,
+      "event": "side_out",
+      "event_start_timestamp": 1009.43,
+      "event_end_timestamp": 1012.83,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 2
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 52,
+        "next_known_segment_index": 53,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error",
+        "service_fault"
+      ],
+      "commentary": {
+        "clip_file": "clip_052_1009.43-1012.83.mp4",
+        "duration": 3.4,
+        "text_en": "Haworth prepares to serve. He faults. Side out.",
+        "audio_en": "audio/style1/en/clip_052_1009.43-1012.83.mp3",
+        "video_en": "clip_052_1009.43-1012.83_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 53,
+      "event": "score",
+      "event_start_timestamp": 1022.1,
+      "event_end_timestamp": 1027.67,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 2
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 53,
+        "next_known_segment_index": 54,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_053_1022.10-1027.67.mp4",
+        "duration": 5.58,
+        "text_en": "Staksrud fires a serve. Haworth drives deep. Staksrud volleys the forced error. 2-2.",
+        "audio_en": "audio/style1/en/clip_053_1022.10-1027.67.mp3",
+        "video_en": "clip_053_1022.10-1027.67_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 54,
+      "event": "side_out",
+      "event_start_timestamp": 1050.47,
+      "event_end_timestamp": 1058.07,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 2
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 54,
+        "next_known_segment_index": 55,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "forced_error",
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_054_1050.47-1058.07.mp4",
+        "duration": 7.6,
+        "text_en": "Staksrud serves from the back. Haworth drives deep. Staksrud floats a weak reply. Haworth forces the side-out.",
+        "audio_en": "audio/style1/en/clip_054_1050.47-1058.07.mp3",
+        "video_en": "clip_054_1050.47-1058.07_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 55,
+      "event": "score",
+      "event_start_timestamp": 1069.47,
+      "event_end_timestamp": 1077.8,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 55,
+        "next_known_segment_index": 56,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "forced_error",
+        "drive",
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_055_1069.47-1077.80.mp4",
+        "duration": 8.33,
+        "text_en": "Haworth steps to serve. Staksrud drives deep. Haworth volleys. The forced error wins it. Score sits two three.",
+        "audio_en": "audio/style1/en/clip_055_1069.47-1077.80.mp3",
+        "video_en": "clip_055_1069.47-1077.80_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 56,
+      "event": "side_out",
+      "event_start_timestamp": 1093.43,
+      "event_end_timestamp": 1100.07,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 56,
+        "next_known_segment_index": 57,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_056_1093.43-1100.07.mp4",
+        "duration": 6.65,
+        "text_en": "Haworth fires the serve. Staksrud drives deep. Third shot floats long. Side out.",
+        "audio_en": "audio/style1/en/clip_056_1093.43-1100.07.mp3",
+        "video_en": "clip_056_1093.43-1100.07_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 57,
+      "event": "score",
+      "event_start_timestamp": 1114.43,
+      "event_end_timestamp": 1118.6,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 57,
+        "next_known_segment_index": 58,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error",
+        "ace",
+        "forced_error",
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_057_1114.43-1118.60.mp4",
+        "duration": 4.18,
+        "text_en": "Staksrud serves deep. Haworth floats. Staksrud volleys three all.",
+        "audio_en": "audio/style1/en/clip_057_1114.43-1118.60.mp3",
+        "video_en": "clip_057_1114.43-1118.60_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 58,
+      "event": "score",
+      "event_start_timestamp": 1127.8,
+      "event_end_timestamp": 1139.77,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 4,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 58,
+        "next_known_segment_index": 59,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_058_1127.80-1139.77.mp4",
+        "duration": 11.98,
+        "text_en": "Staksrud steps up to serve. Haworth returns deep. Staksrud fires a third shot drive. Haworth commits an unforced error. Staksrud wins the point, four to three.",
+        "audio_en": "audio/style1/en/clip_058_1127.80-1139.77.mp3",
+        "video_en": "clip_058_1127.80-1139.77_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 59,
+      "event": "score",
+      "event_start_timestamp": 1157.5,
+      "event_end_timestamp": 1162.6,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 59,
+        "next_known_segment_index": 60,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_059_1157.50-1162.60.mp4",
+        "duration": 5.1,
+        "text_en": "Staksrud on serve. Haworth floats it. Staksrud drives it home. Five three.",
+        "audio_en": "audio/style1/en/clip_059_1157.50-1162.60.mp3",
+        "video_en": "clip_059_1157.50-1162.60_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 60,
+      "event": "side_out",
+      "event_start_timestamp": 1173.5,
+      "event_end_timestamp": 1183.67,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 60,
+        "next_known_segment_index": 61,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_060_1173.50-1183.67.mp4",
+        "duration": 10.18,
+        "text_en": "Staksrud steps up to serve. Haworth drives it deep. Staksrud attacks. Haworth responds with a quality shot, forcing the error. Side out.",
+        "audio_en": "audio/style1/en/clip_060_1173.50-1183.67.mp3",
+        "video_en": "clip_060_1173.50-1183.67_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 61,
+      "event": "score",
+      "event_start_timestamp": 1198.33,
+      "event_end_timestamp": 1203.43,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 4
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 61,
+        "next_known_segment_index": 62,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "lob",
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_061_1198.33-1203.43.mp4",
+        "duration": 5.1,
+        "text_en": "Haworth steps to serve. Floating reply sails long. Error gifts Haworth 5-4.",
+        "audio_en": "audio/style1/en/clip_061_1198.33-1203.43.mp3",
+        "video_en": "clip_061_1198.33-1203.43_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 62,
+      "event": "score",
+      "event_start_timestamp": 1217.63,
+      "event_end_timestamp": 1223.2,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 62,
+        "next_known_segment_index": 63,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_062_1217.63-1223.20.mp4",
+        "duration": 5.58,
+        "text_en": "Haworth serves deep. Staksrud floats the return. Haworth drives a winner. Five all.",
+        "audio_en": "audio/style1/en/clip_062_1217.63-1223.20.mp3",
+        "video_en": "clip_062_1217.63-1223.20_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 63,
+      "event": "side_out",
+      "event_start_timestamp": 1235.63,
+      "event_end_timestamp": 1238.73,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 63,
+        "next_known_segment_index": 64,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [],
+      "commentary": {
+        "clip_file": "clip_063_1235.63-1238.73.mp4",
+        "duration": 3.1,
+        "text_en": "Haworth on serve. Staksrud drives deep.",
+        "audio_en": "audio/style1/en/clip_063_1235.63-1238.73.mp3",
+        "video_en": "clip_063_1235.63-1238.73_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 64,
+      "event": "side_out",
+      "event_start_timestamp": 1241.6,
+      "event_end_timestamp": 1253.33,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 64,
+        "next_known_segment_index": 65,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "overhead_smash"
+      ],
+      "commentary": {
+        "clip_file": "clip_064_1241.60-1253.33.mp4",
+        "duration": 11.73,
+        "text_en": "Haworth serves from the baseline. Staksrud floats a deep return. Haworth sends up a floating reply, Staksrud finishes with the overhead smash! Side-out!",
+        "audio_en": "audio/style1/en/clip_064_1241.60-1253.33.mp3",
+        "video_en": "clip_064_1241.60-1253.33_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 65,
+      "event": "score",
+      "event_start_timestamp": 1270.1,
+      "event_end_timestamp": 1278.83,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 65,
+        "next_known_segment_index": 66,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "volley"
+      ],
+      "commentary": {
+        "clip_file": "clip_065_1270.10-1278.83.mp4",
+        "duration": 8.73,
+        "text_en": "Staksrud steps in to serve. Haworth floats deep. Staksrud drives the third. A crisp volley wins it. Six five.",
+        "audio_en": "audio/style1/en/clip_065_1270.10-1278.83.mp3",
+        "video_en": "clip_065_1270.10-1278.83_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 66,
+      "event": "score",
+      "event_start_timestamp": 1283.23,
+      "event_end_timestamp": 1289.1,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 66,
+        "next_known_segment_index": 67,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_066_1283.23-1289.10.mp4",
+        "duration": 5.88,
+        "text_en": "Staksrud serves from the baseline. Haworth nets a short return. Staksrud takes 7-5.",
+        "audio_en": "audio/style1/en/clip_066_1283.23-1289.10.mp3",
+        "video_en": "clip_066_1283.23-1289.10_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 67,
+      "event": "score",
+      "event_start_timestamp": 1298.13,
+      "event_end_timestamp": 1304.37,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 67,
+        "next_known_segment_index": 68,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_067_1298.13-1304.37.mp4",
+        "duration": 6.25,
+        "text_en": "Staksrud serves deep. Haworth floats a reply. Staksrud volleys a winner. Eight to five.",
+        "audio_en": "audio/style1/en/clip_067_1298.13-1304.37.mp3",
+        "video_en": "clip_067_1298.13-1304.37_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 68,
+      "event": "score",
+      "event_start_timestamp": 1314.77,
+      "event_end_timestamp": 1323.27,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 68,
+        "next_known_segment_index": 69,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_068_1314.77-1323.27.mp4",
+        "duration": 8.5,
+        "text_en": "Staksrud serves from the baseline. Haworth floats a short return. Staksrud drives the third shot, nine to five.",
+        "audio_en": "audio/style1/en/clip_068_1314.77-1323.27.mp3",
+        "video_en": "clip_068_1314.77-1323.27_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 69,
+      "event": "side_out",
+      "event_start_timestamp": 1338.57,
+      "event_end_timestamp": 1345.77,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 69,
+        "next_known_segment_index": 70,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_069_1338.57-1345.77.mp4",
+        "duration": 7.2,
+        "text_en": "Staksrud serves to start. Haworth drives deep. The third shot floats long. Side out.",
+        "audio_en": "audio/style1/en/clip_069_1338.57-1345.77.mp3",
+        "video_en": "clip_069_1338.57-1345.77_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 70,
+      "event": "side_out",
+      "event_start_timestamp": 1357.5,
+      "event_end_timestamp": 1365.43,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 70,
+        "next_known_segment_index": 71,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "forced_error",
+        "block"
+      ],
+      "commentary": {
+        "clip_file": "clip_070_1357.50-1365.43.mp4",
+        "duration": 7.93,
+        "text_en": "Haworth serves deep. Staksrud drives a heavy return. Haworth pops a soft third. Staksrud blocks a side out.",
+        "audio_en": "audio/style1/en/clip_070_1357.50-1365.43.mp3",
+        "video_en": "clip_070_1357.50-1365.43_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 71,
+      "event": "score",
+      "event_start_timestamp": 1378.2,
+      "event_end_timestamp": 1384.6,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 71,
+        "next_known_segment_index": 72,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_071_1378.20-1384.60.mp4",
+        "duration": 6.4,
+        "text_en": "Staksrud steps up to serve. Haworth floats it short. Staksrud takes ten five.",
+        "audio_en": "audio/style1/en/clip_071_1378.20-1384.60.mp3",
+        "video_en": "clip_071_1378.20-1384.60_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 72,
+      "event": "side_out",
+      "event_start_timestamp": 1393.33,
+      "event_end_timestamp": 1403.2,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 72,
+        "next_known_segment_index": 73,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "forced_error",
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_072_1393.33-1403.20.mp4",
+        "duration": 9.88,
+        "text_en": "Staksrud steps to serve. Haworth drives a deep return. Staksrud floats a weak third. Haworth volleys the forced error. Side out.",
+        "audio_en": "audio/style1/en/clip_072_1393.33-1403.20.mp3",
+        "video_en": "clip_072_1393.33-1403.20_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 73,
+      "event": "side_out",
+      "event_start_timestamp": 1415.63,
+      "event_end_timestamp": 1421.87,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 73,
+        "next_known_segment_index": 74,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_073_1415.63-1421.87.mp4",
+        "duration": 6.25,
+        "text_en": "Haworth serves deep. Staksrud attacks the return. Haworth floats a weak drop. Side out.",
+        "audio_en": "audio/style1/en/clip_073_1415.63-1421.87.mp3",
+        "video_en": "clip_073_1415.63-1421.87_style1_en.mp4"
+      }
+    },
+    {
+      "event_id": 74,
+      "event": "score_and_game_won",
+      "event_start_timestamp": 1432.37,
+      "event_end_timestamp": 1442.2,
+      "state_after": {
+        "players": {
+          "p1": "FEDERICO STAKSRUD",
+          "p2": "CHRISTOPHER HAWORTH"
+        },
+        "sets": {
+          "p1_games": [
+            2,
+            11
+          ],
+          "p2_games": [
+            11,
+            5
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 1
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 5
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 74,
+        "terminal": true,
+        "inference": "last_segment_no_next_start_snapshot"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_074_1432.37-1442.20.mp4",
+        "duration": 9.83,
+        "text_en": "Staksrud steps up to serve. Haworth pops a short return. Staksrud volleys sharply for a forced error. Eleven five seals it.",
+        "audio_en": "audio/style1/en/clip_074_1432.37-1442.20.mp3",
+        "video_en": "clip_074_1432.37-1442.20_style1_en.mp4"
+      }
+    }
+  ]
+}

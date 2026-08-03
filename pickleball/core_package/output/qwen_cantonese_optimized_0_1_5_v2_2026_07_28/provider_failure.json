@@ -1,0 +1,9 @@
+{
+  "status": "QWEN_PROVIDER_BLOCKED",
+  "attempted_at": "2026-07-28",
+  "command": ".\\run_local.ps1 --optimized-qwen --events-file ..\\clips2\\key_events_from_prediction_summary.json --evidence-file output\\qwen_ball_evidence_styles_manual_v1\\ball_evidence_report.json --output-dir output\\qwen_cantonese_optimized_0_1_5_v2_2026_07_28 --event-ids 0 1 5 --styles style1 style2 style3",
+  "provider_calls_completed": 0,
+  "error_type": "openai.APIConnectionError",
+  "error": "Connection error; underlying httpx.ConnectError: [WinError 10013] socket access was denied by the execution environment.",
+  "policy_action": "No retry, alternate provider, alternate route, TTS, audio, or video operation was performed."
+}

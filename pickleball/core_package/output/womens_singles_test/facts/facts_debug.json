@@ -1,0 +1,2389 @@
+[
+  {
+    "clip_path": "/Users/chenyifan/Downloads/pickleball/clips2/clip_002_39.00-50.47.mp4",
+    "clip_stem": "clip_002_39.00-50.47",
+    "clip_duration": 11.483,
+    "clip_event_type": "side_out",
+    "match_policy": "time_overlap_fallback",
+    "match_confidence": "medium",
+    "scorebook_match_debug": {
+      "clip_name": "clip_002_39.00-50.47.mp4",
+      "clip_number": 2,
+      "clip_event_type": "",
+      "clip_time_range": [
+        39.0,
+        50.47
+      ],
+      "matched_event_index": 2,
+      "matched_event_type": "side_out",
+      "matched_event_range": [
+        39.0,
+        50.47
+      ],
+      "match_policy": "time_overlap_fallback",
+      "match_confidence": "medium",
+      "match_rejected_candidates": [
+        {
+          "candidate_index": 1,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "index_candidate_rejected"
+        },
+        {
+          "candidate_index": 0,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 1,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 3,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 4,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 5,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 6,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 7,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 8,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 9,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 10,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 11,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 12,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 13,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 14,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 15,
+          "candidate_event_type": "side-out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 16,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 17,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 18,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 19,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        }
+      ]
+    },
+    "scorebook_fact_debug": {
+      "winner_player_slot": "p2",
+      "winner_from_state": "p2",
+      "winner_from_state_confidence": "high",
+      "winner_player_name": "KATE FAHEY",
+      "losing_player_name": "ANNA LEIGH WATERS",
+      "winner_source": "scorebook",
+      "server_before_slot": "p1",
+      "server_after_slot": "p2",
+      "current_server_name": "ANNA LEIGH WATERS",
+      "next_server_name": "KATE FAHEY",
+      "side_out_flag": true,
+      "score_after_text": "1:0",
+      "score_after_confidence": "high",
+      "score_delta_debug": {
+        "before": {
+          "p1": 1,
+          "p2": 0
+        },
+        "after": {
+          "p1": 1,
+          "p2": 0
+        },
+        "delta": {
+          "p1": 0,
+          "p2": 0
+        }
+      },
+      "is_game_point": false,
+      "is_match_point": false,
+      "is_game_won": false,
+      "is_match_won": false,
+      "games_to_win": 2,
+      "best_of": 3,
+      "game_target": 11
+    },
+    "pickleball_rule_context": {
+      "rule_id": "visual_live_score_sequence",
+      "label": "视觉确认有比赛过程/底线相持",
+      "phase": "live_score_sequence",
+      "prompt": "视觉事实识别确认：这条 score clip 不是纯死球片段，前半段包含真实比赛过程。优先按时间顺序描述底线相持、球路或网前/底线处理，再在最后保守交代这一分结束。不要只说“场上无飞行球/双方准备下一分”。如果具体出界或下网不清楚，仍然不要猜丢分原因。",
+      "allowed_claims_zh": [],
+      "forbidden_claims_zh": [],
+      "forbidden_claims_en": [],
+      "fallback_zh": "前面先有实打实的对抗，后面这分才真正定下来。",
+      "fallback_en": "The clip shows a live exchange first, then the action stops and the point is over.",
+      "match_priority": 0,
+      "match_score": 0,
+      "match_terms": [],
+      "match_policy": "fallback_visual_general"
+    },
+    "timeline_notes": "",
+    "pickleball_outcome_guard": {
+      "outcome": "unknown",
+      "confidence": "low",
+      "allow_reason": false,
+      "prompt": "得分原因置信度：低。可以说“这一分结束/球落地/动作停住/双方准备下一分”，但禁止解释为什么得分，禁止写下网、出界、制胜、未及回防、未能回接、被迫失误。",
+      "forbidden_claims_zh": [
+        "下网",
+        "未过网",
+        "出界",
+        "制胜",
+        "未及回防",
+        "未能回防",
+        "未及回接",
+        "未能回接",
+        "未再回击",
+        "未触球",
+        "被迫失误"
+      ],
+      "forbidden_claims_en": [
+        "into the net",
+        "fails to clear",
+        "out of bounds",
+        "winner",
+        "fails to recover",
+        "cannot recover",
+        "fails to return",
+        "does not return",
+        "does not touch",
+        "forced error"
+      ]
+    },
+    "pickleball_broadcast_fact": {
+      "current_server_color": "unknown",
+      "current_server_side": "unknown",
+      "next_server_color": "unknown",
+      "next_server_side": "unknown",
+      "scoring_color": "unknown",
+      "scoring_side": "unknown",
+      "losing_color": "unknown",
+      "losing_side": "unknown",
+      "winner_fact": "unknown",
+      "winner_fact_identity_todo": "",
+      "winner_confidence": "high",
+      "winner_evidence": "baseline groundstroke exchange；high lob over middle；fast drive shot；continued groundstroke returns",
+      "reason_fact": "unknown",
+      "reason_confidence": "low",
+      "reason_evidence": "unknown",
+      "key_action": "baseline_rally",
+      "key_action_confidence": "high",
+      "score_text_visible": "unknown",
+      "score_confidence": "low",
+      "avoid_details": [
+        "winner identity",
+        "final score",
+        "shot placement beyond visible trajectory",
+        "inference from player reactions or score graphics"
+      ],
+      "evidence": "baseline groundstroke exchange；high lob over middle；fast drive shot；continued groundstroke returns",
+      "winner_player_name": "KATE FAHEY",
+      "losing_player_name": "ANNA LEIGH WATERS",
+      "scorebook_current_server_name": "ANNA LEIGH WATERS",
+      "next_server_name": "KATE FAHEY",
+      "scorebook_next_server_name": "KATE FAHEY",
+      "score_after_text": "1:0",
+      "score_after_confidence": "high",
+      "side_out_flag": true,
+      "is_game_point": false,
+      "is_match_point": false,
+      "is_game_won": false,
+      "is_match_won": false,
+      "games_to_win": 2,
+      "best_of": 3,
+      "structured_analysis": {
+        "phase": "live_rally",
+        "key_action": "baseline_rally",
+        "observable_actions": [
+          "baseline groundstroke exchange",
+          "high lob over middle",
+          "fast drive shot",
+          "continued groundstroke returns"
+        ],
+        "point_ended": false,
+        "point_end_reason": "unknown",
+        "point_end_reason_confidence": "low",
+        "visible_outcome": "unknown",
+        "winner_side": "unknown",
+        "winner_confidence": "low",
+        "score_visible": "unknown",
+        "score_confidence": "low",
+        "forbidden_claims": [
+          "winner identity",
+          "final score",
+          "shot placement beyond visible trajectory",
+          "inference from player reactions or score graphics"
+        ]
+      }
+    },
+    "structured_analysis": {
+      "phase": "live_rally",
+      "key_action": "baseline_rally",
+      "observable_actions": [
+        "baseline groundstroke exchange",
+        "high lob over middle",
+        "fast drive shot",
+        "continued groundstroke returns"
+      ],
+      "point_ended": false,
+      "point_end_reason": "unknown",
+      "point_end_reason_confidence": "low",
+      "visible_outcome": "unknown",
+      "winner_side": "unknown",
+      "winner_confidence": "low",
+      "score_visible": "unknown",
+      "score_confidence": "low",
+      "forbidden_claims": [
+        "winner identity",
+        "final score",
+        "shot placement beyond visible trajectory",
+        "inference from player reactions or score graphics"
+      ]
+    },
+    "structured_fact": {
+      "phase": "视觉确认有比赛过程/底线相持",
+      "key_action": "底线相持",
+      "current_server": "",
+      "current_server_name": "",
+      "next_server": "KATE FAHEY",
+      "next_server_name": "KATE FAHEY",
+      "scoring_side": "KATE FAHEY",
+      "winner_player_name": "KATE FAHEY",
+      "losing_side": "ANNA LEIGH WATERS",
+      "losing_player_name": "ANNA LEIGH WATERS",
+      "scoring_reason": "",
+      "winner_fact": "unknown",
+      "winner_confidence": "high",
+      "reason_fact": "unknown",
+      "reason_confidence": "unknown",
+      "scoring_side_confidence": "high",
+      "scoring_reason_confidence": "unknown",
+      "can_say_scoring_side": true,
+      "can_say_scoring_reason": false,
+      "current_server_wording": "",
+      "serve_wording": "画面支持说“下一分由KATE FAHEY准备发球”或“KATE FAHEY持球准备下一分”；不要改写成上一分由他/她发球。",
+      "score_wording": "优先说“KATE FAHEY拿回发球权”或“KATE FAHEY这一拍拿住了，发球权换过去”；不要把 side-out 误说成直接加分。",
+      "reason_wording": "具体出界/下网原因未确认；可以说“ANNA LEIGH WATERS最后一拍后，KATE FAHEY拿下这一分”，但不要写成出界、下网或未及回防。",
+      "score_text_visible": "1:0",
+      "score_text_confidence": "high",
+      "can_say_score_text": true,
+      "score_text_wording": "如果文案长度允许，可以自然带一句“比分来到 1:0”。",
+      "score_after_text": "1:0",
+      "score_after_confidence": "high",
+      "side_out_flag": true,
+      "is_game_point": false,
+      "is_match_point": false,
+      "is_game_won": false,
+      "is_match_won": false,
+      "games_to_win": 2,
+      "best_of": 3,
+      "identity_mode": "name",
+      "identity_rewrite_map_zh": {},
+      "identity_rewrite_map_en": {},
+      "avoid": [
+        "不要把“下一分发球准备方”自动说成本分得分方，除非画面同时有庆祝/裁判判分/球落地后的明确得分状态。",
+        "不要为了模块完整而每条都固定写“谁发球、谁得分”；只在信息清楚时自然带出。",
+        "不要把走动、站姿、表情、裁判道具、回位放松写成主体内容，除非它们就是判分或庆祝动作本身。",
+        "得分原因低置信时，只能说这一分结束/球落地/庆祝/准备下一分，不要解释为什么得分。"
+      ],
+      "can_say_current_server": false
+    },
+    "facts_first_mode": true,
+    "timing_source": "ball_analysis",
+    "realtime_timing_mode": true,
+    "ball_timing": {
+      "segment_index_zero_based": 1,
+      "fps": 60.0,
+      "clip_duration": 11.483,
+      "visible_start_sec": 0.0,
+      "visible_end_sec": 7.983,
+      "visible_duration_sec": 7.983,
+      "hit_offsets_sec": [
+        0.0,
+        1.717,
+        2.967,
+        4.317,
+        4.933,
+        5.4
+      ],
+      "bounce_offsets_sec": [
+        1.45,
+        2.7,
+        3.433,
+        4.933,
+        5.383,
+        7.15
+      ],
+      "crossing_offsets_sec": [
+        0.881,
+        2.367,
+        3.261,
+        4.8,
+        5.078,
+        6.659
+      ],
+      "last_live_offset_sec": 7.983,
+      "live_event_count": 17,
+      "timing_quality": "high",
+      "last_bounce_distance_to_net_px": 166.8,
+      "bounce_distances_px": [
+        42.3,
+        70.0,
+        377.0,
+        0.0,
+        3.0,
+        166.8
+      ],
+      "kitchen_bounces": 3,
+      "is_dink_rally": false,
+      "hit_sides": [
+        "near",
+        "far",
+        "near",
+        "far",
+        "far",
+        "far"
+      ],
+      "last_hit_side": "far",
+      "side_changes": 3,
+      "first_hit_is_first_frame": true,
+      "volley_count": 0,
+      "groundstroke_count": 6,
+      "path_durations_sec": [
+        1.717,
+        0.95,
+        1.283,
+        0.6,
+        0.417,
+        2.567
+      ],
+      "fast_shots": 1,
+      "lob_shots": 1,
+      "dominant_direction": "balanced",
+      "toward_down_count": 3,
+      "toward_up_count": 3,
+      "vis_ratio": 0.436,
+      "tracking_reliable": true,
+      "arc_windows": [
+        {
+          "start": 0.0,
+          "end": 1.717,
+          "duration": 1.717,
+          "has_bounce": true
+        },
+        {
+          "start": 2.017,
+          "end": 2.967,
+          "duration": 0.95,
+          "has_bounce": true
+        },
+        {
+          "start": 3.033,
+          "end": 4.317,
+          "duration": 1.284,
+          "has_bounce": true
+        },
+        {
+          "start": 4.333,
+          "end": 4.933,
+          "duration": 0.6,
+          "has_bounce": true
+        },
+        {
+          "start": 4.983,
+          "end": 5.4,
+          "duration": 0.417,
+          "has_bounce": true
+        },
+        {
+          "start": 5.417,
+          "end": 7.983,
+          "duration": 2.566,
+          "has_bounce": true
+        }
+      ],
+      "hit_points_raw": [
+        {
+          "frame": 0.0,
+          "Y": 590.0,
+          "X": 842.0,
+          "segment_idx": -1,
+          "is_first_frame": true
+        },
+        {
+          "frame": 103.0,
+          "Y": 138.0,
+          "X": 478.0,
+          "segment_idx": 0,
+          "is_first_frame": false
+        },
+        {
+          "frame": 178.0,
+          "Y": 545.0,
+          "X": 690.0,
+          "segment_idx": 1,
+          "is_first_frame": false
+        },
+        {
+          "frame": 259.0,
+          "Y": 135.0,
+          "X": 670.0,
+          "segment_idx": 2,
+          "is_first_frame": false
+        },
+        {
+          "frame": 296.0,
+          "Y": 332.0,
+          "X": 535.0,
+          "segment_idx": 3,
+          "is_first_frame": false
+        },
+        {
+          "frame": 324.0,
+          "Y": 185.0,
+          "X": 482.0,
+          "segment_idx": 4,
+          "is_first_frame": false
+        }
+      ],
+      "bounce_points_raw": [
+        {
+          "frame": 87.0,
+          "X": 510.0,
+          "Y": 220.0,
+          "distance_to_line": 42.26373626373629,
+          "direction": "toward_up",
+          "original_idx": 57,
+          "line_k": 1.2417582417582418,
+          "line_b": -455.5604395604396,
+          "start_point": {
+            "X": 842.0,
+            "Y": 590.0
+          },
+          "end_point": {
+            "X": 478.0,
+            "Y": 138.0
+          },
+          "path_idx": 0
+        },
+        {
+          "frame": 162.0,
+          "X": 640.0,
+          "Y": 505.0,
+          "distance_to_line": 70.0,
+          "direction": "toward_down",
+          "original_idx": 39,
+          "line_k": 2.2,
+          "line_b": -973.0,
+          "start_point": {
+            "X": 505.0,
+            "Y": 138.0
+          },
+          "end_point": {
+            "X": 690.0,
+            "Y": 545.0
+          },
+          "path_idx": 1
+        },
+        {
+          "frame": 206.0,
+          "X": 658.0,
+          "Y": 185.0,
+          "distance_to_line": 377.0,
+          "direction": "toward_up",
+          "original_idx": 24,
+          "line_k": 27.25,
+          "line_b": -18122.5,
+          "start_point": {
+            "X": 682.0,
+            "Y": 462.0
+          },
+          "end_point": {
+            "X": 670.0,
+            "Y": 135.0
+          },
+          "path_idx": 2
+        },
+        {
+          "frame": 296.0,
+          "X": 535.0,
+          "Y": 332.0,
+          "distance_to_line": 0.0,
+          "direction": "toward_down",
+          "original_idx": 35,
+          "line_k": -1.5275590551181102,
+          "line_b": 1149.244094488189,
+          "start_point": {
+            "X": 662.0,
+            "Y": 138.0
+          },
+          "end_point": {
+            "X": 535.0,
+            "Y": 332.0
+          },
+          "path_idx": 3
+        },
+        {
+          "frame": 323.0,
+          "X": 482.0,
+          "Y": 188.0,
+          "distance_to_line": 3.0,
+          "direction": "toward_up",
+          "original_idx": 24,
+          "line_k": 2.760869565217391,
+          "line_b": -1145.7391304347825,
+          "start_point": {
+            "X": 528.0,
+            "Y": 312.0
+          },
+          "end_point": {
+            "X": 482.0,
+            "Y": 185.0
+          },
+          "path_idx": 4
+        },
+        {
+          "frame": 429.0,
+          "X": 460.0,
+          "Y": 382.0,
+          "distance_to_line": 166.7515527950311,
+          "direction": "toward_down",
+          "original_idx": 34,
+          "line_k": -1.5124223602484472,
+          "line_b": 910.9627329192547,
+          "start_point": {
+            "X": 480.0,
+            "Y": 185.0
+          },
+          "end_point": {
+            "X": 158.0,
+            "Y": 672.0
+          },
+          "path_idx": 5
+        }
+      ],
+      "crossings_raw": [
+        {
+          "trajectory_id": 1,
+          "frame": 52.869565217391305,
+          "direction": "toward_up"
+        },
+        {
+          "trajectory_id": 1,
+          "frame": 142.0,
+          "direction": "toward_down"
+        },
+        {
+          "trajectory_id": 1,
+          "frame": 195.66666666666666,
+          "direction": "toward_up"
+        },
+        {
+          "trajectory_id": 1,
+          "frame": 288.0,
+          "direction": "toward_down"
+        },
+        {
+          "trajectory_id": 1,
+          "frame": 304.7,
+          "direction": "toward_up"
+        },
+        {
+          "trajectory_id": 1,
+          "frame": 399.5609756097561,
+          "direction": "toward_down"
+        }
+      ],
+      "ball_paths_raw": [
+        {
+          "path_idx": 0,
+          "points_count": 73,
+          "has_bounce": true,
+          "path_min_frame": 0,
+          "path_max_frame": 103,
+          "path_time_info": {
+            "path_min_frame": 0,
+            "path_max_frame": 103,
+            "path_start_clip_sec": 0.0,
+            "path_end_clip_sec": 1.717,
+            "path_duration_sec": 1.717,
+            "path_start_abs_sec": 23.93,
+            "path_end_abs_sec": 25.647
+          },
+          "folder_time_info": {
+            "match_segment_idx": 1,
+            "start_time": 23.93,
+            "end_time": 34.63,
+            "duration": 10.7,
+            "start_frame_ref": 1436,
+            "end_frame_ref": 2078
+          },
+          "vis_time_info": {
+            "vis_min_frame": 0,
+            "vis_max_frame": 479,
+            "vis_frame_count": 280,
+            "vis_start_clip_sec": 0.0,
+            "vis_end_clip_sec": 7.983,
+            "vis_duration_sec": 7.983,
+            "vis_start_abs_sec": 23.93,
+            "vis_end_abs_sec": 31.913
+          }
+        },
+        {
+          "path_idx": 1,
+          "points_count": 46,
+          "has_bounce": true,
+          "path_min_frame": 121,
+          "path_max_frame": 178,
+          "path_time_info": {
+            "path_min_frame": 121,
+            "path_max_frame": 178,
+            "path_start_clip_sec": 2.017,
+            "path_end_clip_sec": 2.967,
+            "path_duration_sec": 0.95,
+            "path_start_abs_sec": 25.947,
+            "path_end_abs_sec": 26.897
+          },
+          "folder_time_info": {
+            "match_segment_idx": 1,
+            "start_time": 23.93,
+            "end_time": 34.63,
+            "duration": 10.7,
+            "start_frame_ref": 1436,
+            "end_frame_ref": 2078
+          },
+          "vis_time_info": {
+            "vis_min_frame": 0,
+            "vis_max_frame": 479,
+            "vis_frame_count": 280,
+            "vis_start_clip_sec": 0.0,
+            "vis_end_clip_sec": 7.983,
+            "vis_duration_sec": 7.983,
+            "vis_start_abs_sec": 23.93,
+            "vis_end_abs_sec": 31.913
+          }
+        },
+        {
+          "path_idx": 2,
+          "points_count": 59,
+          "has_bounce": true,
+          "path_min_frame": 182,
+          "path_max_frame": 259,
+          "path_time_info": {
+            "path_min_frame": 182,
+            "path_max_frame": 259,
+            "path_start_clip_sec": 3.033,
+            "path_end_clip_sec": 4.317,
+            "path_duration_sec": 1.283,
+            "path_start_abs_sec": 26.963,
+            "path_end_abs_sec": 28.247
+          },
+          "folder_time_info": {
+            "match_segment_idx": 1,
+            "start_time": 23.93,
+            "end_time": 34.63,
+            "duration": 10.7,
+            "start_frame_ref": 1436,
+            "end_frame_ref": 2078
+          },
+          "vis_time_info": {
+            "vis_min_frame": 0,
+            "vis_max_frame": 479,
+            "vis_frame_count": 280,
+            "vis_start_clip_sec": 0.0,
+            "vis_end_clip_sec": 7.983,
+            "vis_duration_sec": 7.983,
+            "vis_start_abs_sec": 23.93,
+            "vis_end_abs_sec": 31.913
+          }
+        },
+        {
+          "path_idx": 3,
+          "points_count": 36,
+          "has_bounce": true,
+          "path_min_frame": 260,
+          "path_max_frame": 296,
+          "path_time_info": {
+            "path_min_frame": 260,
+            "path_max_frame": 296,
+            "path_start_clip_sec": 4.333,
+            "path_end_clip_sec": 4.933,
+            "path_duration_sec": 0.6,
+            "path_start_abs_sec": 28.263,
+            "path_end_abs_sec": 28.863
+          },
+          "folder_time_info": {
+            "match_segment_idx": 1,
+            "start_time": 23.93,
+            "end_time": 34.63,
+            "duration": 10.7,
+            "start_frame_ref": 1436,
+            "end_frame_ref": 2078
+          },
+          "vis_time_info": {
+            "vis_min_frame": 0,
+            "vis_max_frame": 479,
+            "vis_frame_count": 280,
+            "vis_start_clip_sec": 0.0,
+            "vis_end_clip_sec": 7.983,
+            "vis_duration_sec": 7.983,
+            "vis_start_abs_sec": 23.93,
+            "vis_end_abs_sec": 31.913
+          }
+        },
+        {
+          "path_idx": 4,
+          "points_count": 26,
+          "has_bounce": true,
+          "path_min_frame": 299,
+          "path_max_frame": 324,
+          "path_time_info": {
+            "path_min_frame": 299,
+            "path_max_frame": 324,
+            "path_start_clip_sec": 4.983,
+            "path_end_clip_sec": 5.4,
+            "path_duration_sec": 0.417,
+            "path_start_abs_sec": 28.913,
+            "path_end_abs_sec": 29.33
+          },
+          "folder_time_info": {
+            "match_segment_idx": 1,
+            "start_time": 23.93,
+            "end_time": 34.63,
+            "duration": 10.7,
+            "start_frame_ref": 1436,
+            "end_frame_ref": 2078
+          },
+          "vis_time_info": {
+            "vis_min_frame": 0,
+            "vis_max_frame": 479,
+            "vis_frame_count": 280,
+            "vis_start_clip_sec": 0.0,
+            "vis_end_clip_sec": 7.983,
+            "vis_duration_sec": 7.983,
+            "vis_start_abs_sec": 23.93,
+            "vis_end_abs_sec": 31.913
+          }
+        },
+        {
+          "path_idx": 5,
+          "points_count": 40,
+          "has_bounce": true,
+          "path_min_frame": 325,
+          "path_max_frame": 479,
+          "path_time_info": {
+            "path_min_frame": 325,
+            "path_max_frame": 479,
+            "path_start_clip_sec": 5.417,
+            "path_end_clip_sec": 7.983,
+            "path_duration_sec": 2.567,
+            "path_start_abs_sec": 29.347,
+            "path_end_abs_sec": 31.913
+          },
+          "folder_time_info": {
+            "match_segment_idx": 1,
+            "start_time": 23.93,
+            "end_time": 34.63,
+            "duration": 10.7,
+            "start_frame_ref": 1436,
+            "end_frame_ref": 2078
+          },
+          "vis_time_info": {
+            "vis_min_frame": 0,
+            "vis_max_frame": 479,
+            "vis_frame_count": 280,
+            "vis_start_clip_sec": 0.0,
+            "vis_end_clip_sec": 7.983,
+            "vis_duration_sec": 7.983,
+            "vis_start_abs_sec": 23.93,
+            "vis_end_abs_sec": 31.913
+          }
+        }
+      ],
+      "prediction_summary": {
+        "segment_index": 1,
+        "label": "segment_01",
+        "start": 23.93,
+        "end": 34.63,
+        "duration": 10.7,
+        "total_frames": 642,
+        "visible_frames": 280,
+        "csv_path": "pred_results_female/segment_01/segment_01_ball.csv"
+      },
+      "folder_time_info": {
+        "match_segment_idx": 1,
+        "start_time": 23.93,
+        "end_time": 34.63,
+        "duration": 10.7,
+        "start_frame_ref": 1436,
+        "end_frame_ref": 2078
+      },
+      "vis_time_info": {
+        "vis_min_frame": 0,
+        "vis_max_frame": 479,
+        "vis_frame_count": 280,
+        "vis_start_clip_sec": 0.0,
+        "vis_end_clip_sec": 7.983,
+        "vis_duration_sec": 7.983,
+        "vis_start_abs_sec": 23.93,
+        "vis_end_abs_sec": 31.913
+      }
+    },
+    "ball_timing_debug": {
+      "segment_index_zero_based": 1,
+      "clip_number": 2,
+      "ball_analysis_root": "/Users/chenyifan/Downloads/pickleball/pred_results_female",
+      "timing_loaded": true,
+      "timing_quality": "high",
+      "visible_window": [
+        0.0,
+        7.983
+      ],
+      "live_event_count": 17,
+      "prediction_summary": {
+        "segment_index": 1,
+        "label": "segment_01",
+        "start": 23.93,
+        "end": 34.63,
+        "duration": 10.7,
+        "total_frames": 642,
+        "visible_frames": 280,
+        "csv_path": "pred_results_female/segment_01/segment_01_ball.csv"
+      }
+    },
+    "timing_hints_debug": {
+      "visible_window": [
+        0.0,
+        7.983
+      ],
+      "hit_count": 6,
+      "bounce_count": 6,
+      "crossing_count": 6,
+      "key_offsets": [
+        0.0,
+        0.881,
+        1.45,
+        1.717
+      ],
+      "timing_quality": "high"
+    },
+    "sub_events": [
+      {
+        "phase": "live_rally",
+        "key_event": "当前回合的可见活球段",
+        "start_offset": 0.0,
+        "end_offset": 8.063,
+        "visible_outcome": "unknown",
+        "outcome_confidence": "low",
+        "server_name": "",
+        "winner_name": "KATE FAHEY",
+        "source_evidence": "ball_timing_cluster"
+      },
+      {
+        "phase": "point_end",
+        "key_event": "这一分的结果出来了",
+        "start_offset": 8.183,
+        "end_offset": 11.483,
+        "visible_outcome": "unknown",
+        "outcome_confidence": "low",
+        "server_name": "",
+        "winner_name": "KATE FAHEY",
+        "source_evidence": "ball_timing_outcome_tail"
+      }
+    ],
+    "sub_events_debug": {
+      "parsed_timeline_notes": [],
+      "action_offsets": [],
+      "dead_offsets": [],
+      "setup_offsets": [],
+      "official_offsets": [],
+      "multi_event_confidence": "low",
+      "ball_timing_debug": {
+        "source": "ball_timing",
+        "timing_quality": "high",
+        "visible_window": [
+          0.0,
+          7.983
+        ],
+        "hit_offsets_sec": [
+          0.0,
+          1.717,
+          2.967,
+          4.317,
+          4.933,
+          5.4
+        ],
+        "bounce_offsets_sec": [
+          1.45,
+          2.7,
+          3.433,
+          4.933,
+          5.383,
+          7.15
+        ],
+        "crossing_offsets_sec": [
+          0.881,
+          2.367,
+          3.261,
+          4.8,
+          5.078,
+          6.659
+        ],
+        "clusters": [
+          [
+            0.0,
+            0.881,
+            1.45,
+            1.717,
+            2.367,
+            2.7,
+            2.967,
+            3.261,
+            3.433,
+            4.317,
+            4.8,
+            4.933,
+            5.078,
+            5.383,
+            5.4
+          ],
+          [
+            6.659,
+            7.15
+          ]
+        ],
+        "arc_windows": [
+          {
+            "start": 0.0,
+            "end": 1.717,
+            "duration": 1.717,
+            "has_bounce": true
+          },
+          {
+            "start": 2.017,
+            "end": 2.967,
+            "duration": 0.95,
+            "has_bounce": true
+          },
+          {
+            "start": 3.033,
+            "end": 4.317,
+            "duration": 1.284,
+            "has_bounce": true
+          },
+          {
+            "start": 4.333,
+            "end": 4.933,
+            "duration": 0.6,
+            "has_bounce": true
+          },
+          {
+            "start": 4.983,
+            "end": 5.4,
+            "duration": 0.417,
+            "has_bounce": true
+          },
+          {
+            "start": 5.417,
+            "end": 7.983,
+            "duration": 2.566,
+            "has_bounce": true
+          }
+        ],
+        "arc_clusters": [
+          {
+            "start": 0.0,
+            "end": 7.983,
+            "window_count": 6
+          }
+        ],
+        "multi_event_confidence": "low"
+      },
+      "facts_first_trimmed": true
+    }
+  },
+  {
+    "clip_path": "/Users/chenyifan/Downloads/pickleball/clips2/clip_003_60.03-67.10.mp4",
+    "clip_stem": "clip_003_60.03-67.10",
+    "clip_duration": 7.083,
+    "clip_event_type": "side_out",
+    "match_policy": "time_overlap_fallback",
+    "match_confidence": "medium",
+    "scorebook_match_debug": {
+      "clip_name": "clip_003_60.03-67.10.mp4",
+      "clip_number": 3,
+      "clip_event_type": "",
+      "clip_time_range": [
+        60.03,
+        67.1
+      ],
+      "matched_event_index": 3,
+      "matched_event_type": "side_out",
+      "matched_event_range": [
+        60.03,
+        67.1
+      ],
+      "match_policy": "time_overlap_fallback",
+      "match_confidence": "medium",
+      "match_rejected_candidates": [
+        {
+          "candidate_index": 2,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "index_candidate_rejected"
+        },
+        {
+          "candidate_index": 0,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 1,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 2,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 4,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 5,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 6,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 7,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 8,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 9,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 10,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 11,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 12,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 13,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 14,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 15,
+          "candidate_event_type": "side-out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 16,
+          "candidate_event_type": "score",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 17,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 18,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        },
+        {
+          "candidate_index": 19,
+          "candidate_event_type": "side_out",
+          "compatible": true,
+          "overlap_ratio": 0.0,
+          "reason": "overlap_too_small"
+        }
+      ]
+    },
+    "scorebook_fact_debug": {
+      "winner_player_slot": "p1",
+      "winner_from_state": "p1",
+      "winner_from_state_confidence": "high",
+      "winner_player_name": "ANNA LEIGH WATERS",
+      "losing_player_name": "KATE FAHEY",
+      "winner_source": "scorebook",
+      "server_before_slot": "p2",
+      "server_after_slot": "p1",
+      "current_server_name": "KATE FAHEY",
+      "next_server_name": "ANNA LEIGH WATERS",
+      "side_out_flag": true,
+      "score_after_text": "1:0",
+      "score_after_confidence": "high",
+      "score_delta_debug": {
+        "before": {
+          "p1": 1,
+          "p2": 0
+        },
+        "after": {
+          "p1": 1,
+          "p2": 0
+        },
+        "delta": {
+          "p1": 0,
+          "p2": 0
+        }
+      },
+      "is_game_point": false,
+      "is_match_point": false,
+      "is_game_won": false,
+      "is_match_won": false,
+      "games_to_win": 2,
+      "best_of": 3,
+      "game_target": 11
+    },
+    "pickleball_rule_context": {
+      "rule_id": "visual_live_score_sequence",
+      "label": "视觉确认有比赛过程/底线相持",
+      "phase": "live_score_sequence",
+      "prompt": "视觉事实识别确认：这条 score clip 不是纯死球片段，前半段包含真实比赛过程。优先按时间顺序描述底线相持、球路或网前/底线处理，再在最后保守交代这一分结束。不要只说“场上无飞行球/双方准备下一分”。如果具体出界或下网不清楚，仍然不要猜丢分原因。",
+      "allowed_claims_zh": [],
+      "forbidden_claims_zh": [],
+      "forbidden_claims_en": [],
+      "fallback_zh": "前面先有实打实的对抗，后面这分才真正定下来。",
+      "fallback_en": "The clip shows a live exchange first, then the action stops and the point is over.",
+      "match_priority": 0,
+      "match_score": 0,
+      "match_terms": [],
+      "match_policy": "fallback_visual_general"
+    },
+    "timeline_notes": "",
+    "pickleball_outcome_guard": {
+      "outcome": "unknown",
+      "confidence": "low",
+      "allow_reason": false,
+      "prompt": "得分原因置信度：低。可以说“这一分结束/球落地/动作停住/双方准备下一分”，但禁止解释为什么得分，禁止写下网、出界、制胜、未及回防、未能回接、被迫失误。",
+      "forbidden_claims_zh": [
+        "下网",
+        "未过网",
+        "出界",
+        "制胜",
+        "未及回防",
+        "未能回防",
+        "未及回接",
+        "未能回接",
+        "未再回击",
+        "未触球",
+        "被迫失误"
+      ],
+      "forbidden_claims_en": [
+        "into the net",
+        "fails to clear",
+        "out of bounds",
+        "winner",
+        "fails to recover",
+        "cannot recover",
+        "fails to return",
+        "does not return",
+        "does not touch",
+        "forced error"
+      ]
+    },
+    "pickleball_broadcast_fact": {
+      "current_server_color": "unknown",
+      "current_server_side": "unknown",
+      "next_server_color": "unknown",
+      "next_server_side": "unknown",
+      "scoring_color": "unknown",
+      "scoring_side": "unknown",
+      "losing_color": "unknown",
+      "losing_side": "unknown",
+      "winner_fact": "unknown",
+      "winner_fact_identity_todo": "",
+      "winner_confidence": "high",
+      "winner_evidence": "players establish baseline positioning；groundstroke exchange begins；fast shot struck；baseline groundstroke return",
+      "reason_fact": "unknown",
+      "reason_confidence": "low",
+      "reason_evidence": "unknown",
+      "key_action": "baseline_rally",
+      "key_action_confidence": "high",
+      "score_text_visible": "unknown",
+      "score_confidence": "low",
+      "avoid_details": [
+        "winner identity",
+        "exact score",
+        "point conclusion",
+        "fault or let calls not explicitly shown",
+        "shot placement beyond visible trajectory"
+      ],
+      "evidence": "players establish baseline positioning；groundstroke exchange begins；fast shot struck；baseline groundstroke return",
+      "winner_player_name": "ANNA LEIGH WATERS",
+      "losing_player_name": "KATE FAHEY",
+      "scorebook_current_server_name": "KATE FAHEY",
+      "next_server_name": "ANNA LEIGH WATERS",
+      "scorebook_next_server_name": "ANNA LEIGH WATERS",
+      "score_after_text": "1:0",
+      "score_after_confidence": "high",
+      "side_out_flag": true,
+      "is_game_point": false,
+      "is_match_point": false,
+      "is_game_won": false,
+      "is_match_won": false,
+      "games_to_win": 2,
+      "best_of": 3,
+      "structured_analysis": {
+        "phase": "live_rally",
+        "key_action": "baseline_rally",
+        "observable_actions": [
+          "players establish baseline positioning",
+          "groundstroke exchange begins",
+          "fast shot struck",
+          "baseline groundstroke return"
+        ],
+        "point_ended": false,
+        "point_end_reason": "unknown",
+        "point_end_reason_confidence": "low",
+        "visible_outcome": "unknown",
+        "winner_side": "unknown",
+        "winner_confidence": "low",
+        "score_visible": "unknown",
+        "score_confidence": "low",
+        "forbidden_claims": [
+          "winner identity",
+          "exact score",
+          "point conclusion",
+          "fault or let calls not explicitly shown",
+          "shot placement beyond visible trajectory"
+        ]
+      }
+    },
+    "structured_analysis": {
+      "phase": "live_rally",
+      "key_action": "baseline_rally",
+      "observable_actions": [
+        "players establish baseline positioning",
+        "groundstroke exchange begins",
+        "fast shot struck",
+        "baseline groundstroke return"
+      ],
+      "point_ended": false,
+      "point_end_reason": "unknown",
+      "point_end_reason_confidence": "low",
+      "visible_outcome": "unknown",
+      "winner_side": "unknown",
+      "winner_confidence": "low",
+      "score_visible": "unknown",
+      "score_confidence": "low",
+      "forbidden_claims": [
+        "winner identity",
+        "exact score",
+        "point conclusion",
+        "fault or let calls not explicitly shown",
+        "shot placement beyond visible trajectory"
+      ]
+    },
+    "structured_fact": {
+      "phase": "视觉确认有比赛过程/底线相持",
+      "key_action": "底线相持",
+      "current_server": "",
+      "current_server_name": "",
+      "next_server": "ANNA LEIGH WATERS",
+      "next_server_name": "ANNA LEIGH WATERS",
+      "scoring_side": "ANNA LEIGH WATERS",
+      "winner_player_name": "ANNA LEIGH WATERS",
+      "losing_side": "KATE FAHEY",
+      "losing_player_name": "KATE FAHEY",
+      "scoring_reason": "",
+      "winner_fact": "unknown",
+      "winner_confidence": "high",
+      "reason_fact": "unknown",
+      "reason_confidence": "unknown",
+      "scoring_side_confidence": "high",
+      "scoring_reason_confidence": "unknown",
+      "can_say_scoring_side": true,
+      "can_say_scoring_reason": false,
+      "current_server_wording": "",
+      "serve_wording": "画面支持说“下一分由ANNA LEIGH WATERS准备发球”或“ANNA LEIGH WATERS持球准备下一分”；不要改写成上一分由他/她发球。",
+      "score_wording": "优先说“ANNA LEIGH WATERS拿回发球权”或“ANNA LEIGH WATERS这一拍拿住了，发球权换过去”；不要把 side-out 误说成直接加分。",
+      "reason_wording": "具体出界/下网原因未确认；可以说“KATE FAHEY最后一拍后，ANNA LEIGH WATERS拿下这一分”，但不要写成出界、下网或未及回防。",
+      "score_text_visible": "1:0",
+      "score_text_confidence": "high",
+      "can_say_score_text": true,
+      "score_text_wording": "如果文案长度允许，可以自然带一句“比分来到 1:0”。",
+      "score_after_text": "1:0",
+      "score_after_confidence": "high",
+      "side_out_flag": true,
+      "is_game_point": false,
+      "is_match_point": false,
+      "is_game_won": false,
+      "is_match_won": false,
+      "games_to_win": 2,
+      "best_of": 3,
+      "identity_mode": "name",
+      "identity_rewrite_map_zh": {},
+      "identity_rewrite_map_en": {},
+      "avoid": [
+        "不要把“下一分发球准备方”自动说成本分得分方，除非画面同时有庆祝/裁判判分/球落地后的明确得分状态。",
+        "不要为了模块完整而每条都固定写“谁发球、谁得分”；只在信息清楚时自然带出。",
+        "不要把走动、站姿、表情、裁判道具、回位放松写成主体内容，除非它们就是判分或庆祝动作本身。",
+        "得分原因低置信时，只能说这一分结束/球落地/庆祝/准备下一分，不要解释为什么得分。"
+      ],
+      "can_say_current_server": false
+    },
+    "facts_first_mode": true,
+    "timing_source": "ball_analysis",
+    "realtime_timing_mode": true,
+    "ball_timing": {
+      "segment_index_zero_based": 2,
+      "fps": 60.0,
+      "clip_duration": 11.47,
+      "visible_start_sec": 0.667,
+      "visible_end_sec": 9.283,
+      "visible_duration_sec": 8.616,
+      "hit_offsets_sec": [
+        0.667,
+        2.217,
+        3.133,
+        4.933,
+        6.117,
+        7.417,
+        7.817,
+        8.25
+      ],
+      "bounce_offsets_sec": [
+        1.433,
+        2.9,
+        4.317,
+        5.733,
+        7.417,
+        7.817,
+        7.883,
+        8.717
+      ],
+      "crossing_offsets_sec": [
+        1.008,
+        2.562,
+        3.512,
+        5.377,
+        6.323,
+        7.728,
+        7.942,
+        8.417
+      ],
+      "last_live_offset_sec": 9.283,
+      "live_event_count": 22,
+      "timing_quality": "high",
+      "last_bounce_distance_to_net_px": 26.5,
+      "bounce_distances_px": [
+        204.6,
+        91.0,
+        66.7,
+        34.2,
+        0.0,
+        0.0,
+        76.0,
+        26.5
+      ],
+      "kitchen_bounces": 4,
+      "is_dink_rally": false,
+      "hit_sides": [
+        "near",
+        "far",
+        "near",
+        "far",
+        "near",
+        "far",
+        "far",
+        "far"
+      ],
+      "last_hit_side": "far",
+      "side_changes": 5,
+      "first_hit_is_first_frame": true,
+      "volley_count": 0,
+      "groundstroke_count": 8,
+      "path_durations_sec": [
+        1.55,
+        0.9,
+        1.683,
+        1.167,
+        1.183,
+        0.383,
+        0.417,
+        1.017
+      ],
+      "fast_shots": 2,
+      "lob_shots": 0,
+      "dominant_direction": "balanced",
+      "toward_down_count": 4,
+      "toward_up_count": 4,
+      "vis_ratio": 0.573,
+      "tracking_reliable": true,
+      "arc_windows": [
+        {
+          "start": 0.667,
+          "end": 2.217,
+          "duration": 1.55,
+          "has_bounce": true
+        },
+        {
+          "start": 2.233,
+          "end": 3.133,
+          "duration": 0.9,
+          "has_bounce": true
+        },
+        {
+          "start": 3.25,
+          "end": 4.933,
+          "duration": 1.683,
+          "has_bounce": true
+        },
+        {
+          "start": 4.95,
+          "end": 6.117,
+          "duration": 1.167,
+          "has_bounce": true
+        },
+        {
+          "start": 6.233,
+          "end": 7.417,
+          "duration": 1.184,
+          "has_bounce": true
+        },
+        {
+          "start": 7.433,
+          "end": 7.817,
+          "duration": 0.384,
+          "has_bounce": true
+        },
+        {
+          "start": 7.833,
+          "end": 8.25,
+          "duration": 0.417,
+          "has_bounce": true
+        },
+        {
+          "start": 8.267,
+          "end": 9.283,
+          "duration": 1.016,
+          "has_bounce": true
+        }
+      ],
+      "hit_points_raw": [
+        {
+          "frame": 40.0,
+          "Y": 592.0,
+          "X": 542.0,
+          "segment_idx": -1,
+          "is_first_frame": true
+        },
+        {
+          "frame": 133.0,
+          "Y": 132.0,
+          "X": 738.0,
+          "segment_idx": 0,
+          "is_first_frame": false
+        },
+        {
+          "frame": 188.0,
+          "Y": 602.0,
+          "X": 418.0,
+          "segment_idx": 1,
+          "is_first_frame": false
+        },
+        {
+          "frame": 296.0,
+          "Y": 160.0,
+          "X": 692.0,
+          "segment_idx": 2,
+          "is_first_frame": false
+        },
+        {
+          "frame": 367.0,
+          "Y": 630.0,
+          "X": 332.0,
+          "segment_idx": 3,
+          "is_first_frame": false
+        },
+        {
+          "frame": 445.0,
+          "Y": 100.0,
+          "X": 450.0,
+          "segment_idx": 4,
+          "is_first_frame": false
+        },
+        {
+          "frame": 469.0,
+          "Y": 302.0,
+          "X": 455.0,
+          "segment_idx": 5,
+          "is_first_frame": false
+        },
+        {
+          "frame": 495.0,
+          "Y": 202.0,
+          "X": 452.0,
+          "segment_idx": 6,
+          "is_first_frame": false
+        }
+      ],
+      "bounce_points_raw": [
+        {
+          "frame": 86.0,
+          "X": 780.0,
+          "Y": 238.0,
+          "distance_to_line": 204.57142857142867,
+          "direction": "toward_up",
+          "original_idx": 43,
+          "line_k": -2.3469387755102042,
+          "line_b": 1864.0408163265306,
+          "start_point": {
+            "X": 542.0,
+            "Y": 592.0
+          },
+          "end_point": {
+            "X": 738.0,
+            "Y": 132.0
+          },
+          "path_idx": 0
+        },
+        {
+          "frame": 174.0,
+          "X": 508.0,
+          "Y": 560.0,
+          "distance_to_line": 90.99363057324842,
+          "direction": "toward_down",
+          "original_idx": 39,
+          "line_k": -1.4777070063694266,
+          "line_b": 1219.6815286624203,
+          "start_point": {
+            "X": 732.0,
+            "Y": 138.0
+          },
+          "end_point": {
+            "X": 418.0,
+            "Y": 602.0
+          },
+          "path_idx": 1
+        },
+        {
+          "frame": 259.0,
+          "X": 688.0,
+          "Y": 232.0,
+          "distance_to_line": 66.66666666666674,
+          "direction": "toward_up",
+          "original_idx": 64,
+          "line_k": -1.3333333333333333,
+          "line_b": 1082.6666666666665,
+          "start_point": {
+            "X": 428.0,
+            "Y": 512.0
+          },
+          "end_point": {
+            "X": 692.0,
+            "Y": 160.0
+          },
+          "path_idx": 2
+        },
+        {
+          "frame": 344.0,
+          "X": 445.0,
+          "Y": 515.0,
+          "distance_to_line": 34.185393258426984,
+          "direction": "toward_down",
+          "original_idx": 47,
+          "line_k": -1.3202247191011236,
+          "line_b": 1068.314606741573,
+          "start_point": {
+            "X": 688.0,
+            "Y": 160.0
+          },
+          "end_point": {
+            "X": 332.0,
+            "Y": 630.0
+          },
+          "path_idx": 3
+        },
+        {
+          "frame": 445.0,
+          "X": 450.0,
+          "Y": 100.0,
+          "distance_to_line": 0.0,
+          "direction": "toward_up",
+          "original_idx": 15,
+          "line_k": -3.1818181818181817,
+          "line_b": 1531.8181818181818,
+          "start_point": {
+            "X": 362.0,
+            "Y": 380.0
+          },
+          "end_point": {
+            "X": 450.0,
+            "Y": 100.0
+          },
+          "path_idx": 4
+        },
+        {
+          "frame": 469.0,
+          "X": 455.0,
+          "Y": 302.0,
+          "distance_to_line": 0.0,
+          "direction": "toward_down",
+          "original_idx": 21,
+          "line_k": 66.66666666666667,
+          "line_b": -30031.333333333336,
+          "start_point": {
+            "X": 452.0,
+            "Y": 102.0
+          },
+          "end_point": {
+            "X": 455.0,
+            "Y": 302.0
+          },
+          "path_idx": 5
+        },
+        {
+          "frame": 473.0,
+          "X": 452.0,
+          "Y": 278.0,
+          "distance_to_line": 76.0,
+          "direction": "toward_down",
+          "original_idx": 2,
+          "line_k": 32.0,
+          "line_b": -14262.0,
+          "start_point": {
+            "X": 455.0,
+            "Y": 298.0
+          },
+          "end_point": {
+            "X": 452.0,
+            "Y": 202.0
+          },
+          "path_idx": 6
+        },
+        {
+          "frame": 523.0,
+          "X": 415.0,
+          "Y": 465.0,
+          "distance_to_line": 26.5,
+          "direction": "toward_down",
+          "original_idx": 27,
+          "line_k": -6.391891891891892,
+          "line_b": 3091.1351351351354,
+          "start_point": {
+            "X": 452.0,
+            "Y": 202.0
+          },
+          "end_point": {
+            "X": 378.0,
+            "Y": 675.0
+          },
+          "path_idx": 7
+        }
+      ],
+      "crossings_raw": [
+        {
+          "trajectory_id": 1,
+          "frame": 60.5,
+          "direction": "toward_up"
+        },
+        {
+          "trajectory_id": 1,
+          "frame": 153.7,
+          "direction": "toward_down"
+        },
+        {
+          "trajectory_id": 1,
+          "frame": 210.7,
+          "direction": "toward_up"
+        },
+        {
+          "trajectory_id": 1,
+          "frame": 322.625,
+          "direction": "toward_down"
+        },
+        {
+          "trajectory_id": 1,
+          "frame": 379.3703703703704,
+          "direction": "toward_up"
+        },
+        {
+          "trajectory_id": 1,
+          "frame": 463.7,
+          "direction": "toward_down"
+        },
+        {
+          "trajectory_id": 1,
+          "frame": 476.55,
+          "direction": "toward_up"
+        },
+        {
+          "trajectory_id": 1,
+          "frame": 505.0,
+          "direction": "toward_down"
+        }
+      ],
+      "ball_paths_raw": [
+        {
+          "path_idx": 0,
+          "points_count": 67,
+          "has_bounce": true,
+          "path_min_frame": 40,
+          "path_max_frame": 133,
+          "path_time_info": {
+            "path_min_frame": 40,
+            "path_max_frame": 133,
+            "path_start_clip_sec": 0.667,
+            "path_end_clip_sec": 2.217,
+            "path_duration_sec": 1.55,
+            "path_start_abs_sec": 39.597,
+            "path_end_abs_sec": 41.147
+          },
+          "folder_time_info": {
+            "match_segment_idx": 2,
+            "start_time": 38.93,
+            "end_time": 50.4,
+            "duration": 11.47,
+            "start_frame_ref": 2336,
+            "end_frame_ref": 3024
+          },
+          "vis_time_info": {
+            "vis_min_frame": 40,
+            "vis_max_frame": 557,
+            "vis_frame_count": 395,
+            "vis_start_clip_sec": 0.667,
+            "vis_end_clip_sec": 9.283,
+            "vis_duration_sec": 8.617,
+            "vis_start_abs_sec": 39.597,
+            "vis_end_abs_sec": 48.213
+          }
+        },
+        {
+          "path_idx": 1,
+          "points_count": 49,
+          "has_bounce": true,
+          "path_min_frame": 134,
+          "path_max_frame": 188,
+          "path_time_info": {
+            "path_min_frame": 134,
+            "path_max_frame": 188,
+            "path_start_clip_sec": 2.233,
+            "path_end_clip_sec": 3.133,
+            "path_duration_sec": 0.9,
+            "path_start_abs_sec": 41.163,
+            "path_end_abs_sec": 42.063
+          },
+          "folder_time_info": {
+            "match_segment_idx": 2,
+            "start_time": 38.93,
+            "end_time": 50.4,
+            "duration": 11.47,
+            "start_frame_ref": 2336,
+            "end_frame_ref": 3024
+          },
+          "vis_time_info": {
+            "vis_min_frame": 40,
+            "vis_max_frame": 557,
+            "vis_frame_count": 395,
+            "vis_start_clip_sec": 0.667,
+            "vis_end_clip_sec": 9.283,
+            "vis_duration_sec": 8.617,
+            "vis_start_abs_sec": 39.597,
+            "vis_end_abs_sec": 48.213
+          }
+        },
+        {
+          "path_idx": 2,
+          "points_count": 100,
+          "has_bounce": true,
+          "path_min_frame": 195,
+          "path_max_frame": 296,
+          "path_time_info": {
+            "path_min_frame": 195,
+            "path_max_frame": 296,
+            "path_start_clip_sec": 3.25,
+            "path_end_clip_sec": 4.933,
+            "path_duration_sec": 1.683,
+            "path_start_abs_sec": 42.18,
+            "path_end_abs_sec": 43.863
+          },
+          "folder_time_info": {
+            "match_segment_idx": 2,
+            "start_time": 38.93,
+            "end_time": 50.4,
+            "duration": 11.47,
+            "start_frame_ref": 2336,
+            "end_frame_ref": 3024
+          },
+          "vis_time_info": {
+            "vis_min_frame": 40,
+            "vis_max_frame": 557,
+            "vis_frame_count": 395,
+            "vis_start_clip_sec": 0.667,
+            "vis_end_clip_sec": 9.283,
+            "vis_duration_sec": 8.617,
+            "vis_start_abs_sec": 39.597,
+            "vis_end_abs_sec": 48.213
+          }
+        },
+        {
+          "path_idx": 3,
+          "points_count": 56,
+          "has_bounce": true,
+          "path_min_frame": 297,
+          "path_max_frame": 367,
+          "path_time_info": {
+            "path_min_frame": 297,
+            "path_max_frame": 367,
+            "path_start_clip_sec": 4.95,
+            "path_end_clip_sec": 6.117,
+            "path_duration_sec": 1.167,
+            "path_start_abs_sec": 43.88,
+            "path_end_abs_sec": 45.047
+          },
+          "folder_time_info": {
+            "match_segment_idx": 2,
+            "start_time": 38.93,
+            "end_time": 50.4,
+            "duration": 11.47,
+            "start_frame_ref": 2336,
+            "end_frame_ref": 3024
+          },
+          "vis_time_info": {
+            "vis_min_frame": 40,
+            "vis_max_frame": 557,
+            "vis_frame_count": 395,
+            "vis_start_clip_sec": 0.667,
+            "vis_end_clip_sec": 9.283,
+            "vis_duration_sec": 8.617,
+            "vis_start_abs_sec": 39.597,
+            "vis_end_abs_sec": 48.213
+          }
+        },
+        {
+          "path_idx": 4,
+          "points_count": 16,
+          "has_bounce": true,
+          "path_min_frame": 374,
+          "path_max_frame": 445,
+          "path_time_info": {
+            "path_min_frame": 374,
+            "path_max_frame": 445,
+            "path_start_clip_sec": 6.233,
+            "path_end_clip_sec": 7.417,
+            "path_duration_sec": 1.183,
+            "path_start_abs_sec": 45.163,
+            "path_end_abs_sec": 46.347
+          },
+          "folder_time_info": {
+            "match_segment_idx": 2,
+            "start_time": 38.93,
+            "end_time": 50.4,
+            "duration": 11.47,
+            "start_frame_ref": 2336,
+            "end_frame_ref": 3024
+          },
+          "vis_time_info": {
+            "vis_min_frame": 40,
+            "vis_max_frame": 557,
+            "vis_frame_count": 395,
+            "vis_start_clip_sec": 0.667,
+            "vis_end_clip_sec": 9.283,
+            "vis_duration_sec": 8.617,
+            "vis_start_abs_sec": 39.597,
+            "vis_end_abs_sec": 48.213
+          }
+        },
+        {
+          "path_idx": 5,
+          "points_count": 22,
+          "has_bounce": true,
+          "path_min_frame": 446,
+          "path_max_frame": 469,
+          "path_time_info": {
+            "path_min_frame": 446,
+            "path_max_frame": 469,
+            "path_start_clip_sec": 7.433,
+            "path_end_clip_sec": 7.817,
+            "path_duration_sec": 0.383,
+            "path_start_abs_sec": 46.363,
+            "path_end_abs_sec": 46.747
+          },
+          "folder_time_info": {
+            "match_segment_idx": 2,
+            "start_time": 38.93,
+            "end_time": 50.4,
+            "duration": 11.47,
+            "start_frame_ref": 2336,
+            "end_frame_ref": 3024
+          },
+          "vis_time_info": {
+            "vis_min_frame": 40,
+            "vis_max_frame": 557,
+            "vis_frame_count": 395,
+            "vis_start_clip_sec": 0.667,
+            "vis_end_clip_sec": 9.283,
+            "vis_duration_sec": 8.617,
+            "vis_start_abs_sec": 39.597,
+            "vis_end_abs_sec": 48.213
+          }
+        },
+        {
+          "path_idx": 6,
+          "points_count": 23,
+          "has_bounce": true,
+          "path_min_frame": 470,
+          "path_max_frame": 495,
+          "path_time_info": {
+            "path_min_frame": 470,
+            "path_max_frame": 495,
+            "path_start_clip_sec": 7.833,
+            "path_end_clip_sec": 8.25,
+            "path_duration_sec": 0.417,
+            "path_start_abs_sec": 46.763,
+            "path_end_abs_sec": 47.18
+          },
+          "folder_time_info": {
+            "match_segment_idx": 2,
+            "start_time": 38.93,
+            "end_time": 50.4,
+            "duration": 11.47,
+            "start_frame_ref": 2336,
+            "end_frame_ref": 3024
+          },
+          "vis_time_info": {
+            "vis_min_frame": 40,
+            "vis_max_frame": 557,
+            "vis_frame_count": 395,
+            "vis_start_clip_sec": 0.667,
+            "vis_end_clip_sec": 9.283,
+            "vis_duration_sec": 8.617,
+            "vis_start_abs_sec": 39.597,
+            "vis_end_abs_sec": 48.213
+          }
+        },
+        {
+          "path_idx": 7,
+          "points_count": 62,
+          "has_bounce": true,
+          "path_min_frame": 496,
+          "path_max_frame": 557,
+          "path_time_info": {
+            "path_min_frame": 496,
+            "path_max_frame": 557,
+            "path_start_clip_sec": 8.267,
+            "path_end_clip_sec": 9.283,
+            "path_duration_sec": 1.017,
+            "path_start_abs_sec": 47.197,
+            "path_end_abs_sec": 48.213
+          },
+          "folder_time_info": {
+            "match_segment_idx": 2,
+            "start_time": 38.93,
+            "end_time": 50.4,
+            "duration": 11.47,
+            "start_frame_ref": 2336,
+            "end_frame_ref": 3024
+          },
+          "vis_time_info": {
+            "vis_min_frame": 40,
+            "vis_max_frame": 557,
+            "vis_frame_count": 395,
+            "vis_start_clip_sec": 0.667,
+            "vis_end_clip_sec": 9.283,
+            "vis_duration_sec": 8.617,
+            "vis_start_abs_sec": 39.597,
+            "vis_end_abs_sec": 48.213
+          }
+        }
+      ],
+      "prediction_summary": {
+        "segment_index": 2,
+        "label": "segment_02",
+        "start": 38.93,
+        "end": 50.4,
+        "duration": 11.47,
+        "total_frames": 689,
+        "visible_frames": 395,
+        "csv_path": "pred_results_female/segment_02/segment_02_ball.csv"
+      },
+      "folder_time_info": {
+        "match_segment_idx": 2,
+        "start_time": 38.93,
+        "end_time": 50.4,
+        "duration": 11.47,
+        "start_frame_ref": 2336,
+        "end_frame_ref": 3024
+      },
+      "vis_time_info": {
+        "vis_min_frame": 40,
+        "vis_max_frame": 557,
+        "vis_frame_count": 395,
+        "vis_start_clip_sec": 0.667,
+        "vis_end_clip_sec": 9.283,
+        "vis_duration_sec": 8.617,
+        "vis_start_abs_sec": 39.597,
+        "vis_end_abs_sec": 48.213
+      }
+    },
+    "ball_timing_debug": {
+      "segment_index_zero_based": 2,
+      "clip_number": 3,
+      "ball_analysis_root": "/Users/chenyifan/Downloads/pickleball/pred_results_female",
+      "timing_loaded": true,
+      "timing_quality": "high",
+      "visible_window": [
+        0.667,
+        9.283
+      ],
+      "live_event_count": 22,
+      "prediction_summary": {
+        "segment_index": 2,
+        "label": "segment_02",
+        "start": 38.93,
+        "end": 50.4,
+        "duration": 11.47,
+        "total_frames": 689,
+        "visible_frames": 395,
+        "csv_path": "pred_results_female/segment_02/segment_02_ball.csv"
+      }
+    },
+    "timing_hints_debug": {
+      "visible_window": [
+        0.667,
+        9.283
+      ],
+      "hit_count": 8,
+      "bounce_count": 8,
+      "crossing_count": 8,
+      "key_offsets": [
+        0.667,
+        1.008,
+        1.433,
+        2.217
+      ],
+      "timing_quality": "high"
+    },
+    "sub_events": [
+      {
+        "phase": "next_serve_setup",
+        "key_event": "发球前的准备节奏",
+        "start_offset": 0.0,
+        "end_offset": 0.587,
+        "visible_outcome": "unknown",
+        "outcome_confidence": "low",
+        "server_name": "ANNA LEIGH WATERS",
+        "winner_name": "ANNA LEIGH WATERS",
+        "source_evidence": "ball_timing_visible_start"
+      },
+      {
+        "phase": "live_rally",
+        "key_event": "当前回合的可见活球段",
+        "start_offset": 0.637,
+        "end_offset": 5.203,
+        "visible_outcome": "unknown",
+        "outcome_confidence": "low",
+        "server_name": "",
+        "winner_name": "ANNA LEIGH WATERS",
+        "source_evidence": "ball_timing_cluster"
+      },
+      {
+        "phase": "point_end",
+        "key_event": "这一分定下来",
+        "start_offset": 5.283,
+        "end_offset": 7.083,
+        "visible_outcome": "unknown",
+        "outcome_confidence": "low",
+        "server_name": "",
+        "winner_name": "",
+        "source_evidence": "facts_first_forced_outcome"
+      }
+    ],
+    "sub_events_debug": {
+      "parsed_timeline_notes": [],
+      "action_offsets": [],
+      "dead_offsets": [],
+      "setup_offsets": [],
+      "official_offsets": [],
+      "multi_event_confidence": "low",
+      "ball_timing_debug": {
+        "source": "ball_timing",
+        "timing_quality": "high",
+        "visible_window": [
+          0.667,
+          9.283
+        ],
+        "hit_offsets_sec": [
+          0.667,
+          2.217,
+          3.133,
+          4.933,
+          6.117,
+          7.417,
+          7.817,
+          8.25
+        ],
+        "bounce_offsets_sec": [
+          1.433,
+          2.9,
+          4.317,
+          5.733,
+          7.417,
+          7.817,
+          7.883,
+          8.717
+        ],
+        "crossing_offsets_sec": [
+          1.008,
+          2.562,
+          3.512,
+          5.377,
+          6.323,
+          7.728,
+          7.942,
+          8.417
+        ],
+        "clusters": [
+          [
+            0.667,
+            1.008,
+            1.433
+          ],
+          [
+            2.217,
+            2.562,
+            2.9,
+            3.133,
+            3.512
+          ],
+          [
+            4.317,
+            4.933,
+            5.377,
+            5.733,
+            6.117,
+            6.323
+          ]
+        ],
+        "arc_windows": [
+          {
+            "start": 0.667,
+            "end": 2.217,
+            "duration": 1.55,
+            "has_bounce": true
+          },
+          {
+            "start": 2.233,
+            "end": 3.133,
+            "duration": 0.9,
+            "has_bounce": true
+          },
+          {
+            "start": 3.25,
+            "end": 4.933,
+            "duration": 1.683,
+            "has_bounce": true
+          },
+          {
+            "start": 4.95,
+            "end": 6.117,
+            "duration": 1.167,
+            "has_bounce": true
+          },
+          {
+            "start": 6.233,
+            "end": 7.417,
+            "duration": 1.184,
+            "has_bounce": true
+          },
+          {
+            "start": 7.433,
+            "end": 7.817,
+            "duration": 0.384,
+            "has_bounce": true
+          },
+          {
+            "start": 7.833,
+            "end": 8.25,
+            "duration": 0.417,
+            "has_bounce": true
+          },
+          {
+            "start": 8.267,
+            "end": 9.283,
+            "duration": 1.016,
+            "has_bounce": true
+          }
+        ],
+        "arc_clusters": [
+          {
+            "start": 0.667,
+            "end": 9.283,
+            "window_count": 8
+          }
+        ],
+        "multi_event_confidence": "low"
+      },
+      "facts_first_trimmed": true
+    }
+  }
+]

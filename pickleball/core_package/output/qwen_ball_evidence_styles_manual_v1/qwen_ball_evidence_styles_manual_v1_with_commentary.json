@@ -1,0 +1,2431 @@
+{
+  "video": "/Users/michae14/Desktop/麒纪科技/Pickleball片段解说生成/scoreboard_detector/video/Waters vs Fahey at the Veolia Texas Open.mp4",
+  "start_sec": 0.03,
+  "duration_sec": 1216.84,
+  "total_events": 63,
+  "pickleball_rules_summary": "Per segment: compare this segment's start snapshot to the next known segment's start. Unit point delta → score + point_winner; no point delta → side_out; set_wins or new game column with 0–0 → score_and_set_won (won the game/set, not necessarily the match) or score_and_game_won when set_wins reach match length; last segment with no next snapshot → score_and_game_won if the board shows match decided, else terminal_rally. VL does not read server from graphics; state_after.server_side (1|2|null) is inferred from those events (winner serves after a point; side_out flips; set/game winner uses game_winner heuristic).",
+  "events": [
+    {
+      "event_id": 0,
+      "event": "side_out",
+      "event_start_timestamp": 0.03,
+      "event_end_timestamp": 13.9,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 0,
+        "next_known_segment_index": 1,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ],
+      "commentary": {
+        "clip_file": "clip_000_0.03-13.90.mp4",
+        "duration": 13.87,
+        "ball_tracking": {
+          "status": "matched_high_confidence",
+          "tracking_quality": "high",
+          "provenance": {
+            "source": "ball_tracking",
+            "segment_index": 0,
+            "match_delta_start_sec": 0.0,
+            "match_delta_end_sec": 0.1,
+            "match_max_delta_sec": 0.1
+          },
+          "confirmed_fact_ids": [
+            "sustained_rally"
+          ],
+          "metrics": {
+            "hit_count": 6,
+            "bounce_count": 6,
+            "crossing_count": 6,
+            "visible_ratio": 0.665,
+            "visible_start_sec": 0.0,
+            "visible_end_sec": 12.633,
+            "last_live_offset_sec": 10.867
+          }
+        },
+        "text_style1_zh": "Fahey發球。連續來回中有平抽。發球權易手，Waters下一球發球。",
+        "text_style2_zh": "Fahey發球。來回出現平抽。連續來回。發球權易手，Waters下一球發球。",
+        "text_style3_zh": "Fahey發球，來回中有平抽，連續來回後發球權易手，下一分由Waters發球。"
+      }
+    },
+    {
+      "event_id": 1,
+      "event": "score",
+      "event_start_timestamp": 24.0,
+      "event_end_timestamp": 34.73,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 1,
+        "next_known_segment_index": 2,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "volley",
+        "forced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_001_24.00-34.73.mp4",
+        "duration": 10.73,
+        "ball_tracking": {
+          "status": "matched_high_confidence",
+          "tracking_quality": "high",
+          "provenance": {
+            "source": "ball_tracking",
+            "segment_index": 1,
+            "match_delta_start_sec": 0.07,
+            "match_delta_end_sec": 0.1,
+            "match_max_delta_sec": 0.1
+          },
+          "confirmed_fact_ids": [
+            "sustained_rally"
+          ],
+          "metrics": {
+            "hit_count": 6,
+            "bounce_count": 6,
+            "crossing_count": 6,
+            "visible_ratio": 0.585,
+            "visible_start_sec": 0.0,
+            "visible_end_sec": 7.983,
+            "last_live_offset_sec": 7.15
+          }
+        },
+        "text_style1_zh": "Waters發球。連續來回，出現截擊同受壓失誤。Waters得分，一比零。",
+        "text_style2_zh": "Waters發球。來回出現截擊，來回出現受壓失誤，Waters得分，一比零。",
+        "text_style3_zh": "Waters發球，來回出現截擊同受壓失誤，Waters得分，一比零。"
+      }
+    },
+    {
+      "event_id": 2,
+      "event": "side_out",
+      "event_start_timestamp": 39.0,
+      "event_end_timestamp": 50.47,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 2,
+        "next_known_segment_index": 3,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "lob"
+      ]
+    },
+    {
+      "event_id": 3,
+      "event": "side_out",
+      "event_start_timestamp": 60.03,
+      "event_end_timestamp": 67.1,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 3,
+        "next_known_segment_index": 4,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 4,
+      "event": "score",
+      "event_start_timestamp": 74.1,
+      "event_end_timestamp": 85.57,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 4,
+        "next_known_segment_index": 5,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 5,
+      "event": "score",
+      "event_start_timestamp": 94.6,
+      "event_end_timestamp": 99.4,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 5,
+        "next_known_segment_index": 6,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ],
+      "commentary": {
+        "clip_file": "clip_005_94.60-99.40.mp4",
+        "duration": 4.8,
+        "ball_tracking": {
+          "status": "matched_high_confidence",
+          "tracking_quality": "high",
+          "provenance": {
+            "source": "ball_tracking",
+            "segment_index": 5,
+            "match_delta_start_sec": 0.1,
+            "match_delta_end_sec": 0.1,
+            "match_max_delta_sec": 0.1
+          },
+          "confirmed_fact_ids": [],
+          "metrics": {
+            "hit_count": 3,
+            "bounce_count": 3,
+            "crossing_count": 4,
+            "visible_ratio": 0.626,
+            "visible_start_sec": 0.0,
+            "visible_end_sec": 2.85,
+            "last_live_offset_sec": 2.417
+          }
+        },
+        "text_style1_zh": "Waters發球，來回出現非受迫性失誤，Waters領先三比零。",
+        "text_style2_zh": "來回出現非受迫性失誤，Waters領先三比零。",
+        "text_style3_zh": "來回出現非受迫性失誤，Waters領先三比零。"
+      }
+    },
+    {
+      "event_id": 6,
+      "event": "score",
+      "event_start_timestamp": 104.0,
+      "event_end_timestamp": 109.77,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 4,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 6,
+        "next_known_segment_index": 7,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 7,
+      "event": "score",
+      "event_start_timestamp": 118.3,
+      "event_end_timestamp": 129.17,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 7,
+        "next_known_segment_index": 8,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 8,
+      "event": "score",
+      "event_start_timestamp": 136.17,
+      "event_end_timestamp": 149.47,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 8,
+        "next_known_segment_index": 9,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 9,
+      "event": "side_out",
+      "event_start_timestamp": 158.13,
+      "event_end_timestamp": 168.0,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 9,
+        "next_known_segment_index": 10,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 10,
+      "event": "side_out",
+      "event_start_timestamp": 175.63,
+      "event_end_timestamp": 186.1,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 10,
+        "next_known_segment_index": 11,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 11,
+      "event": "score",
+      "event_start_timestamp": 200.1,
+      "event_end_timestamp": 209.73,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 11,
+        "next_known_segment_index": 12,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "overhead_smash"
+      ]
+    },
+    {
+      "event_id": 12,
+      "event": "score",
+      "event_start_timestamp": 220.3,
+      "event_end_timestamp": 225.4,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 12,
+        "next_known_segment_index": 13,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 13,
+      "event": "side_out",
+      "event_start_timestamp": 227.37,
+      "event_end_timestamp": 239.4,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 13,
+        "next_known_segment_index": 14,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 14,
+      "event": "side_out",
+      "event_start_timestamp": 243.33,
+      "event_end_timestamp": 258.1,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 14,
+        "next_known_segment_index": 15,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 15,
+      "event": "side-out",
+      "event_start_timestamp": 266.47,
+      "event_end_timestamp": 270.77,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 15,
+        "next_known_segment_index": 17,
+        "inferred_with_gap": true,
+        "gap_segments": 1,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 16,
+      "event": "score",
+      "event_start_timestamp": 284.83,
+      "event_end_timestamp": 293.83,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 16,
+        "next_known_segment_index": 17,
+        "inferred_with_gap": true,
+        "gap_segments": 1,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 17,
+      "event": "side_out",
+      "event_start_timestamp": 327.23,
+      "event_end_timestamp": 335.4,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 18,
+        "next_known_segment_index": 19,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 18,
+      "event": "side_out",
+      "event_start_timestamp": 344.1,
+      "event_end_timestamp": 350.07,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 19,
+        "next_known_segment_index": 20,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 19,
+      "event": "side_out",
+      "event_start_timestamp": 357.4,
+      "event_end_timestamp": 365.53,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 20,
+        "next_known_segment_index": 21,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 20,
+      "event": "score",
+      "event_start_timestamp": 372.87,
+      "event_end_timestamp": 377.17,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 21,
+        "next_known_segment_index": 22,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 21,
+      "event": "score",
+      "event_start_timestamp": 382.2,
+      "event_end_timestamp": 388.7,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [],
+          "p2_games": []
+        },
+        "set_wins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 22,
+        "next_known_segment_index": 23,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 22,
+      "event": "score_and_set_won",
+      "event_start_timestamp": 398.1,
+      "event_end_timestamp": 406.3,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 11,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 23,
+        "next_known_segment_index": 24,
+        "game_winner": 1,
+        "inference": "set_wins_increased_p1"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 23,
+      "event": "side_out",
+      "event_start_timestamp": 436.9,
+      "event_end_timestamp": 447.97,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 24,
+        "next_known_segment_index": 25,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 24,
+      "event": "side_out",
+      "event_start_timestamp": 460.0,
+      "event_end_timestamp": 468.63,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 25,
+        "next_known_segment_index": 26,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 25,
+      "event": "side_out",
+      "event_start_timestamp": 489.47,
+      "event_end_timestamp": 497.53,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 27,
+        "next_known_segment_index": 28,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 26,
+      "event": "side_out",
+      "event_start_timestamp": 502.07,
+      "event_end_timestamp": 508.43,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 0,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 28,
+        "next_known_segment_index": 29,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 27,
+      "event": "score",
+      "event_start_timestamp": 514.63,
+      "event_end_timestamp": 521.23,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 29,
+        "next_known_segment_index": 30,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 28,
+      "event": "side_out",
+      "event_start_timestamp": 530.7,
+      "event_end_timestamp": 547.97,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 30,
+        "next_known_segment_index": 32,
+        "inferred_with_gap": true,
+        "gap_segments": 1,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 29,
+      "event": "side_out",
+      "event_start_timestamp": 556.8,
+      "event_end_timestamp": 566.77,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 32,
+        "next_known_segment_index": 33,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 30,
+      "event": "side_out",
+      "event_start_timestamp": 576.07,
+      "event_end_timestamp": 583.0,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 33,
+        "next_known_segment_index": 34,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 31,
+      "event": "side_out",
+      "event_start_timestamp": 603.7,
+      "event_end_timestamp": 616.2,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 1,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 34,
+        "next_known_segment_index": 35,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "dink",
+        "drive"
+      ]
+    },
+    {
+      "event_id": 32,
+      "event": "score",
+      "event_start_timestamp": 630.1,
+      "event_end_timestamp": 647.27,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 35,
+        "next_known_segment_index": 36,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 33,
+      "event": "side_out",
+      "event_start_timestamp": 659.7,
+      "event_end_timestamp": 665.47,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 36,
+        "next_known_segment_index": 37,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 34,
+      "event": "side_out",
+      "event_start_timestamp": 675.13,
+      "event_end_timestamp": 683.0,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 0
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 37,
+        "next_known_segment_index": 38,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 35,
+      "event": "side_out",
+      "event_start_timestamp": 690.57,
+      "event_end_timestamp": 696.43,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 0
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 38,
+        "next_known_segment_index": 39,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 36,
+      "event": "score",
+      "event_start_timestamp": 707.57,
+      "event_end_timestamp": 720.2,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 39,
+        "next_known_segment_index": 40,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 37,
+      "event": "side_out",
+      "event_start_timestamp": 727.17,
+      "event_end_timestamp": 732.4,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 2,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 40,
+        "next_known_segment_index": 41,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "service_fault"
+      ]
+    },
+    {
+      "event_id": 38,
+      "event": "score",
+      "event_start_timestamp": 738.63,
+      "event_end_timestamp": 749.9,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 41,
+        "next_known_segment_index": 42,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley"
+      ]
+    },
+    {
+      "event_id": 39,
+      "event": "side_out",
+      "event_start_timestamp": 761.53,
+      "event_end_timestamp": 770.5,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 1
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 42,
+        "next_known_segment_index": 43,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": []
+    },
+    {
+      "event_id": 40,
+      "event": "side_out",
+      "event_start_timestamp": 786.43,
+      "event_end_timestamp": 794.7,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 1
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 43,
+        "next_known_segment_index": 44,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "lob",
+        "drive",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 41,
+      "event": "score",
+      "event_start_timestamp": 821.2,
+      "event_end_timestamp": 830.27,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 2
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 44,
+        "next_known_segment_index": 45,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 42,
+      "event": "side_out",
+      "event_start_timestamp": 835.3,
+      "event_end_timestamp": 851.73,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 2
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 45,
+        "next_known_segment_index": 46,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "lob",
+        "drive"
+      ]
+    },
+    {
+      "event_id": 43,
+      "event": "score",
+      "event_start_timestamp": 861.33,
+      "event_end_timestamp": 870.33,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 3,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 46,
+        "next_known_segment_index": 47,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "overhead_smash",
+        "drive"
+      ]
+    },
+    {
+      "event_id": 44,
+      "event": "score",
+      "event_start_timestamp": 888.17,
+      "event_end_timestamp": 900.47,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 4,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 47,
+        "next_known_segment_index": 48,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "lob",
+        "drive",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 45,
+      "event": "score",
+      "event_start_timestamp": 903.3,
+      "event_end_timestamp": 913.47,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 5,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 48,
+        "next_known_segment_index": 49,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley"
+      ]
+    },
+    {
+      "event_id": 46,
+      "event": "score",
+      "event_start_timestamp": 924.77,
+      "event_end_timestamp": 931.53,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 6,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 49,
+        "next_known_segment_index": 50,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 47,
+      "event": "score",
+      "event_start_timestamp": 939.17,
+      "event_end_timestamp": 944.4,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 50,
+        "next_known_segment_index": 51,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 48,
+      "event": "side_out",
+      "event_start_timestamp": 946.5,
+      "event_end_timestamp": 953.93,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 51,
+        "next_known_segment_index": 52,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 49,
+      "event": "side_out",
+      "event_start_timestamp": 968.87,
+      "event_end_timestamp": 980.43,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 3
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 53,
+        "next_known_segment_index": 54,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 50,
+      "event": "side_out",
+      "event_start_timestamp": 989.87,
+      "event_end_timestamp": 994.67,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 3
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 54,
+        "next_known_segment_index": 56,
+        "inferred_with_gap": true,
+        "gap_segments": 1,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive"
+      ]
+    },
+    {
+      "event_id": 51,
+      "event": "score",
+      "event_start_timestamp": 1006.4,
+      "event_end_timestamp": 1013.93,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 4
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 56,
+        "next_known_segment_index": 57,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "block"
+      ]
+    },
+    {
+      "event_id": 52,
+      "event": "side_out",
+      "event_start_timestamp": 1021.83,
+      "event_end_timestamp": 1035.43,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 7,
+          "p2": 4
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 57,
+        "next_known_segment_index": 58,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "block",
+        "drop_shot"
+      ]
+    },
+    {
+      "event_id": 53,
+      "event": "score",
+      "event_start_timestamp": 1043.6,
+      "event_end_timestamp": 1050.57,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 8,
+          "p2": 4
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 58,
+        "next_known_segment_index": 59,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 54,
+      "event": "score",
+      "event_start_timestamp": 1058.87,
+      "event_end_timestamp": 1066.07,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 4
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 59,
+        "next_known_segment_index": 60,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 55,
+      "event": "side_out",
+      "event_start_timestamp": 1090.07,
+      "event_end_timestamp": 1102.13,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 4
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 60,
+        "next_known_segment_index": 61,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "lob",
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 56,
+      "event": "score",
+      "event_start_timestamp": 1108.73,
+      "event_end_timestamp": 1115.7,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 5
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 61,
+        "next_known_segment_index": 62,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley"
+      ]
+    },
+    {
+      "event_id": 57,
+      "event": "score",
+      "event_start_timestamp": 1123.17,
+      "event_end_timestamp": 1131.87,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 6
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 62,
+        "next_known_segment_index": 63,
+        "point_winner": 2,
+        "inference": "p2_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "block"
+      ]
+    },
+    {
+      "event_id": 58,
+      "event": "side_out",
+      "event_start_timestamp": 1143.23,
+      "event_end_timestamp": 1150.77,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 6
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 63,
+        "next_known_segment_index": 64,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 59,
+      "event": "side_out",
+      "event_start_timestamp": 1154.8,
+      "event_end_timestamp": 1166.1,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 6
+        },
+        "server_side": 2
+      },
+      "meta": {
+        "segment_index": 64,
+        "next_known_segment_index": 65,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "block",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 60,
+      "event": "side_out",
+      "event_start_timestamp": 1176.83,
+      "event_end_timestamp": 1182.67,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 9,
+          "p2": 6
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 65,
+        "next_known_segment_index": 66,
+        "inference": "no_point_delta_same_start_snapshots"
+      },
+      "key_events": [
+        "drive",
+        "unforced_error"
+      ]
+    },
+    {
+      "event_id": 61,
+      "event": "score",
+      "event_start_timestamp": 1190.9,
+      "event_end_timestamp": 1200.07,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 10,
+          "p2": 6
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 66,
+        "next_known_segment_index": 67,
+        "point_winner": 1,
+        "inference": "p1_point_plus_one"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ]
+    },
+    {
+      "event_id": 62,
+      "event": "score_and_game_won",
+      "event_start_timestamp": 1205.93,
+      "event_end_timestamp": 1216.87,
+      "state_after": {
+        "players": {
+          "p1": "ANNA LEIGH WATERS",
+          "p2": "KATE FAHEY"
+        },
+        "sets": {
+          "p1_games": [
+            11
+          ],
+          "p2_games": [
+            1
+          ]
+        },
+        "set_wins": {
+          "p1": 1,
+          "p2": 0
+        },
+        "current_game_points": {
+          "p1": 11,
+          "p2": 6
+        },
+        "server_side": 1
+      },
+      "meta": {
+        "segment_index": 67,
+        "terminal": true,
+        "inference": "last_segment_no_next_start_snapshot"
+      },
+      "key_events": [
+        "drive",
+        "volley",
+        "forced_error"
+      ]
+    }
+  ]
+}

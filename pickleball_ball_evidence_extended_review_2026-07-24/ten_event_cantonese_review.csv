@@ -1,0 +1,11 @@
+event_id,event_type,duration_sec,tracking_status,tracking_fact_mode,why_selected,style1_text,style2_text,style3_text,facts_correct,conservative_wording,styles_distinct,reviewer,decision,notes
+0,side_out,13.87,matched_high_confidence,sustained_rally,High-confidence side-out with sustained tracking,,,,,,,,,
+1,score,10.73,matched_high_confidence,sustained_rally,High-confidence score with sustained tracking,,,,,,,,,
+5,score,4.80,matched_high_confidence,no_rhythm_fact,Short high-confidence score where tracking should not force a claim,,,,,,,,,
+15,side-out,4.30,matched_high_confidence,brief_rally,Very short side-out with safe brief-rally fact,,,,,,,,,
+22,score_and_set_won,8.20,matched_high_confidence,sustained_rally,Set-winning score with sustained tracking,,,,,,,,,
+25,side_out,8.06,unmatched,fallback_only,Unmatched tracking fallback case,,,,,,,,,
+28,side_out,17.27,matched_high_confidence,sustained_rally,Longest selected high-confidence side-out,,,,,,,,,
+32,score,17.17,unmatched,fallback_only,Long score fallback case,,,,,,,,,
+41,score,9.07,unmatched,fallback_only,Mid-duration score fallback case,,,,,,,,,
+62,score_and_game_won,10.94,matched_high_confidence,sustained_rally,Match-winning score with high-confidence tracking,,,,,,,,,

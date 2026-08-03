@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-04-16T13:19:35.713640",
+  "source_regression": "core_package\\output\\regression_style1_20260416\\style1_three_case_regression_v3.json",
+  "source_video_dir": "core_package\\output_final\\outputEN_final_style1_fixcheck3\\videos",
+  "results": [
+    {
+      "clip": "clip_006_01-44.630_01-57.230.mp4",
+      "text": "We start with Haworth on the serve. Haworth holds the baseline depth, fires a heavy crosscourt drive. The final bounce lands very close to the kitchen area. Haworth adds daylight at zero to six.",
+      "source_video": "core_package\\output_final\\outputEN_final_style1_fixcheck3\\videos\\clip_006_01-44.630_01-57.230_style1_en.mp4",
+      "audio_path": "core_package\\output\\regression_style1_20260416\\generated_from_existing_text\\audio\\clip_006_01-44.630_01-57.230_style1_en_regen.mp3",
+      "output_video": "core_package\\output\\regression_style1_20260416\\generated_from_existing_text\\videos\\clip_006_01-44.630_01-57.230_style1_en_regen.mp4",
+      "video_seconds": 12.6,
+      "audio_seconds": 9.828,
+      "output_seconds": 12.6,
+      "tts_elapsed_seconds": 3.99,
+      "status": "ok"
+    },
+    {
+      "clip": "clip_011_03-11.200_03-21.830.mp4",
+      "text": "We start with Staksrud on the serve. Staksrud trades baseline groundstrokes, steps. Staksrud claws one back at two to eight.",
+      "source_video": "core_package\\output_final\\outputEN_final_style1_fixcheck3\\videos\\clip_011_03-11.200_03-21.830_style1_en.mp4",
+      "audio_path": "core_package\\output\\regression_style1_20260416\\generated_from_existing_text\\audio\\clip_011_03-11.200_03-21.830_style1_en_regen.mp3",
+      "output_video": "core_package\\output\\regression_style1_20260416\\generated_from_existing_text\\videos\\clip_011_03-11.200_03-21.830_style1_en_regen.mp4",
+      "video_seconds": 10.634,
+      "audio_seconds": 7.632,
+      "output_seconds": 10.634,
+      "tts_elapsed_seconds": 3.789,
+      "status": "ok"
+    },
+    {
+      "clip": "clip_014_04-08.170_04-19.600.mp4",
+      "text": "Staksrud opens this point. Haworth tracks the soft dinks. The final bounce lands very close to the kitchen area. Haworth wins the serve back and serves next at two to eight.",
+      "source_video": "core_package\\output_final\\outputEN_final_style1_fixcheck3\\videos\\clip_014_04-08.170_04-19.600_style1_en.mp4",
+      "audio_path": "core_package\\output\\regression_style1_20260416\\generated_from_existing_text\\audio\\clip_014_04-08.170_04-19.600_style1_en_regen.mp3",
+      "output_video": "core_package\\output\\regression_style1_20260416\\generated_from_existing_text\\videos\\clip_014_04-08.170_04-19.600_style1_en_regen.mp4",
+      "video_seconds": 11.45,
+      "audio_seconds": 8.64,
+      "output_seconds": 11.45,
+      "tts_elapsed_seconds": 5.078,
+      "status": "ok"
+    }
+  ]
+}

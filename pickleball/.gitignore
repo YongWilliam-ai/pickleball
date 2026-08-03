@@ -1,0 +1,91 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+**/.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# 仅忽略仓库根目录下的「历史数据归档」目录（勿用通配 archive/，否则会忽略 core_package/archive/）
+/archive/
+
+# 运行输出与生成物
+output/
+output_final/
+voiceover/
+voiceover_optimized/
+timeline/*.log
+
+# 日志
+*.log
+logs/
+
+# 数据与备份
+*.xlsx
+*.xls
+AFC7场比赛api调用相关数据/
+Al_Hilal_Gwangju_精调文档/
+*.tar.gz
+*.zip
+*.bak
+*_backup_*
+*_backup.*
+
+# 临时文件
+*.tmp
+.tmp/
+temp/
+
+# 密钥与本地环境（勿提交）
+.env
+.env.local
+*.key
+secrets.py
+
+# 媒体（仓库内一般不跟踪成片/切片；若需保留小样请用 git add -f）
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.m4v
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac

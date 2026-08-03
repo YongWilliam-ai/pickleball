@@ -1,0 +1,2 @@
+# Local credentials: keep the file on disk, but never publish it.
+pickleball/core_package/.env

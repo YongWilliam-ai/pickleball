@@ -1,0 +1,98 @@
+{
+  "folder": "segment_35",
+  "folder_idx": 35,
+  "fps": 60.0,
+  "folder_time_info": {
+    "match_segment_idx": 35,
+    "start_time": 666.23,
+    "end_time": 671.37,
+    "duration": 5.14,
+    "start_frame_ref": 39974,
+    "end_frame_ref": 40282
+  },
+  "vis_time_info": {
+    "vis_min_frame": 14,
+    "vis_max_frame": 72,
+    "vis_frame_count": 59,
+    "vis_start_clip_sec": 0.233,
+    "vis_end_clip_sec": 1.2,
+    "vis_duration_sec": 0.967,
+    "vis_start_abs_sec": 666.463,
+    "vis_end_abs_sec": 667.43
+  },
+  "total_frames": 72,
+  "trajectory_points": 59,
+  "crossings": [
+    {
+      "trajectory_id": 1,
+      "frame": 48.1875,
+      "direction": "toward_down"
+    }
+  ],
+  "hit_points": [
+    {
+      "frame": 14.0,
+      "Y": 100.0,
+      "X": 695.0,
+      "segment_idx": -1,
+      "is_first_frame": true
+    }
+  ],
+  "bounce_points": [
+    {
+      "frame": 69.0,
+      "X": 282.0,
+      "Y": 665.0,
+      "distance_to_line": 28.939051918735913,
+      "direction": "toward_down",
+      "original_idx": 55,
+      "line_k": -1.2979683972911964,
+      "line_b": 1002.0880361173815,
+      "start_point": {
+        "X": 695.0,
+        "Y": 100.0
+      },
+      "end_point": {
+        "X": 252.0,
+        "Y": 675.0
+      },
+      "path_idx": 0
+    }
+  ],
+  "ball_paths": [
+    {
+      "path_idx": 0,
+      "points_count": 59,
+      "has_bounce": true,
+      "path_min_frame": 14,
+      "path_max_frame": 72,
+      "path_time_info": {
+        "path_min_frame": 14,
+        "path_max_frame": 72,
+        "path_start_clip_sec": 0.233,
+        "path_end_clip_sec": 1.2,
+        "path_duration_sec": 0.967,
+        "path_start_abs_sec": 666.463,
+        "path_end_abs_sec": 667.43
+      },
+      "folder_time_info": {
+        "match_segment_idx": 35,
+        "start_time": 666.23,
+        "end_time": 671.37,
+        "duration": 5.14,
+        "start_frame_ref": 39974,
+        "end_frame_ref": 40282
+      },
+      "vis_time_info": {
+        "vis_min_frame": 14,
+        "vis_max_frame": 72,
+        "vis_frame_count": 59,
+        "vis_start_clip_sec": 0.233,
+        "vis_end_clip_sec": 1.2,
+        "vis_duration_sec": 0.967,
+        "vis_start_abs_sec": 666.463,
+        "vis_end_abs_sec": 667.43
+      }
+    }
+  ]
+}

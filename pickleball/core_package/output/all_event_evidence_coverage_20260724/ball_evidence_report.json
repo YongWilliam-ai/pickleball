@@ -1,0 +1,1702 @@
+{
+  "schema_version": 1,
+  "context": {
+    "status": "loaded",
+    "root": "C:\\Users\\user\\Desktop\\pickleball\\pickleball\\pred_results_female",
+    "match_tolerance_sec": 0.15,
+    "prediction_summary": "prediction_summary.json",
+    "all_ball_analysis": "all_ball_analysis.json"
+  },
+  "summary": {
+    "event_count": 63,
+    "status_counts": {
+      "matched_high_confidence": 40,
+      "unmatched": 23
+    },
+    "court_geometry": "unavailable_without_manual_court_profile"
+  },
+  "events": [
+    {
+      "event_id": 0,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 0,
+        "match_delta_start_sec": 0.0,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 6,
+        "bounce_count": 6,
+        "crossing_count": 6,
+        "visible_ratio": 0.665,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 12.633,
+        "last_live_offset_sec": 10.867
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 1,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 1,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 6,
+        "bounce_count": 6,
+        "crossing_count": 6,
+        "visible_ratio": 0.585,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 7.983,
+        "last_live_offset_sec": 7.15
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 2,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 2,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.07,
+        "match_max_delta_sec": 0.07
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 8,
+        "bounce_count": 8,
+        "crossing_count": 8,
+        "visible_ratio": 0.709,
+        "visible_start_sec": 0.667,
+        "visible_end_sec": 9.283,
+        "last_live_offset_sec": 8.717
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 3,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 3,
+        "match_delta_start_sec": 0.06,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 3,
+        "bounce_count": 3,
+        "crossing_count": 3,
+        "visible_ratio": 0.688,
+        "visible_start_sec": 1.133,
+        "visible_end_sec": 5.867,
+        "last_live_offset_sec": 5.867
+      },
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 4,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 4,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.07,
+        "match_max_delta_sec": 0.07
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 8,
+        "bounce_count": 8,
+        "crossing_count": 8,
+        "visible_ratio": 0.813,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 11.417,
+        "last_live_offset_sec": 9.233
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 5,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 5,
+        "match_delta_start_sec": 0.1,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 3,
+        "bounce_count": 3,
+        "crossing_count": 4,
+        "visible_ratio": 0.626,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 2.85,
+        "last_live_offset_sec": 2.417
+      },
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 6,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 6,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.07,
+        "match_max_delta_sec": 0.07
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 3,
+        "bounce_count": 3,
+        "crossing_count": 3,
+        "visible_ratio": 0.866,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 3.85,
+        "last_live_offset_sec": 3.217
+      },
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 7,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 7,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 7,
+        "bounce_count": 7,
+        "crossing_count": 7,
+        "visible_ratio": 0.636,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 10.717,
+        "last_live_offset_sec": 10.667
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 8,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 8,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 8,
+        "bounce_count": 8,
+        "crossing_count": 8,
+        "visible_ratio": 0.681,
+        "visible_start_sec": 0.95,
+        "visible_end_sec": 13.233,
+        "last_live_offset_sec": 10.683
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 9,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 9,
+        "match_delta_start_sec": 0.06,
+        "match_delta_end_sec": 0.07,
+        "match_max_delta_sec": 0.07
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 4,
+        "bounce_count": 4,
+        "crossing_count": 4,
+        "visible_ratio": 0.815,
+        "visible_start_sec": 0.067,
+        "visible_end_sec": 9.817,
+        "last_live_offset_sec": 5.733
+      },
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 10,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 10,
+        "match_delta_start_sec": 0.06,
+        "match_delta_end_sec": 0.07,
+        "match_max_delta_sec": 0.07
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 7,
+        "bounce_count": 7,
+        "crossing_count": 7,
+        "visible_ratio": 0.779,
+        "visible_start_sec": 0.95,
+        "visible_end_sec": 10.4,
+        "last_live_offset_sec": 8.317
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 11,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 11,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 6,
+        "bounce_count": 6,
+        "crossing_count": 9,
+        "visible_ratio": 0.812,
+        "visible_start_sec": 0.033,
+        "visible_end_sec": 7.35,
+        "last_live_offset_sec": 6.483
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 12,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 12,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.07,
+        "match_max_delta_sec": 0.07
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 4,
+        "bounce_count": 4,
+        "crossing_count": 4,
+        "visible_ratio": 0.845,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 5.067,
+        "last_live_offset_sec": 4.0
+      },
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 13,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 13,
+        "match_delta_start_sec": 0.14,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.14
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 6,
+        "bounce_count": 6,
+        "crossing_count": 6,
+        "visible_ratio": 0.655,
+        "visible_start_sec": 2.767,
+        "visible_end_sec": 10.483,
+        "last_live_offset_sec": 8.6
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 14,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 14,
+        "match_delta_start_sec": 0.06,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 7,
+        "bounce_count": 7,
+        "crossing_count": 7,
+        "visible_ratio": 0.638,
+        "visible_start_sec": 0.383,
+        "visible_end_sec": 12.383,
+        "last_live_offset_sec": 12.333
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 15,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 15,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 2,
+        "bounce_count": 2,
+        "crossing_count": 2,
+        "visible_ratio": 0.921,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 4.2,
+        "last_live_offset_sec": 4.05
+      },
+      "confirmed_fact_ids": [
+        "brief_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合屬短促來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 16,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 16,
+        "match_delta_start_sec": 0.13,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.13
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 5,
+        "bounce_count": 4,
+        "crossing_count": 5,
+        "visible_ratio": 0.756,
+        "visible_start_sec": 0.25,
+        "visible_end_sec": 4.65,
+        "last_live_offset_sec": 4.65
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 17,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 18,
+        "match_delta_start_sec": 0.13,
+        "match_delta_end_sec": 0.07,
+        "match_max_delta_sec": 0.13
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 3,
+        "bounce_count": 3,
+        "crossing_count": 3,
+        "visible_ratio": 0.696,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 5.75,
+        "last_live_offset_sec": 5.75
+      },
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 18,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 19,
+        "match_delta_start_sec": 0.1,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 2,
+        "bounce_count": 2,
+        "crossing_count": 2,
+        "visible_ratio": 0.881,
+        "visible_start_sec": 0.267,
+        "visible_end_sec": 5.6,
+        "last_live_offset_sec": 2.617
+      },
+      "confirmed_fact_ids": [
+        "brief_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合屬短促來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 19,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 20,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.06,
+        "match_max_delta_sec": 0.07
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 4,
+        "bounce_count": 4,
+        "crossing_count": 4,
+        "visible_ratio": 0.798,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 7.433,
+        "last_live_offset_sec": 7.417
+      },
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 20,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 21,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 2,
+        "bounce_count": 2,
+        "crossing_count": 2,
+        "visible_ratio": 0.97,
+        "visible_start_sec": 0.083,
+        "visible_end_sec": 2.2,
+        "last_live_offset_sec": 1.817
+      },
+      "confirmed_fact_ids": [
+        "brief_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合屬短促來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 21,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 22,
+        "match_delta_start_sec": 0.1,
+        "match_delta_end_sec": 0.07,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 4,
+        "bounce_count": 4,
+        "crossing_count": 4,
+        "visible_ratio": 0.802,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 6.483,
+        "last_live_offset_sec": 6.45
+      },
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 22,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 23,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.07,
+        "match_max_delta_sec": 0.07
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 6,
+        "bounce_count": 6,
+        "crossing_count": 6,
+        "visible_ratio": 0.543,
+        "visible_start_sec": 0.5,
+        "visible_end_sec": 8.167,
+        "last_live_offset_sec": 7.633
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 23,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 24,
+        "match_delta_start_sec": 0.1,
+        "match_delta_end_sec": 0.07,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 9,
+        "bounce_count": 8,
+        "crossing_count": 10,
+        "visible_ratio": 0.639,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 10.9,
+        "last_live_offset_sec": 9.7
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 24,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 25,
+        "match_delta_start_sec": 0.1,
+        "match_delta_end_sec": 0.06,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 5,
+        "bounce_count": 5,
+        "crossing_count": 5,
+        "visible_ratio": 0.673,
+        "visible_start_sec": 0.583,
+        "visible_end_sec": 5.717,
+        "last_live_offset_sec": 5.103
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 25,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 26,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 28,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 4,
+        "bounce_count": 4,
+        "crossing_count": 8,
+        "visible_ratio": 0.746,
+        "visible_start_sec": 0.05,
+        "visible_end_sec": 4.85,
+        "last_live_offset_sec": 4.85
+      },
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 27,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 29,
+        "match_delta_start_sec": 0.06,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 4,
+        "bounce_count": 4,
+        "crossing_count": 4,
+        "visible_ratio": 0.701,
+        "visible_start_sec": 0.333,
+        "visible_end_sec": 6.183,
+        "last_live_offset_sec": 4.717
+      },
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 28,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 30,
+        "match_delta_start_sec": 0.1,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 11,
+        "bounce_count": 11,
+        "crossing_count": 14,
+        "visible_ratio": 0.692,
+        "visible_start_sec": 0.35,
+        "visible_end_sec": 16.383,
+        "last_live_offset_sec": 16.383
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 29,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 30,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 31,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.07,
+        "match_max_delta_sec": 0.07
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 5,
+        "bounce_count": 5,
+        "crossing_count": 5,
+        "visible_ratio": 0.645,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 6.667,
+        "last_live_offset_sec": 5.867
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 31,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 32,
+        "match_delta_start_sec": 0.1,
+        "match_delta_end_sec": 0.07,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 9,
+        "bounce_count": 8,
+        "crossing_count": 9,
+        "visible_ratio": 0.741,
+        "visible_start_sec": 0.633,
+        "visible_end_sec": 10.117,
+        "last_live_offset_sec": 9.833
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 32,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 33,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 34,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 3,
+        "bounce_count": 3,
+        "crossing_count": 3,
+        "visible_ratio": 0.774,
+        "visible_start_sec": 0.317,
+        "visible_end_sec": 5.467,
+        "last_live_offset_sec": 3.5
+      },
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 34,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 35,
+        "match_delta_start_sec": 0.06,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 6,
+        "bounce_count": 6,
+        "crossing_count": 7,
+        "visible_ratio": 0.759,
+        "visible_start_sec": 0.017,
+        "visible_end_sec": 7.8,
+        "last_live_offset_sec": 7.724
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 35,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 36,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.06,
+        "match_max_delta_sec": 0.07
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 3,
+        "bounce_count": 3,
+        "crossing_count": 3,
+        "visible_ratio": 0.874,
+        "visible_start_sec": 0.167,
+        "visible_end_sec": 3.7,
+        "last_live_offset_sec": 3.7
+      },
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 36,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 37,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 10,
+        "bounce_count": 8,
+        "crossing_count": 10,
+        "visible_ratio": 0.778,
+        "visible_start_sec": 0.083,
+        "visible_end_sec": 11.867,
+        "last_live_offset_sec": 11.468
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 37,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 38,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 3,
+        "bounce_count": 3,
+        "crossing_count": 3,
+        "visible_ratio": 0.68,
+        "visible_start_sec": 0.367,
+        "visible_end_sec": 5.15,
+        "last_live_offset_sec": 4.9
+      },
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 38,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 39,
+        "match_delta_start_sec": 0.1,
+        "match_delta_end_sec": 0.07,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 9,
+        "bounce_count": 9,
+        "crossing_count": 9,
+        "visible_ratio": 0.833,
+        "visible_start_sec": 0.083,
+        "visible_end_sec": 11.233,
+        "last_live_offset_sec": 9.05
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 39,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 40,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 41,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 42,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 41,
+        "match_delta_start_sec": 0.07,
+        "match_delta_end_sec": 0.06,
+        "match_max_delta_sec": 0.07
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 10,
+        "bounce_count": 9,
+        "crossing_count": 12,
+        "visible_ratio": 0.599,
+        "visible_start_sec": 0.517,
+        "visible_end_sec": 14.25,
+        "last_live_offset_sec": 13.133
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 43,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 42,
+        "match_delta_start_sec": 0.1,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 6,
+        "bounce_count": 6,
+        "crossing_count": 6,
+        "visible_ratio": 0.825,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 6.85,
+        "last_live_offset_sec": 6.383
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 44,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 45,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 46,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 47,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 48,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 49,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 50,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 51,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 44,
+        "match_delta_start_sec": 0.1,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 6,
+        "bounce_count": 6,
+        "crossing_count": 6,
+        "visible_ratio": 0.768,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 5.883,
+        "last_live_offset_sec": 5.883
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    },
+    {
+      "event_id": 52,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 53,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 54,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 55,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 56,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 57,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 58,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 59,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 60,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 61,
+      "status": "unmatched",
+      "provenance": {
+        "source": "ball_tracking"
+      },
+      "tracking_quality": "unavailable",
+      "metrics": {},
+      "confirmed_fact_ids": [],
+      "confirmed_facts_zh": [],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric",
+        "no_unique_time_match"
+      ]
+    },
+    {
+      "event_id": 62,
+      "status": "matched_high_confidence",
+      "provenance": {
+        "source": "ball_tracking",
+        "segment_index": 46,
+        "match_delta_start_sec": 0.1,
+        "match_delta_end_sec": 0.1,
+        "match_max_delta_sec": 0.1
+      },
+      "tracking_quality": "high",
+      "metrics": {
+        "hit_count": 9,
+        "bounce_count": 9,
+        "crossing_count": 11,
+        "visible_ratio": 0.73,
+        "visible_start_sec": 0.0,
+        "visible_end_sec": 10.883,
+        "last_live_offset_sec": 8.35
+      },
+      "confirmed_fact_ids": [
+        "sustained_rally"
+      ],
+      "confirmed_facts_zh": [
+        "球軌跡證據：回合有連續來回。"
+      ],
+      "rejected_inferences": [
+        "court_zone_unavailable_without_profile",
+        "player_identity_unavailable_from_ball_tracking",
+        "shot_type_unavailable_from_ball_tracking",
+        "distance_to_line_not_a_court_zone_metric"
+      ]
+    }
+  ]
+}

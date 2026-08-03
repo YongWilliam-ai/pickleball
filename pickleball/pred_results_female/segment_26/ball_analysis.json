@@ -1,0 +1,72 @@
+{
+  "folder": "segment_26",
+  "folder_idx": 26,
+  "fps": 60.0,
+  "folder_time_info": {
+    "match_segment_idx": 26,
+    "start_time": 482.57,
+    "end_time": 489.37,
+    "duration": 6.8,
+    "start_frame_ref": 28954,
+    "end_frame_ref": 29362
+  },
+  "vis_time_info": {
+    "vis_min_frame": 99,
+    "vis_max_frame": 406,
+    "vis_frame_count": 47,
+    "vis_start_clip_sec": 1.65,
+    "vis_end_clip_sec": 6.767,
+    "vis_duration_sec": 5.117,
+    "vis_start_abs_sec": 484.22,
+    "vis_end_abs_sec": 489.337
+  },
+  "total_frames": 406,
+  "trajectory_points": 46,
+  "crossings": [],
+  "hit_points": [
+    {
+      "frame": 319.0,
+      "Y": 118.0,
+      "X": 575.0,
+      "segment_idx": -1,
+      "is_first_frame": true
+    }
+  ],
+  "bounce_points": [],
+  "ball_paths": [
+    {
+      "path_idx": 0,
+      "points_count": 46,
+      "has_bounce": false,
+      "path_min_frame": 319,
+      "path_max_frame": 406,
+      "path_time_info": {
+        "path_min_frame": 319,
+        "path_max_frame": 406,
+        "path_start_clip_sec": 5.317,
+        "path_end_clip_sec": 6.767,
+        "path_duration_sec": 1.45,
+        "path_start_abs_sec": 487.887,
+        "path_end_abs_sec": 489.337
+      },
+      "folder_time_info": {
+        "match_segment_idx": 26,
+        "start_time": 482.57,
+        "end_time": 489.37,
+        "duration": 6.8,
+        "start_frame_ref": 28954,
+        "end_frame_ref": 29362
+      },
+      "vis_time_info": {
+        "vis_min_frame": 99,
+        "vis_max_frame": 406,
+        "vis_frame_count": 47,
+        "vis_start_clip_sec": 1.65,
+        "vis_end_clip_sec": 6.767,
+        "vis_duration_sec": 5.117,
+        "vis_start_abs_sec": 484.22,
+        "vis_end_abs_sec": 489.337
+      }
+    }
+  ]
+}

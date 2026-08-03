@@ -1,0 +1,60 @@
+{
+  "review_scope": {
+    "project": "Pickleball Cantonese commentary",
+    "model": "qwen-plus",
+    "language": "Hong Kong Cantonese, Traditional Chinese",
+    "style": "professional",
+    "text_only": true,
+    "tts_used": false,
+    "video_sent_to_model": false,
+    "event_ids": [0, 1, 5]
+  },
+  "events": [
+    {
+      "event_id": 0,
+      "start_sec": 0.03,
+      "end_sec": 13.90,
+      "event": "side_out",
+      "players": ["Waters", "Fahey"],
+      "server": "Fahey",
+      "score_after": "0-0",
+      "point_awarded": false,
+      "next_server": "Waters",
+      "key_events": ["drive"],
+      "commentary_zh": "Fahey發球，來回中有平抽，發球權易手，下一分由Waters發球。"
+    },
+    {
+      "event_id": 1,
+      "start_sec": 24.00,
+      "end_sec": 34.73,
+      "event": "score",
+      "players": ["Waters", "Fahey"],
+      "server": "Waters",
+      "point_winner": "Waters",
+      "score_after": "1-0",
+      "key_events": ["volley", "forced_error"],
+      "commentary_zh": "Waters發球，來回出現截擊同受壓失誤，Waters得分，一比零。"
+    },
+    {
+      "event_id": 5,
+      "start_sec": 94.60,
+      "end_sec": 99.40,
+      "event": "score",
+      "players": ["Waters", "Fahey"],
+      "server": "Waters",
+      "point_winner": "Waters",
+      "score_after": "3-0",
+      "key_events": ["unforced_error"],
+      "commentary_zh": "來回出現非受迫性失誤，Waters得分，三比零。"
+    }
+  ],
+  "boss_decisions_required": [
+    "Approve or revise professional Cantonese tone",
+    "Approve or revise Pickleball terminology",
+    "Approve conservative no-inference policy",
+    "Approve or revise a 10-event text-only next test",
+    "Choose universal prompt or event-specific prompt direction",
+    "Decide whether human clip validation is required",
+    "Keep TTS on hold or approve a separately budgeted 3-clip feasibility test"
+  ]
+}

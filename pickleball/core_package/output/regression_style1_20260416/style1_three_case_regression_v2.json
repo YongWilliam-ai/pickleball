@@ -1,0 +1,160 @@
+{
+  "source": "core_package\\output_final\\outputEN_final_style1_fixcheck3\\outputEN_final_style1_fixcheck3_commentary.json",
+  "generated_at": "2026-04-16T13:03:53.255235",
+  "results": [
+    {
+      "clip": "clip_006_01-44.630_01-57.230.mp4",
+      "event_type": "score",
+      "duration_seconds": 12.6,
+      "winner": "CHRISTOPHER HAWORTH",
+      "score_after_text": "0:6",
+      "old_style1_en": "Haworth stays in the baseline pattern, then has to deal with a higher ball. The return lands deep and the pace tightens quickly. Haworth up 0-6.",
+      "new_action_en": "Haworth holds the baseline depth, fires a heavy crosscourt drive, and forces a rushed reset from the back corner.",
+      "new_style1_en": "We start with Haworth on the serve. Haworth holds the baseline depth, fires a heavy crosscourt drive. The final bounce lands very close to the kitchen area. Haworth adds daylight at zero to six.",
+      "new_action_mentions_focus": true,
+      "new_text_mentions_focus": true,
+      "debug": {
+        "serve_est_seconds": 2.564,
+        "outcome_est_seconds": 2.564,
+        "action_budget_seconds": 5.66,
+        "estimated_seconds_after": 12.454,
+        "fillers_added": [
+          "The final bounce lands very close to the kitchen area."
+        ],
+        "action_stock_phrase_hits": []
+      },
+      "segment_debug": {
+        "estimated_voice_end_seconds": 13.216,
+        "coverage_ratio": 1.049,
+        "segments": [
+          {
+            "start_offset": 0.0,
+            "end_offset": 11.997,
+            "type": "action",
+            "text": "Haworth holds the baseline depth, fires a heavy crosscourt drive. Beautiful shot there. The return lands deep and the next contact has to come from a tougher spot."
+          },
+          {
+            "start_offset": 12.117,
+            "end_offset": 12.6,
+            "type": "outcome",
+            "text": "Haworth comes through."
+          }
+        ]
+      },
+      "old_duration_fit_debug": {
+        "clip_duration": 12.6,
+        "style1_zh_est_seconds": 9.846,
+        "style1_en_est_seconds": 10.385,
+        "style1_zh_est_voice_end_seconds": 14.425,
+        "style1_en_est_voice_end_seconds": 13.655
+      },
+      "old_coverage_ratio_debug": {
+        "style1_zh_estimated": 1.145,
+        "style1_en_estimated": 1.084,
+        "style1_en_actual": 0.617
+      }
+    },
+    {
+      "clip": "clip_011_03-11.200_03-21.830.mp4",
+      "event_type": "score",
+      "duration_seconds": 10.63,
+      "winner": "FEDERICO STAKSRUD",
+      "score_after_text": "2:8",
+      "old_style1_en": "Staksrud gets right into a tight kitchen exchange. The third shot starts to lift the tempo. Staksrud, 2-8.",
+      "new_action_en": "Staksrud trades baseline groundstrokes, steps in, and snaps a sharp crosscourt forehand that forces a desperate sprint.",
+      "new_style1_en": "We start with Staksrud on the serve. Staksrud trades baseline groundstrokes, steps. Staksrud claws one back at two to eight.",
+      "new_action_mentions_focus": true,
+      "new_text_mentions_focus": true,
+      "debug": {
+        "serve_est_seconds": 2.564,
+        "outcome_est_seconds": 2.93,
+        "action_budget_seconds": 3.56,
+        "estimated_seconds_after": 7.326,
+        "fillers_added": [],
+        "action_stock_phrase_hits": []
+      },
+      "segment_debug": {
+        "estimated_voice_end_seconds": 9.516,
+        "coverage_ratio": 0.895,
+        "segments": [
+          {
+            "start_offset": 0.0,
+            "end_offset": 8.297,
+            "type": "action",
+            "text": "Staksrud trades baseline groundstrokes, steps. There is already a volley in the sequence, so the net pressure is on."
+          },
+          {
+            "start_offset": 8.417,
+            "end_offset": 10.633,
+            "type": "outcome",
+            "text": "Staksrud comes through."
+          }
+        ]
+      },
+      "old_duration_fit_debug": {
+        "clip_duration": 10.633,
+        "style1_zh_est_seconds": 7.846,
+        "style1_en_est_seconds": 7.308,
+        "style1_zh_est_voice_end_seconds": 10.879,
+        "style1_en_est_voice_end_seconds": 9.571
+      },
+      "old_coverage_ratio_debug": {
+        "style1_zh_estimated": 1.023,
+        "style1_en_estimated": 0.9,
+        "style1_en_actual": 0.735
+      }
+    },
+    {
+      "clip": "clip_014_04-08.170_04-19.600.mp4",
+      "event_type": "side_out",
+      "duration_seconds": 11.43,
+      "winner": "CHRISTOPHER HAWORTH",
+      "score_after_text": "2:8",
+      "old_style1_en": "Haworth stays in the baseline pattern, then has to deal with a higher ball. The next exchange starts quickly. Haworth serves next at 2-8.",
+      "new_action_en": "Haworth tracks the soft dinks, then jumps on the pop-up to snap a clean kitchen volley.",
+      "new_style1_en": "Staksrud opens this point. Haworth tracks the soft dinks. The final bounce lands very close to the kitchen area. Haworth wins the serve back and serves next at two to eight.",
+      "new_action_mentions_focus": true,
+      "new_text_mentions_focus": true,
+      "debug": {
+        "serve_est_seconds": 1.465,
+        "outcome_est_seconds": 4.396,
+        "action_budget_seconds": 3.898,
+        "estimated_seconds_after": 11.355,
+        "fillers_added": [
+          "The final bounce lands very close to the kitchen area."
+        ],
+        "action_stock_phrase_hits": []
+      },
+      "segment_debug": {
+        "estimated_voice_end_seconds": 10.732,
+        "coverage_ratio": 0.939,
+        "segments": [
+          {
+            "start_offset": 0.203,
+            "end_offset": 8.78,
+            "type": "action",
+            "text": "Haworth tracks the soft dinks. Haworth gets established at the kitchen line and the hand fight takes over from there."
+          },
+          {
+            "start_offset": 8.9,
+            "end_offset": 11.449,
+            "type": "outcome",
+            "text": "Haworth wins the serve back."
+          }
+        ]
+      },
+      "old_duration_fit_debug": {
+        "clip_duration": 11.449,
+        "style1_zh_est_seconds": 8.308,
+        "style1_en_est_seconds": 9.615,
+        "style1_zh_est_voice_end_seconds": 11.362,
+        "style1_en_est_voice_end_seconds": 11.208
+      },
+      "old_coverage_ratio_debug": {
+        "style1_zh_estimated": 0.992,
+        "style1_en_estimated": 0.979,
+        "style1_en_actual": 0.604
+      }
+    }
+  ]
+}
